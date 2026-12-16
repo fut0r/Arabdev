@@ -110,7 +110,7 @@
           document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
           var mode = localStorage.getItem('arabdev.mode') || 'system';
           var dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.setAttribute('data-mui-color-scheme', dark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         } catch (e) {}
       })();
       // Ads are requested without personalisation: no profile is built from who reads what.
@@ -128,6 +128,6 @@
     <div id="root">
       <div id="prerender"><!--prerender--><!--/prerender--></div>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

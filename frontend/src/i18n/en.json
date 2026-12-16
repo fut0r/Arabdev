@@ -69,21 +69,22 @@
     "support": "Support",
     "moderation": "Reports",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "quickLinks": "Quick links"
   },
   "home": {
     "metaTitle": "Technical posts by Arabic-speaking developers",
     "eyebrow": "For Arabic-speaking developers",
-    "title": "Write about your code, in Arabic",
-    "lead": "ArabDev is a social site for developers who speak Arabic. Publish posts with code, tables and images, follow people who work on the same things you do, and talk it through in the comments. It works in Arabic and English, and the code is on GitHub.",
+    "title": "A home for Arabic-speaking developers",
+    "lead": "Read technical posts in Arabic and English, share your projects and questions, and follow developers whose work interests you.",
     "note": "Anyone can read. You only need an account to post, comment or follow.",
     "screenshotAlt": "The ArabDev dashboard: the feed, a technical post and the popular tags",
     "openApp": "Go to your feed",
     "browse": "Browse posts",
     "latestTitle": "Latest posts",
     "latestAll": "See all",
-    "featuresTitle": "What's on the site",
-    "featuresSub": "All of it works on a phone and a computer, in both languages.",
+    "featuresTitle": "Writing and reading on ArabDev",
+    "featuresSub": "Find out how the editor, feeds and account settings work.",
     "f1Title": "An editor that handles code",
     "f1Body": "Headings, lists, quotes, tables, links and code blocks. You can preview a post before publishing and keep drafts for later.",
     "f2Title": "Three feeds",
@@ -102,15 +103,15 @@
     "privacyTitle": "We don't sell your data",
     "privacyBody": "Ads are shown by Google AdSense in non-personalised mode, and we don't add analytics of our own. Deleting your account removes your posts, comments and uploads.",
     "privacyLink": "Read the privacy policy",
-    "finalTitle": "Have something to write about?",
-    "finalBody": "Signing up takes a minute, and we don't ask for a phone number.",
+    "finalTitle": "What are you working on?",
+    "finalBody": "Create an account to share a project or ask a question.",
     "footerAbout": "Open source under the GNU GPL v3"
   },
   "about": {
     "metaTitle": "About",
     "metaDescription": "What ArabDev is, who it is for, who runs it, how it is paid for, and the rules the community keeps.",
     "title": "About ArabDev",
-    "lead": "ArabDev is a social platform where Arabic-speaking developers publish technical writing, discuss it, and find each other. It is built Arabic-first, works fully in English too, and its source code is public.",
+    "lead": "ArabDev is an open-source community where developers write about their work and discuss technical questions in Arabic and English.",
     "sections": [
       {
         "title": "Why it exists",
@@ -162,7 +163,7 @@
     "metaTitle": "Contact",
     "metaDescription": "How to reach the ArabDev team: support, reports, privacy and security requests, sponsorship and contributions.",
     "title": "Contact us",
-    "lead": "Two addresses, both read by a person. Write in Arabic or English.",
+    "lead": "Choose the address that fits your question. You can write in Arabic or English.",
     "supportTitle": "Support and safety",
     "supportBody": "Help with your account, something that is not working, a post or account that breaks the guidelines, a privacy request, or a security problem.",
     "helloTitle": "Sponsorship, contributions and questions",
@@ -250,7 +251,7 @@
   },
   "auth": {
     "signInTitle": "Sign in",
-    "signInSubtitle": "Use the email and password you signed up with.",
+    "signInSubtitle": "Enter your email address and password.",
     "email": "Email",
     "password": "Password",
     "rememberMe": "Keep me signed in",
@@ -278,7 +279,7 @@
   },
   "register": {
     "title": "Create your account",
-    "subtitle": "It takes a minute. You can finish your profile afterwards.",
+    "subtitle": "You can add a photo and bio after you sign up.",
     "username": "Username",
     "usernameHelp": "3–20 characters: English letters, numbers and _ , starting with a letter",
     "usernameAvailable": "@{{username}} is available",
@@ -356,10 +357,10 @@
     "composerPrompt": "What are you working on?",
     "composerAction": "Write a post",
     "emptyTitle": "No posts yet",
-    "emptyBody": "Be the first to share something: a tip, a question or a project you're building.",
+    "emptyBody": "Share a project you’re working on or ask a technical question.",
     "emptyAction": "Create your first post",
     "emptyFollowingTitle": "Nothing from people you follow",
-    "emptyFollowingBody": "Follow developers to see their posts and reposts here.",
+    "emptyFollowingBody": "Follow developers to see their posts here.",
     "emptyFollowingAction": "Find developers",
     "feedLabel": "Posts"
   },
@@ -480,7 +481,7 @@
     "editTitle": "Edit post",
     "titlePlaceholder": "Post title",
     "titleLabel": "Title",
-    "bodyPlaceholder": "Write your post… Use the toolbar for headings, code, tables and more.",
+    "bodyPlaceholder": "Write your post here. Use the toolbar to add headings, code or tables.",
     "bodyLabel": "Post content",
     "toolbar": "Formatting",
     "undo": "Undo",
@@ -559,7 +560,9 @@
     "retrySave": "Retry save",
     "autosaving": "Autosaving draft…",
     "localRecovery": "Changes are not saved to the server; a recovery copy is stored on this device when storage is available.",
-    "saveCopy": "Save as a new draft"
+    "saveCopy": "Save as a new draft",
+    "addTag": "Add tag {0}",
+    "tagsLimit": "Tag limit reached"
   },
   "comments": {
     "title": "Discussion",
@@ -571,7 +574,7 @@
     "delete": "Delete comment",
     "deleted": "Comment deleted",
     "emptyTitle": "No comments yet",
-    "emptyBody": "Ask a question or say what you think.",
+    "emptyBody": "Ask a question or add to the discussion.",
     "signInPrompt": "Sign in to join the discussion.",
     "onPost": "on {{title}}"
   },
@@ -685,13 +688,13 @@
     "emailUnverified": "Not confirmed",
     "emailChanged": "Your email address has been changed.",
     "signInSecurity": "Signing in",
-    "signInSecurityHelp": "What has to happen before someone reaches your account.",
+    "signInSecurityHelp": "Choose how to confirm your identity when you sign in.",
     "loginCode": "Email me a code when signing in",
     "loginCodeHelp": "A password alone is not enough: each sign-in is confirmed from your inbox.",
     "securityAlerts": "Tell me about account changes",
     "securityAlertsHelp": "An email when your password changes or a new browser signs in.",
     "devices": "Where you are signed in",
-    "devicesHelp": "Browsers signed in to your account right now. Sign out any you don't recognise.",
+    "devicesHelp": "Review active browsers and sign out of any you don’t recognize.",
     "thisDevice": "This device",
     "unknownDevice": "Unknown browser",
     "signedInAt": "Signed in {{date}}",
@@ -708,7 +711,7 @@
     "productUpdatesHelp": "An occasional email when a release adds something new.",
     "noMarketing": "No marketing email, ever. Your address is never shared or sold.",
     "defaultFeed": "Feed to open first",
-    "defaultFeedHelp": "Which tab the home page starts on.",
+    "defaultFeedHelp": "Choose which feed opens when you sign in.",
     "motion": "Motion",
     "reduceMotion": "Reduce animation",
     "reduceMotionHelp": "Fades and transitions are kept to a minimum across the site."
@@ -735,7 +738,7 @@
     "users": "Developers",
     "tags": "Tags",
     "noResultsTitle": "No results for “{{query}}”",
-    "noResultsBody": "Try a different spelling, a shorter phrase, or search for a tag like #python.",
+    "noResultsBody": "Try a shorter phrase or search for a tag such as #python.",
     "startTitle": "Search the community",
     "startBody": "Find posts, developers and tags. Use @ for people and # for tags.",
     "seeAllResults": "See all results",
@@ -770,7 +773,7 @@
     "noNotes": "No posts with notes in this list",
     "title": "Saved posts",
     "emptyTitle": "Nothing saved yet",
-    "emptyBody": "Tap the bookmark icon on any post to keep it for later. Only you can see this list.",
+    "emptyBody": "Select Save on a post to find it here. Only you can see this list.",
     "emptyAction": "Browse the feed"
   },
   "drafts": {
@@ -781,7 +784,7 @@
     "deleteDraft": "Delete draft",
     "deleted": "Draft deleted",
     "emptyTitle": "No drafts",
-    "emptyBody": "Drafts you save while writing show up here.",
+    "emptyBody": "Posts you save as drafts will appear here.",
     "emptyAction": "Start writing"
   },
   "ads": {
@@ -799,8 +802,8 @@
     "now": "now"
   },
   "errors": {
-    "network": "Can't reach the server. Check your connection and try again.",
-    "generic": "Something went wrong. Please try again.",
+    "network": "Couldn’t reach the server. Check your connection and try again.",
+    "generic": "We couldn’t complete your request. Please try again.",
     "internal_error": "Something went wrong on our side. Please try again.",
     "rate_limited": "Too many attempts. Wait a moment and try again.",
     "validation_error": "Please check the highlighted fields.",
@@ -904,7 +907,7 @@
   },
   "appearance": {
     "title": "Make it yours",
-    "help": "Choices apply instantly and stay on this device. Sign in to sync them with your account.",
+    "help": "Changes take effect immediately on this device and sync to your account when you’re signed in.",
     "accent_color": "Accent color",
     "customColor": "Custom color",
     "font_family": "Font",
@@ -920,7 +923,7 @@
     "plain": "Plain",
     "dots": "Dots",
     "grid": "Grid",
-    "gradient": "Gradient",
+    "gradient": "Tinted",
     "comfortable": "Comfortable",
     "compact": "Compact",
     "standard": "Standard",
@@ -929,7 +932,7 @@
     "previewText": "Share knowledge, discover developers, and read in comfort.",
     "previewButton": "Button preview",
     "reset": "Reset appearance defaults",
-    "syncFailed": "Applied locally, but account sync failed."
+    "syncFailed": "Your changes are saved on this device. We couldn’t sync them to your account."
   },
   "community": {
     "developers": "Developers",

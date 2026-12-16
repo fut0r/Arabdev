@@ -1,0 +1,148 @@
+.ad-tag-field,
+.ad-tag-field .rs-picker {
+  min-inline-size: 0;
+}
+
+.ad-tag-field .rs-picker {
+  position: relative;
+  min-block-size: 40px;
+  padding: 5px 10px;
+  padding-inline-end: 32px;
+  border: 1px solid var(--ad-strong);
+  border-radius: 4px;
+  background: var(--ad-paper);
+  color: var(--ad-text);
+  cursor: text;
+}
+
+.ad-tag-field .rs-picker:focus-within {
+  border-color: var(--ad-link);
+  outline: 2px solid var(--ad-subtle);
+}
+
+.ad-tag-field .rs-picker-toggle {
+  position: absolute;
+  inset: 0 10px;
+  color: var(--ad-muted);
+  pointer-events: none;
+}
+
+.ad-tag-field .rs-picker-toggle-stack {
+  display: flex;
+  block-size: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ad-tag-field .rs-picker-toggle-textbox,
+.ad-tag-field .rs-picker-toggle[data-readonly='true'] .rs-picker-toggle-indicator {
+  display: none;
+}
+
+.ad-tag-field .rs-picker-tag-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-block-size: 28px;
+  gap: 5px;
+}
+
+.ad-tag-field .rs-picker-search {
+  flex: 1 1 5em;
+  min-inline-size: 0;
+}
+
+.ad-tag-field .rs-picker-search:has(input[readonly]) {
+  flex: 0 0 1px;
+}
+
+.ad-tag-field .rs-picker-search-input {
+  width: 100%;
+}
+
+.ad-tag-field [role='combobox'] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  min-width: 100%;
+  max-inline-size: 100%;
+  unicode-bidi: plaintext;
+}
+
+.ad-tag-remove {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  padding: 2px 7px;
+  border: 1px solid var(--ad-border);
+  border-radius: 3px;
+  background: var(--ad-sunken);
+  color: var(--ad-text);
+  font: inherit;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ad-tag-remove:hover,
+.ad-tag-remove:focus-visible {
+  color: var(--ad-link);
+  border-color: currentColor;
+}
+
+.ad-tag-options {
+  position: absolute;
+  left: var(--rs-position-x);
+  top: var(--rs-position-y);
+  z-index: 1500;
+  width: min(var(--rs-picker-min-width), 95vw);
+  padding: 4px;
+  border: 1px solid var(--ad-strong);
+  border-radius: 4px;
+  background: var(--ad-paper);
+  color: var(--ad-text);
+}
+
+.ad-tag-options .rs-picker-listbox {
+  max-block-size: min(35vh, var(--rs-picker-listbox-max-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ad-tag-options .rs-checkbox-control {
+  display: none;
+}
+
+.ad-tag-options label,
+.ad-tag-options .rs-picker-none {
+  display: block;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+.ad-tag-options label {
+  cursor: pointer;
+}
+
+.ad-tag-options mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+
+.ad-tag-options [role='option']:hover,
+.ad-tag-options .rs-check-item-focus {
+  background: var(--ad-subtle);
+  color: var(--ad-link);
+}
+
+.ad-tag-options [aria-disabled='true'] label {
+  color: var(--ad-muted);
+  cursor: default;
+}

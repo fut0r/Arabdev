@@ -1,4 +1,3 @@
-import { useColorScheme } from '@mui/material/styles';
 import { useCallback, useRef, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,8 +17,7 @@ let saveQueue: Promise<unknown> = Promise.resolve();
  * so the choice follows the user to other devices.
  */
 export function useAppearance() {
-  const { mode, setMode } = useColorScheme();
-  const { language, setLanguage, appearance, setAppearance } = usePreferences();
+  const { mode, setMode, language, setLanguage, appearance, setAppearance } = usePreferences();
   const { user, setUser } = useAuth();
   const currentUser = useRef(user?.id);
   useLayoutEffect(() => {
