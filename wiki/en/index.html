@@ -50,6 +50,7 @@
     <li><a class="list-group-item nav-link" href="#getting-started">Getting started</a></li>
     <li><a class="list-group-item nav-link" href="#faq">Frequently asked questions</a></li>
     <li><a class="list-group-item nav-link" href="#glossary">Glossary</a></li>
+    <li><a class="list-group-item nav-link" href="#release-15">ArabDev 1.5 guide</a></li>
     <li><a class="list-group-item nav-link" href="#release-141">Sorting and filtering bookmarks (1.4.1)</a></li>
     <li><a class="list-group-item nav-link" href="#release-14">What is new in 1.4</a></li>
   </ul>
@@ -58,6 +59,7 @@
     <li><a class="list-group-item nav-link" href="#profiles">Profiles</a></li>
     <li><a class="list-group-item nav-link" href="#home-feed">The home feed</a></li>
     <li><a class="list-group-item nav-link" href="#writing-posts">Writing posts</a></li>
+    <li><a class="list-group-item nav-link" href="#article-summary">Summarize this article</a></li>
     <li><a class="list-group-item nav-link" href="#formatting-reference">Formatting reference</a></li>
     <li><a class="list-group-item nav-link" href="#tags-and-interests">Tags and interests</a></li>
     <li><a class="list-group-item nav-link" href="#comments-and-interactions">Comments and interactions</a></li>
@@ -100,11 +102,10 @@
 <article class="panel panel-default wiki-article surface" id="main-page" data-title="Main page">
 <header class="panel-heading page-header">
 <h1 class="page-title">ArabDev Wiki</h1>
-<p class="page-lead">How ArabDev works, for the people who use it and the people who build it.</p>
+<p class="page-lead">Reading, writing and managing your account in ArabDev 1.5.</p>
 </header>
 <div class="panel-body prose">
-<p><strong>ArabDev</strong> is a social site where developers post technical writing, follow each other and talk about code in the comments. It was made for Arabic speakers first: the interface runs right to left in Arabic and left to right in English, and one post can mix both, because each paragraph takes its own direction.</p>
-<p>Pick an article from the list, or search with the box at the top (press <kbd>/</kbd>). The wiki opens in its own tab, so you can keep it next to ArabDev.</p>
+<p>Open the <a href="#release-15">1.5 guide</a> for changes to articles, profiles and sign-in. To find an action, press <kbd>/</kbd> and search for its label. Select a heading in the contents to link directly to those instructions.</p>
 
 <h2 id="main-page-start">If you're new</h2>
 <ul class="row-list list-group">
@@ -158,18 +159,15 @@
 <h1 class="page-title">Getting started</h1>
 </header>
 <div class="panel-body prose">
-<p>This article walks you through your first ten minutes on ArabDev: creating an account, signing in, the four-step setup that runs on your first visit, and what to do next.</p>
+<p>You can read public posts, search and open profiles without signing in. Create an account to comment, follow people and save drafts.</p>
 
 <h2 id="getting-started-account">Creating an account</h2>
-<p>Open <a href="https://arabdev.site/" dir="ltr">arabdev.site</a> and choose <strong>Create account</strong>. You need four things:</p>
 <ol>
-  <li><strong>Username</strong>, the unique handle people use to mention you (for example <code>@layla_dev</code>).</li>
-  <li><strong>Email address</strong>, used to sign in, to receive confirmation codes and to reset your password. It is never shown on your profile.</li>
-  <li><strong>Password</strong>, entered twice to make sure there is no typo.</li>
-  <li>The interface language you are using when you sign up is saved as your starting preference. You can change it at any time.</li>
+  <li>Choose <a href="https://arabdev.site/register">Create account</a>. Enter a username and an email address you can open.</li>
+  <li>Enter the new password twice. Complete the <a href="#account-security-bots">security check</a> and submit the form.</li>
+  <li>If prompted, enter the six-digit code sent to your inbox. Your account is created when the verification succeeds. The welcome email is separate from the code.</li>
 </ol>
-<p>After you choose <strong>Create account</strong>, ArabDev emails a six-digit code to the address you entered. Type it in within 10 minutes to finish: your account is created only then, and you are signed in straight away. If the email does not arrive, check your spam folder, make sure the address is right, or ask for another code after 60 seconds. See <a href="#account-security-codes">Confirmation codes</a>.</p>
-<p>As you type a username, ArabDev checks whether it is free and shows a green check mark or a message such as "This username is already taken". When you leave the email field it also checks that no account already uses that address.</p>
+<p>If <strong>Continue with GitHub</strong> is available, authorize ArabDev and return to the same browser. Already use the same email address here? Sign in first, then choose <strong>Settings → Security → Link GitHub account</strong> and confirm your password. A matching address alone cannot link accounts.</p>
 
 <h3 id="getting-started-username-rules">Username rules</h3>
 <ul>
@@ -191,7 +189,7 @@
 <div class="alert callout tip"><span class="callout-title">Tip</span><p>A long passphrase of four or five unrelated words plus a number is both strong and easy to remember. A password manager is even better.</p></div>
 
 <h2 id="getting-started-sign-in">Signing in</h2>
-<p>Sign in with your email address and password, then enter the six-digit code ArabDev emails you. Confirming a new account signs you in automatically, so you only need this page when you come back.</p>
+<p>Open <a href="https://arabdev.site/login">Sign in</a>, enter your email address and password, and follow the prompt. If you use an authenticator, enter its current code or one of your unused <a href="#account-security-recovery">recovery codes</a>. Otherwise you may be asked for a code from your inbox.</p>
 <ul>
   <li><strong>Keep me signed in</strong> (checked by default) keeps you signed in on this browser for up to 30 days.</li>
   <li>If you uncheck it, your session ends when you close the browser, and in any case after 12 hours.</li>
@@ -222,19 +220,12 @@
 </ol>
 
 <h2 id="getting-started-navigation">Finding your way around</h2>
-<div class="table-wrap table-responsive">
-<table class="table table-striped">
-  <thead><tr><th scope="col">Screen size</th><th scope="col">Navigation</th></tr></thead>
-  <tbody>
-    <tr><td>Large screens (1200 px and wider)</td><td>A navigation column with labels (Home, Explore, Notifications, Bookmarks, Profile, Settings and a Create post button), the main column, and a side column with suggested developers, one ad and popular tags.</td></tr>
-    <tr><td>Tablets (900–1199 px)</td><td>A narrow column of icons with tooltips, plus the main column. The side column is hidden.</td></tr>
-    <tr><td>Phones (under 900 px)</td><td>A bar along the bottom with Home, Explore, a red Create button, Notifications and Profile. Search is the magnifying glass at the top.</td></tr>
-  </tbody>
-</table>
+<p>The top bar contains search and links to Explore, Developers and Projects. On a wide screen the side column also links to Bookmarks, Drafts, My series and Settings. Open your account menu for profile and sign-out actions.</p>
+<p>On phones use the bottom bar. After signing in, the plus sign opens the <a href="#writing-posts-open">editor</a>. Tap your profile picture for account options.</p>
+
+
 </div>
-<p>Your picture in the top corner opens the account menu, with links to Edit profile, Drafts, Bookmarks and Settings, quick theme and language switches, links to this wiki, the privacy policy and the patch notes, and Sign out.</p>
-</div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== PROFILES -->
@@ -244,7 +235,7 @@
 <h1 class="page-title">Profiles</h1>
 </header>
 <div class="panel-body prose">
-<p>Every member has a public profile at <code>/u/username</code>, for example <code>/u/layla_dev</code>. A profile shows who someone is, what they work on and what they have written.</p>
+<p>Select a developer’s name, picture or <bdi dir="ltr">@username</bdi> in a post, comment or search result. Check the unique handle at <code>/u/username</code> before following someone who shares a display name with another developer.</p>
 
 <h2 id="profiles-anatomy">What a profile shows</h2>
 <ul>
@@ -303,9 +294,12 @@
 </ul>
 
 <h2 id="profiles-lists">Followers and following lists</h2>
-<p>Open the lists from the counts on a profile, or go to <code>/u/username/followers</code> and <code>/u/username/following</code>. Each person is shown as a card with their bio, interests and a follow button. If someone has turned off <strong>Show my followers and following lists</strong>, other people see "This account keeps its connections private" instead. The owner can always see their own lists.</p>
+<p>Open <strong>Followers</strong> to see who follows the developer, or <strong>Following</strong> for the accounts they follow. A member can hide these lists in <a href="#settings-privacy">Privacy</a> while the counts remain public. A dash means a count is unavailable. Zero means the list is empty.</p>
+<p>Choose <strong>Follow</strong> on a profile or in a list. When ArabDev confirms the action the developer’s follower count and your following count change. To reverse the action, select <strong>Following</strong> on the same account.</p>
+
+
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== HOME FEED -->
@@ -315,8 +309,7 @@
 <h1 class="page-title">The home feed</h1>
 </header>
 <div class="panel-body prose">
-<p>On a wide screen, your feed appears between account shortcuts and suggestions. On a phone, posts fill the main column. You can <a href="#site-width">change the site width</a> in Appearance.</p>
-<p>The home feed is the first page you see after signing in. It has three tabs, a quick way to start a post, and numbered pages rather than an endless scroll.</p>
+<p>Open <a href="https://arabdev.site/dashboard">Home</a> when signed in. Choose <strong>For you</strong> for recommendations, <strong>Following</strong> for accounts you follow, or <strong>Latest</strong> to read in publication order. The browser address keeps the tab and page number.</p>
 
 <h2 id="home-feed-tabs">The three tabs</h2>
 <h3 id="home-feed-for-you">For you</h3>
@@ -351,7 +344,7 @@
   <li>The action row: comment, repost, like, save and share, each with its count when it is above zero.</li>
   <li>The <strong>⋯</strong> menu: copy the link, edit or delete your own post, or <a href="#community-guidelines-reporting">report</a> someone else's.</li>
 </ul>
-<p>Clicking anywhere on a post opens it, except on links, buttons and text you are selecting.</p>
+<p>Select a title or the reading link to open the post. The name and photo lead to the author. In an article, use the contents to jump between sections or <a href="#article-summary">read selected sentences</a>.</p>
 
 <h2 id="home-feed-composer">Starting a post from the feed</h2>
 <p>The box at the top of the feed ("What are you working on?") and the <strong>Write a post</strong> button both open the full post editor. See <a href="#writing-posts">Writing posts</a>.</p>
@@ -375,19 +368,11 @@
 <h1 class="page-title">Writing posts</h1>
 </header>
 <div class="panel-body prose">
-<p>Posts are the heart of ArabDev: tutorials, questions, project announcements, tips and write-ups. The editor gives you everything a technical post needs, such as headings, code, tables and links, without turning into a word processor.</p>
-<p class="see-also">For every button and shortcut, see <a href="#formatting-reference">Formatting reference</a>.</p>
+<p>Use <a href="https://arabdev.site/create">Create post</a> for an article, question, project or note. For a series, choose the series and the part number. For a project, add the repository and demo URLs if available. Choose the language or leave automatic detection on.</p>
 
 <h2 id="writing-posts-open">Opening the editor</h2>
-<p>Choose <strong>Create post</strong> in the navigation (the red <strong>+</strong> on phones), the <strong>Write a post</strong> button on the home feed, or open one of your drafts. The editor has:</p>
-<ul>
-  <li>A <strong>title</strong> field at the top (optional, up to 200 characters).</li>
-  <li>The <strong>toolbar</strong>, which stays pinned under the top bar while you scroll a long post.</li>
-  <li>The <strong>body</strong>, where you write.</li>
-  <li><strong>Tags</strong>, an <strong>image</strong> and a <strong>link</strong> below the body.</li>
-  <li>A <strong>preview</strong>, next to the editor on large screens or behind a Preview tab on smaller ones.</li>
-  <li><strong>Save draft</strong> and <strong>Publish</strong> buttons at the top.</li>
-</ul>
+<p>Choose <strong>Write a post</strong> above your feed or use the plus sign on mobile. To continue saved work, go to <a href="https://arabdev.site/drafts">Drafts</a> and open the existing draft.</p>
+<p>Enter an optional title of up to 200 characters. Use the <a href="#formatting-reference">toolbar</a> for formatting. Add tags and attachments before checking the preview.</p>
 
 <h2 id="writing-posts-body">Writing the body</h2>
 <p>The body is required: a post needs at least some text. Everything else is optional. You can use:</p>
@@ -434,16 +419,11 @@
 <p class="see-also">Main article: <a href="#tags-and-interests">Tags and interests</a>.</p>
 
 <h2 id="writing-posts-preview">Preview</h2>
-<p>The preview shows your post exactly as readers will see it: your picture and name, the title, the formatted body, the image, the link card and the tags. On screens 1200 pixels and wider it sits next to the editor and updates as you type. On smaller screens, switch between the <strong>Write</strong> and <strong>Preview</strong> tabs.</p>
+<p>Check the title, body, image, link and tags in the preview panel. On narrower screens choose <strong>Preview</strong>, then <strong>Write</strong> to keep editing. The <a href="#article-summary">summary control</a> is part of the published article reader.</p>
 
 <h2 id="writing-posts-drafts">Drafts</h2>
-<ul>
-  <li><strong>Save draft</strong> stores everything, including the title, body, tags, image and link, without publishing.</li>
-  <li>Drafts autosave after a short pause. The editor address stays stable; open the saved item from Drafts to get its permanent address. Reload offers local recovery if available. Later saves update the same draft.</li>
-  <li>All your drafts are listed under <strong>Drafts</strong> in the account menu, most recently edited first, with a short excerpt and their tags.</li>
-  <li>Publishing from a draft turns it into a post and removes the draft.</li>
-  <li>Drafts are private. Nobody else can see or open them.</li>
-</ul>
+<p>Choose <strong>Save draft</strong> and wait for confirmation. The editor also saves an unpublished draft after a pause. Publishing removes the draft from your private list. To edit a published post, open its menu and choose <strong>Edit post</strong>.</p>
+<p>If a save fails, retry or choose <strong>Save as a new draft</strong> to keep a separate copy. If the editor offers <strong>Restore writing</strong>, compare the local version with the server copy before discarding either. The browser checks for expired recovery text when reopening the editor. See <a href="#privacy-and-safety-browser">local storage</a>.</p>
 
 <h2 id="writing-posts-unsaved">Leaving with unsaved changes</h2>
 <p>If you try to leave the editor with changes you have not saved, ArabDev asks "Discard your changes?" You can stay and keep editing, or leave and lose the changes. The browser shows a similar warning if you try to close the tab.</p>
@@ -465,17 +445,34 @@
 <h2 id="writing-posts-safety">What happens to your post when you publish</h2>
 <p>The server checks and cleans every post before saving it. It keeps only the formatting the editor offers and removes anything else, including scripts, unknown tags, styles outside the allowed fonts, sizes and colors, and links that do not use <code>http</code>, <code>https</code> or <code>mailto</code>. Links in posts open in a new tab and are marked so search engines do not treat them as endorsements. The browser checks the post again before showing it. This double check keeps everyone who reads your post safe.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== FORMATTING REFERENCE -->
+<article class="panel panel-default wiki-article surface" id="article-summary" data-title="Summarize this article">
+<header class="panel-heading page-header">
+<h1 class="page-title">Summarize this article</h1>
+</header>
+<div class="panel-body prose">
+<p>Open an <strong>Article</strong> by its title. Questions, projects and notes do not have a summary button.</p>
+<h2 id="article-summary-use">Read the main points</h2>
+<ol>
+  <li>Choose <strong>Summarize this article</strong> above the text.</li>
+  <li>Read the selected sentences in their original order. Use the contents to check a section in context or choose <strong>Hide summary</strong> to collapse it.</li>
+</ol>
+<h2 id="article-summary-method">Where the sentences come from</h2>
+<p>Your browser ranks sentences by words they have in common and displays up to four excerpts in the original language. It uses paragraphs and list items, skipping code blocks, quotations and tables. A short article or one made up mostly of code may have too little prose to summarize.</p>
+<p>The reader uses the article already open on your device. Requesting a summary sends no text to an outside service and leaves the original post unchanged. See <a href="#writing-posts">Writing posts</a> for how authors choose a post type.</p>
+</div>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
+</article>
 <article class="panel panel-default wiki-article surface" id="formatting-reference" data-title="Formatting reference">
 <header class="panel-heading page-header">
 <div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev › <a href="#writing-posts">Writing posts</a></div>
 <h1 class="page-title">Formatting reference</h1>
 </header>
 <div class="panel-body prose">
-<p>A complete list of the editor's toolbar buttons, keyboard shortcuts and Markdown-style shortcuts. On Mac, use <kbd>⌘</kbd> wherever this page says <kbd>Ctrl</kbd>.</p>
+<p>Select a few words before applying inline formatting. For a list, heading, table or code block, place the cursor in the paragraph first. Use <a href="#writing-posts-preview">Preview</a> to check the result on a narrow screen.</p>
 
 <h2 id="formatting-reference-toolbar">Toolbar, from start to end</h2>
 <div class="table-wrap table-responsive">
@@ -551,6 +548,8 @@
 </div>
 <p>Typing or pasting a web address followed by a space turns it into a link automatically. Pasting an address while text is selected links that text.</p>
 
+<h2 id="formatting-reference-code">Code and copies</h2>
+<p>Use inline code for a name such as <code>fetch</code>. For several lines, choose a code block and paste the snippet. Keep explanations outside the block so Arabic reads right to left and code stays left to right. Check the published article for syntax highlighting. Use <strong>Copy code</strong> to copy the original text. If clipboard access is denied, select the text and copy it manually.</p>
 <h2 id="formatting-reference-tables">Working with tables</h2>
 <ol>
   <li>Choose the table button while your cursor is outside a table.</li>
@@ -582,7 +581,7 @@
 </div>
 <p>Do not rely on color alone to carry meaning: some readers cannot tell colors apart. Pair color with words such as "Warning:".</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== TAGS AND INTERESTS -->
@@ -592,7 +591,7 @@
 <h1 class="page-title">Tags and interests</h1>
 </header>
 <div class="panel-body prose">
-<p><strong>Tags</strong> describe what a post is about. <strong>Interests</strong> describe what a person works with. ArabDev connects the two: when a post's tag matches one of the 25 interests, the post counts as being about that interest, which shapes the <a href="#home-feed-for-you">For you</a> feed and developer suggestions.</p>
+<p>Use a tag such as <a href="https://arabdev.site/tags/python"><bdi>#python</bdi></a> to open a topic. Choose <strong>Follow topic</strong> to add it to followed topics in Explore. Set broader interests in your <a href="#profiles-editing">profile</a> to guide suggestions.</p>
 
 <h2 id="tags-and-interests-tag-rules">How tags are written</h2>
 <p>You can type tags however you like, and ArabDev turns each one into a tidy tag name:</p>
@@ -670,7 +669,7 @@
 <p>Every tag has a page at <code>/tags/name</code> listing its posts, newest first, 20 per page, with how many posts use it. You reach tag pages by clicking a tag on a post, an interest chip on a profile, a popular tag, or a tag in search results.</p>
 
 <h2 id="tags-and-interests-popular">Popular tags</h2>
-<p>The Popular tags list (in the side column and on Explore) ranks tags by how many posts used them in the last 30 days. If no posts were tagged in that time, it falls back to the all-time ranking. The list is refreshed every two minutes. The top three ranks are shown in red.</p>
+<p>Choose a popular tag below the introduction on the homepage or from the sidebar. Its page lists matching posts. If you use a feed reader, subscribe to the tag’s RSS address below.</p>
 
 <h2 id="tags-and-interests-rss">RSS feeds</h2>
 <p>If you use a feed reader, you can follow ArabDev without an account:</p>
@@ -681,7 +680,7 @@
 </ul>
 <p>Each feed holds the 20 newest posts, with their title and opening lines. Profile and tag pages announce their feed, so most readers find it if you paste the page's address.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== COMMENTS AND INTERACTIONS -->
@@ -691,7 +690,7 @@
 <h1 class="page-title">Comments and interactions</h1>
 </header>
 <div class="panel-body prose">
-<p>Under every post is an action row with five buttons: comment, repost, like, save and share. This article covers each of them.</p>
+<p>Under the post, choose a comment, repost, like, bookmark or share action. Use Share to pass on the link or Bookmarks to keep a <a href="#release-141">private note</a>. In a question, the author can mark a reply as the accepted answer.</p>
 
 <h2 id="comments-and-interactions-likes">Likes</h2>
 <p>The heart button likes a post; select it again to unlike. The heart fills in and turns red when you have liked a post, and the count updates immediately. The author gets a notification, and if you unlike before they read it, the notification is withdrawn.</p>
@@ -730,9 +729,9 @@
 <p>Anyone can read public posts and comments. If you are not signed in and select like, repost or save, ArabDev asks you to sign in and brings you back to the post afterwards.</p>
 
 <h2 id="comments-and-interactions-limits">Limits</h2>
-<p>To prevent abuse, each network can make up to 300 likes, saves and reposts per hour, and up to 60 comments per 10 minutes. Normal use never comes close.</p>
+<p>If ArabDev asks you to wait, pause before retrying an interaction. See <a href="#account-security-limits">request limits</a>.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== FOLLOWING AND DISCOVERY -->
@@ -742,7 +741,7 @@
 <h1 class="page-title">Following and discovery</h1>
 </header>
 <div class="panel-body prose">
-<p>Following someone puts their posts and reposts in your Following feed and ranks them higher in For you. This article explains following, how ArabDev suggests people, and the Explore page.</p>
+<p>Find people on the <a href="https://arabdev.site/developers">Developers</a> page. Choose <strong>Follow</strong> and open <a href="https://arabdev.site/dashboard?tab=following">Following</a> to read posts from your network. You can also <a href="#tags-and-interests">follow a topic</a> without following every author who writes about it.</p>
 
 <h2 id="following-and-discovery-following">Following and unfollowing</h2>
 <ul>
@@ -762,14 +761,12 @@
 <p>Candidates with the same score are ordered by how many followers they have, then by who joined most recently. ArabDev never suggests you to yourself, people you already follow, deactivated accounts, or anyone who turned off <strong>Show me in search and suggestions</strong>. Visitors who are not signed in see the most-followed developers.</p>
 
 <h2 id="following-and-discovery-explore">The Explore page</h2>
-<p>Explore is open to everyone, signed in or not. It contains:</p>
-<ul>
-  <li>A <strong>search</strong> box. See <a href="#search">Search</a>.</li>
-  <li><strong>Trending</strong>: choose a week, month or all-time range. Explore ranks posts in that range by weighted engagement (likes, twice the comments and three times the reposts), with newest posts breaking ties. An empty range stays empty. Results are paginated, 20 per page.</li>
-  <li><strong>Popular tags</strong> and <strong>developers to follow</strong>. On large screens these live in the side column; on smaller screens they appear at the top of Explore.</li>
-</ul>
+<p><a href="https://arabdev.site/explore">Explore</a> offers latest posts, trending posts and editorial picks. Select a type and language. For a question, filter for unanswered ones. For trending posts, choose the time range. Clear filters if there are no matches.</p>
+<p>Use <a href="https://arabdev.site/projects">Projects</a> to browse projects, or <a href="#search">search</a> for a developer or tag by name.</p>
+
+
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== SEARCH -->
@@ -779,7 +776,7 @@
 <h1 class="page-title">Search</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev searches posts, developers and tags from one box: in the top bar on large screens, behind the magnifying glass on phones, and on the Explore and Search pages.</p>
+<p>Type a term in the search box. Choose a suggestion to open it, or press Enter to open the results. If a search for <code>python</code> returns too many posts, switch to the tags tab or add another keyword.</p>
 
 <h2 id="search-live">Live suggestions</h2>
 <p>After you type two characters, ArabDev waits a moment (300 milliseconds) for you to stop typing, then shows suggestions grouped into Developers, Tags and Posts, up to five of each, and a final "See all results" line.</p>
@@ -814,7 +811,7 @@
 <h2 id="search-results-page">The results page</h2>
 <p>Pressing <kbd>Enter</kbd> or choosing "See all results" opens <code>/search?q=…</code>. Its tabs are All, Posts, Developers and Tags. <strong>All</strong> shows a short preview of each group with a "View all" button, and the other tabs show the complete list, 20 per page. If nothing matches, ArabDev suggests checking the spelling, trying a shorter phrase or searching for a tag.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== NOTIFICATIONS -->
@@ -824,7 +821,7 @@
 <h1 class="page-title">Notifications</h1>
 </header>
 <div class="panel-body prose">
-<p>Notifications tell you when people interact with you. They appear on the Notifications page, and a red badge with the number of unread notifications appears on the Notifications item in the navigation.</p>
+<p>Open the bell to see recent activity. To control which events appear, go to <a href="#settings-notifications">Settings → Notifications</a>. Email alerts about your account have a separate switch.</p>
 
 <h2 id="notifications-types">Kinds of notifications</h2>
 <div class="table-wrap table-responsive">
@@ -850,13 +847,15 @@
 </ul>
 
 <h2 id="notifications-reading">Reading notifications</h2>
-<p>Unread notifications have a tinted background, a bold name and a red dot with the word <strong>New</strong>, so they stand out without relying on color alone. Each shows who acted, what they did, the post title and, for comments, the comment itself. Selecting a notification marks it as read and opens the post or profile. <strong>Mark all as read</strong> clears every unread notification at once. Notifications are listed newest first, 20 per page.</p>
+<p>Choose the developer’s name or picture to open the profile. Choose the event text for the post or discussion. A follow notification opens the profile. Opening the item marks it as read. To clear the unread indicator for all items choose <strong>Mark all as read</strong>.</p>
 
 <h2 id="notifications-controls">Choosing what you are notified about</h2>
-<p>Go to <a href="#settings-notifications">Settings → Notifications</a> to turn each kind on or off. Turning a kind off stops new notifications of that kind; ones you already have stay. To control who can notify you with a mention, see <a href="#settings-privacy">Settings → Privacy</a>.</p>
-<div class="alert callout note"><span class="callout-title">No email notifications</span><p>ArabDev does not send notifications by email. The only emails it sends are password reset links you ask for.</p></div>
+<p>Open <a href="https://arabdev.site/settings/notifications">Settings → Notifications</a>. Switching off an event stops future alerts of that type. Existing items remain. In <a href="#settings-privacy">Privacy</a>, choose who can notify you by mentioning you.</p>
+<p>Likes, comments, reposts, follows and mentions appear in the app. For email about account security, updates and the optional digest, see <a href="#settings-notifications-email">email settings</a>.</p>
+
+
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== SETTINGS -->
@@ -866,7 +865,7 @@
 <h1 class="page-title">Settings</h1>
 </header>
 <div class="panel-body prose">
-<p>Settings are grouped into six sections: Account, Profile, Security, Appearance, Privacy and Notifications. On large screens the sections are listed on the side; on phones they are tabs across the top. Switches save as soon as you change them and show "Settings saved"; if saving fails, the switch returns to its previous position and an error explains why.</p>
+<p>Open <a href="https://arabdev.site/settings">Settings</a> from your account menu. Use Account for your email and password, Profile for public details and Security for devices, GitHub and two-factor authentication. Appearance, Privacy and Notifications control what you see and what others can see.</p>
 
 <h2 id="settings-account">Account</h2>
 <h3 id="settings-account-username">Username</h3>
@@ -880,7 +879,8 @@
 </ol>
 <p>The new address must not belong to another account. Until the code is entered, nothing changes. See <a href="#account-security-codes">Confirmation codes</a>.</p>
 <h3 id="settings-account-password">Password</h3>
-<p>Enter your current password, a new one and the new one again. The new password must follow the <a href="#getting-started-password-rules">password rules</a> and differ from the current one. ArabDev then emails a six-digit code to your address; the new password takes effect only when you enter it. Changing your password signs you out everywhere else, you stay signed in on the device you used, and you receive an email confirming the change.</p>
+<p>Enter your current password, then enter the new one twice. Choose <strong>Change password</strong>, finish the security check and enter the email code if requested. Use a different password from the current one. If it is rejected, see <a href="#account-security-leaked">password checks</a>. If you cannot sign in, use <a href="#account-security-reset">Forgot password?</a></p>
+
 <h3 id="settings-account-delete">Deleting your account</h3>
 <p><strong>Delete my account</strong> permanently removes your account after you confirm with your password. Your posts, comments, replies, likes, reposts, bookmarks, follows, drafts, notifications and uploaded files are all deleted, and the counts on other people's posts are updated. This cannot be undone. If you want to keep a copy of your work, use <a href="#settings-security-data">Download my data</a> first.</p>
 
@@ -893,7 +893,7 @@
 <table class="table table-striped">
   <thead><tr><th scope="col">Setting</th><th scope="col">When on (default)</th><th scope="col">When off</th></tr></thead>
   <tbody>
-    <tr><td>Email me a code when signing in</td><td>Every sign-in is confirmed with a six-digit code sent to your email, so a stolen password alone is not enough.</td><td>Your password is enough to sign in. Creating an account and changing your email or password still need a code.</td></tr>
+    <tr><td>Email me a code when signing in</td><td>You receive an email code for sign-in unless you use an authenticator app.</td><td>Email sign-in codes are skipped. This does not disable the authenticator app or the checks for registration, password and email changes.</td></tr>
     <tr><td>Tell me about account changes</td><td>You get an email when your password changes or a new browser signs in.</td><td>No such emails. A notice to your <em>old</em> address when your email changes is always sent.</td></tr>
   </tbody>
 </table>
@@ -909,9 +909,7 @@
 </ul>
 <p>If you see a browser you do not recognise, sign it out and <a href="#settings-account-password">change your password</a>.</p>
 <h3 id="settings-security-data">Your data</h3>
-<p><strong>Download my data</strong> saves one JSON file with everything your account holds: your account details, profile, settings, interests, posts, drafts, comments, the posts you liked and saved, and the people you follow. Downloading changes nothing. Passwords, session tokens and other people's private information are never included. You can download it five times an hour.</p>
-
-<p>The file also lists the accounts you blocked, the reports you sent, and whether the authenticator app is on.</p>
+<p>Choose <strong>Download my data</strong> to save a JSON copy of account details, published content, drafts, interactions, bookmarks, collections and notes. The file does not include your password or session tokens. Keep the export on a private device. See <a href="https://privacy.arabdev.site/en/#your-rights">Your rights</a> for help with other requests.</p>
 
 <h2 id="settings-appearance">Appearance</h2>
 <ul>
@@ -941,13 +939,11 @@
 <h2 id="settings-notifications">Notifications</h2>
 <p>Five switches, all on by default: likes on your posts, comments and replies, new followers, reposts of your posts, and mentions.</p>
 <h3 id="settings-notifications-email">Email</h3>
-<ul>
-  <li><strong>Tell me about account changes</strong>: the same switch as under Security.</li>
-  <li><strong>What changed in ArabDev</strong>: an occasional note when a release adds something worth knowing about. Off by default.</li>
-</ul>
-<p>ArabDev never sends marketing email, and your address is never shared or sold.</p>
+<p>Account alerts cover new sign-ins and security changes. Release emails and the optional <strong>Weekly reading digest</strong> have separate controls. If the digest is available, use its switch or the unsubscribe link in the email to stop it. Confirmation codes and password reset links are tied to requests you make.</p>
+
+
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== PRIVACY AND SAFETY -->
@@ -957,8 +953,7 @@
 <h1 class="page-title">Privacy and safety</h1>
 </header>
 <div class="panel-body prose">
-<p>This article is a practical summary. The full, binding text is the <a href="https://privacy.arabdev.site/en/" target="_blank" rel="noopener">ArabDev Privacy Policy</a>.</p>
-<div class="alert callout important"><span class="callout-title">Our promise</span><p>ArabDev does not sell, rent or trade your personal information, and it does not use it to target ads. ArabDev runs no analytics or tracking scripts of its own; the only outside code is Google’s ad script, which is asked for non-personalised ads, and Cloudflare’s security check. See <a href="#ads">Ads on ArabDev</a> and <a href="#account-security-bots">The security check</a>.</p></div>
+<p>Your posts are public. Drafts, bookmarks, notes and collections are private to your account. To check how stored data is handled or request a copy, read the <a href="https://privacy.arabdev.site/en/">privacy policy</a>.</p>
 
 <h2 id="privacy-and-safety-public">What is public and what is private</h2>
 <div class="table-wrap table-responsive">
@@ -980,22 +975,8 @@
 </div>
 
 <h2 id="privacy-and-safety-browser">What ArabDev keeps in your browser</h2>
-<div class="table-wrap table-responsive">
-<table class="table table-striped">
-  <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Purpose</th></tr></thead>
-  <tbody>
-    <tr><td><code>arabdev_refresh</code></td><td>Cookie (HttpOnly)</td><td>Keeps you signed in. Scripts cannot read it, and it is only sent to the sign-in endpoints.</td></tr>
-    <tr><td><code>arabdev.lang</code></td><td>Local storage</td><td>Your interface language.</td></tr>
-    <tr><td><code>arabdev.mode</code></td><td>Local storage</td><td>Light, dark or system theme.</td></tr>
-    <tr><td><code>arabdev.session</code></td><td>Local storage</td><td>A yes/no hint that this browser has signed in, so visitors are not sent an unnecessary sign-in check.</td></tr>
-    <tr><td><code>arabdev.appearance.v1</code></td><td>Local storage</td><td>Display preferences, including site and reading widths. These sync with your account when signed in.</td></tr>
-    <tr><td><code>arabdev.editor.v1.*</code></td><td>Local storage</td><td>A recovery copy for the current account and document. It can remain on the device after sign-out.</td></tr>
-    <tr><td><code>mui-color-scheme-light</code>, <code>mui-color-scheme-dark</code></td><td>Local storage</td><td>Older versions stored theme choices here. These entries may still appear in your browser. The current interface uses <code>arabdev.mode</code>.</td></tr>
-    <tr><td><code>react-router-scroll-positions</code></td><td>Session storage</td><td>Remembers your scroll position when you go back. Cleared when the tab closes.</td></tr>
-  </tbody>
-</table>
-</div>
-<p>That is the complete list of what ArabDev itself stores. ArabDev sets no advertising or analytics cookies; Google (for the ads) and Cloudflare (for the security check) may store their own, as the <a href="https://privacy.arabdev.site/en/#cookies-and-storage" target="_blank" rel="noopener">Privacy Policy</a> explains.</p>
+<p>A session cookie renews your sign-in. When using GitHub, a separate temporary cookie connects the return from GitHub to the browser that started the request. Language, theme, appearance and a sign-in hint are kept locally.</p>
+<p>The editor can store a recovery copy on your device. On opening the relevant editor it removes invalid copies and those older than seven days. Signing out alone may leave a copy on a shared computer. Save the intended draft first, then clear the site data. See <a href="#writing-posts-drafts">Drafts</a>.</p>
 
 <h2 id="privacy-and-safety-images">Images and hidden metadata</h2>
 <p>Photos taken on phones often carry hidden information such as the date, the camera and the GPS location. ArabDev re-encodes every uploaded image into a new file, which leaves that information behind. Only the picture itself is stored and shown.</p>
@@ -1028,7 +1009,7 @@
   <li>Links in posts lead to other websites that have their own privacy practices.</li>
 </ul>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== ACCOUNT SECURITY -->
@@ -1038,30 +1019,17 @@
 <h1 class="page-title">Account security</h1>
 </header>
 <div class="panel-body prose">
-<p>How ArabDev protects your account, and what you can do to help.</p>
+<p>Start in <strong>Settings → Security</strong>. Review the devices that are signed in, set up an authenticator and keep your recovery codes somewhere you can reach without your phone. For a password change use <a href="#settings-account-password">Account</a>.</p>
 
 <h2 id="account-security-passwords">How passwords are stored</h2>
 <p>ArabDev never stores your password. It stores a one-way hash made with Argon2id, a method designed to be slow and memory-hungry for anyone trying to guess passwords. Even the people running ArabDev cannot see your password. When you sign in, ArabDev hashes what you typed and compares the results.</p>
 
 <h2 id="account-security-codes">Confirmation codes</h2>
-<p>A password can be guessed, reused from another site or read over someone's shoulder. So the actions that matter most are confirmed with a six-digit code sent to your email:</p>
-<ul>
-  <li><strong>Creating an account.</strong> The account is created only once the code is entered, so a mistyped address cannot leave behind an account nobody can reach.</li>
-  <li><strong>Signing in</strong>, unless you switched this off under <a href="#settings-security-signin">Settings → Security</a>.</li>
-  <li><strong>Changing your email.</strong> The code goes to the <em>new</em> address.</li>
-  <li><strong>Changing your password.</strong> The new password takes effect only when the code is entered.</li>
-</ul>
-<p>The screen shows which inbox to check, partly hidden (for example <span dir="ltr">l***a@example.com</span>), and a countdown. The code:</p>
-<ul>
-  <li>arrives from <span dir="ltr">noreply@arabdev.site</span>, with the code at the start of the subject line;</li>
-  <li>is valid for 10 minutes and works once;</li>
-  <li>allows five tries; after that, start again;</li>
-  <li>can be sent again after 60 seconds, up to four times. Only the newest code works.</li>
-</ul>
-<p>Typing the sixth digit submits the code; you do not need to press a button. ArabDev stores only a keyed hash of each code, never the code itself.</p>
-<div class="alert callout warning"><span class="callout-title">Never share a code</span><p>ArabDev will never ask you for a code or your password, by email, message or anywhere else. If someone asks, it is an attempt to take over your account.</p></div>
+<p>When asked for an email code, open the latest message for the action you started. It may be a new account, a sign-in or a change to your email or password. For a new address, check the new inbox.</p>
+<p>Enter the six digits within ten minutes. If no message arrives, check spam and the address shown, then wait for the resend option. A replacement invalidates the old code. Enter it only on ArabDev. Never forward a verification or recovery code to support.</p>
+
 <h3 id="account-security-alerts">Security alerts</h3>
-<p>ArabDev emails you when your password changes and when a new browser signs in, with the browser and network address it used, so you can tell whether it was you. When your email address changes, the <em>old</em> address is always told. You can switch the other alerts off under <a href="#settings-security-signin">Settings → Security</a>.</p>
+<p>Account alerts can warn you about a sign-in, a password change, a recovery code or suspicious session activity. If the time or action is unfamiliar, go directly to ArabDev, end other sessions, change your password and contact <a href="#contact-security">support</a>. A change of address also triggers a notice to the old address.</p>
 
 <h2 id="account-security-two-factor">Authenticator app</h2>
 <p>An authenticator app on your phone makes a new six-digit code every 30 seconds. With one turned on, signing in needs your password and the code the app shows at that moment, so someone who learns your password still can't get in. ArabDev works with Google Authenticator, Microsoft Authenticator, 1Password, Authy and any other app that supports standard time-based codes (TOTP).</p>
@@ -1081,15 +1049,12 @@
 <p>With account alerts on (they are by default), ArabDev emails you when the app is turned on or off, when a recovery code is used, with how many are left, and when new recovery codes are made.</p>
 
 <h2 id="account-security-leaked">Leaked passwords</h2>
-<p>Passwords stolen from other sites end up in lists that attackers try everywhere. When you choose a new password, ArabDev checks it against the Have I Been Pwned list of passwords from public breaches and refuses it if it is there, with the message "This password has turned up in a data breach". Your password is not sent: only the first five characters of its SHA-1 hash are, and the comparison happens on ArabDev's server. If the list can't be reached, the password is accepted.</p>
+<p>When you register, change a password or use a reset link, the server rejects common passwords and checks for known leaks. It sends the first five characters of a SHA-1 hash to Have I Been Pwned and checks the returned candidates locally. The provider does not receive your password or the complete hash.</p>
+<p>If your choice is common or compromised, use a unique passphrase. If the lookup is unavailable, the change cannot finish. Wait and retry. See <a href="#getting-started-password-rules">password requirements</a>.</p>
 
 <h2 id="account-security-bots">The security check</h2>
-<p>Cloudflare Turnstile checks that a real browser, not a script, is sending a request. Signing in, signing up, resetting a password, changing your email or password, publishing and commenting each get a check of their own. Everything else you do while signed in (likes, saves, reposts, follows, blocks, reports, uploads, drafts, edits and profile changes) is covered by a check that runs in the background about once every 30 minutes. For almost everyone all of this is invisible. Once in a while Cloudflare shows a small box to tick, above a button or at the bottom of the screen.</p>
-<ul>
-  <li>Each pass from Turnstile is used once and expires after five minutes, and ArabDev checks it with Cloudflare before doing anything. The background check is traded for a 30-minute pass that works only for your account; signing out everywhere or changing your password cancels it.</li>
-  <li>If you see "Please complete the security check and try again" or "We couldn't confirm you're not a robot", reload the page and try again. Strict privacy extensions or blocked scripts from <span dir="ltr">challenges.cloudflare.com</span> can stop the check from running.</li>
-  <li>Turnstile does not tell ArabDev who you are, and its result is not stored.</li>
-</ul>
+<p>Cloudflare Turnstile may run without a prompt. Complete any check shown before registering, signing in, requesting or using a reset link, changing email or password, publishing or commenting. The server verifies the token for that action before it proceeds.</p>
+<p>Other signed-in actions, including editing a post and changing a profile, use a short-lived verification tied to this session. The app renews it as needed. If verification expires, complete a fresh check. If the service is unavailable, keep a copy of unsaved text and retry later. Never send tokens to support.</p>
 
 <h2 id="account-security-sessions">How sessions work</h2>
 <ul>
@@ -1113,7 +1078,7 @@
 </ol>
 
 <h2 id="account-security-limits">Protection against guessing and abuse</h2>
-<p>ArabDev limits how often sensitive actions can be repeated. When a limit is reached you see "Too many attempts. Wait a moment and try again." The limits are shared by all of ArabDev's servers, and the network address they count is the one ArabDev's own hosting recorded, which a visitor cannot fake.</p>
+<p>Repeated actions can trigger temporary network or account limits. Wait before retrying. If you share a network, others may have used part of the allowance. The table lists default limits, which can vary by deployment.</p>
 <div class="table-wrap table-responsive">
 <table class="table table-striped">
   <thead><tr><th scope="col">Action</th><th scope="col">Limit per network</th></tr></thead>
@@ -1171,7 +1136,7 @@
   <li>Check <a href="#settings-security-devices">Where you are signed in</a> now and then. If you think someone else knows your password, change it: that signs every other device out.</li>
 </ul>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== ADS -->
@@ -1181,7 +1146,7 @@
 <h1 class="page-title">Ads on ArabDev</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev shows ads to pay for its servers. Most come from Google AdSense; sponsors who deal with us directly and ArabDev's own notices fill the rest. They have fixed places, are always labelled, and are never put inside posts or comments.</p>
+<p>An advertisement may appear beside public content or between posts. Look for the advertisement or sponsor label. See <a href="https://privacy.arabdev.site/en/#advertising">advertising and privacy</a> for the difference between Google units and direct sponsorships.</p>
 
 <h2 id="ads-placement">Where ads appear</h2>
 <ul>
@@ -1200,11 +1165,7 @@
 </ul>
 
 <h2 id="ads-selection">How ads are chosen</h2>
-<ul>
-  <li><strong>Google ads</strong> are requested in <em>non-personalised</em> mode. Google chooses them by the content of the page and your approximate region, never by a profile of what you read or who you are.</li>
-  <li><strong>Direct sponsor and ArabDev ads</strong> are chosen only by where they appear, your interface language and the page number, which rotates them predictably.</li>
-</ul>
-<p><strong>ArabDev never gives your account information to Google or to any advertiser.</strong> Your name, username, email, interests, posts, likes and follows stay with ArabDev. Because Google's ad code runs in your browser, Google can see what any website can, such as your IP address and the page you are on; see the <a href="https://privacy.arabdev.site/en/#advertising" target="_blank" rel="noopener">Advertising section of the Privacy Policy</a>.</p>
+<p>ArabDev requests non-personalised ads from Google AdSense. Google receives technical data when its script loads. Direct sponsor and house placements are served separately by ArabDev.</p>
 
 <h2 id="ads-counting">What is counted</h2>
 <p>For direct sponsor and ArabDev ads, ArabDev keeps two totals: how many times each was shown and how many times it was clicked. Google counts views and clicks of its own ads to pay ArabDev, and ArabDev sees only those totals. None of these numbers are linked to you or to any account.</p>
@@ -1215,7 +1176,7 @@
 <h2 id="ads-blocking">If you use an ad blocker</h2>
 <p>That is your choice. ArabDev works the same with ads blocked and never hides anything behind them. If a blocker also stops Cloudflare's security check, sign-in and posting may ask you to try again; see <a href="#account-security-bots">The security check</a>.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== COMMUNITY GUIDELINES -->
@@ -1225,7 +1186,7 @@
 <h1 class="page-title">Community guidelines</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev works best when it stays technical, generous and respectful. These guidelines describe what that means in practice.</p>
+<p>Explain the technical problem, name your sources and direct feedback at the work. Use <a href="#community-guidelines-reporting">Report post</a> for a violation, or <a href="#contact-security">contact support privately</a> about a security issue.</p>
 
 <h2 id="community-guidelines-do">Do</h2>
 <ul>
@@ -1261,7 +1222,7 @@
 <p>Discussing vulnerabilities, defensive techniques and how attacks work is welcome, because it is how developers learn to build safer software. Publish details about a specific, unpatched vulnerability in someone else's product only after giving them a reasonable chance to fix it. If you find a security problem in ArabDev itself, report it privately to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> rather than posting it (see <a href="#contact-security">Reporting a security problem</a>).</p>
 
 <h2 id="community-guidelines-reporting">Reporting a post</h2>
-<p>If a post breaks these guidelines, open its <strong>⋯</strong> menu and choose <strong>Report post</strong>. Pick the reason that fits best (spam or advertising, harassment or bullying, hate speech, sexual content, violence or threats, false or misleading information, someone's private information, copyright infringement, or something else) and, if you like, add a few words for the moderators. You need to be signed in, and you cannot report your own posts.</p>
+<p>Open the post’s menu, select <strong>Report post</strong>, choose the reason, add context without sharing secrets, and choose <strong>Send report</strong>. For a comment or profile, send its link to <a href="#contact-reports">support</a>.</p>
 <ul>
   <li>The author gets an email saying the post was reported and why. It never says who reported it.</li>
   <li>The ArabDev team gets an email with the details and a link to review the report.</li>
@@ -1281,7 +1242,7 @@
 </ul>
 <p>A moderator can combine removing the post with a restriction or a suspension, and can add a short note that is emailed to the author with the decision. Moderators cannot restrict or suspend another moderator. If you think a decision was a mistake, write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> and the team will look at it again; restrictions and suspensions can be lifted early.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== ACCESSIBILITY AND LANGUAGES -->
@@ -1291,7 +1252,7 @@
 <h1 class="page-title">Accessibility and languages</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev aims to be usable by everyone, with any input method and in either of its languages.</p>
+<p>Choose Arabic or English and a light, dark or system theme. The layout follows the interface language. In a post, paragraphs can switch direction independently. For larger text or a different width, open <a href="https://arabdev.site/appearance">Appearance</a>.</p>
 
 <h2 id="accessibility-and-languages-languages">Arabic and English</h2>
 <ul>
@@ -1327,7 +1288,7 @@
   <li>The layout works from small phones to wide screens, and you can zoom in without losing content.</li>
 </ul>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== FAQ -->
@@ -1337,6 +1298,7 @@
 <h1 class="page-title">Frequently asked questions</h1>
 </header>
 <div class="panel-body prose">
+<p>For short answers about reading articles, start with <a href="#article-summary">summaries</a> and <a href="#formatting-reference-code">copying code</a>. For errors, see <a href="#troubleshooting">Troubleshooting</a>.</p>
 
 <h2 id="faq-account">Account</h2>
 <h3 id="faq-free">Is ArabDev free?</h3>
@@ -1394,13 +1356,14 @@
 <h3 id="faq-app">Is there a mobile app?</h3>
 <p>ArabDev is a responsive website designed for phones as well as computers, and you can add it to your home screen: in your phone’s browser menu choose <strong>Add to Home screen</strong> (or <strong>Install app</strong>). It then opens full screen with its own icon. There is no separate app-store app.</p>
 <h3 id="faq-code">Why does ArabDev email me a code?</h3>
-<p>To make sure it is really you. Signing in, creating an account and changing your email or password are confirmed with a six-digit code, so a stolen password alone cannot open your account. See <a href="#account-security-codes">Confirmation codes</a>. If you turned on an authenticator app, signing in asks for a code from the app instead of an email.</p>
+<p>A code confirms access to your inbox during registration or a change of email or password. Your <a href="#settings-security">security settings</a> determine the sign-in challenge. Use the authenticator code when the app is enabled, or a recovery code if you lost access to the app.</p>
+
 <h3 id="faq-contribute">Can I contribute to ArabDev?</h3>
 <p>Yes. See <a href="#contributing-and-license">Contributing and license</a>, or write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>.</p>
 <h3 id="faq-contact">How do I contact ArabDev?</h3>
 <p>For help, bugs and reports write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a>; for sponsorship, contributions and other questions write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>. See <a href="#contact">Contact and support</a>.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== TROUBLESHOOTING -->
@@ -1410,7 +1373,7 @@
 <h1 class="page-title">Troubleshooting</h1>
 </header>
 <div class="panel-body prose">
-<p>Common problems and how to fix them. Messages are quoted as they appear in the English interface.</p>
+<p>Keep any unsaved text before reloading. If several pages fail together, check the connection and retry. If a verification or password check is unavailable, wait for the service to recover. A password rejected as common or leaked needs to be replaced.</p>
 
 <h2 id="troubleshooting-signin">Signing in</h2>
 <div class="table-wrap table-responsive">
@@ -1473,13 +1436,14 @@
 </ul>
 
 <h2 id="troubleshooting-display">Display</h2>
+<p>Missing summary? Open the full article rather than its feed preview and check the post type. Only headings and subheadings with text appear in the contents. A profile can hide its lists without hiding the counts. See <a href="#profiles-lists">profiles</a>.</p>
 <ul>
   <li><strong>The layout is mirrored the wrong way.</strong> The direction follows the language. Switch the language in the account menu or Settings → Appearance.</li>
   <li><strong>Dark mode does not follow my device.</strong> Set the theme to System.</li>
   <li><strong>"Can't reach the server."</strong> Check your internet connection and reload the page.</li>
 </ul>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== CONTACT -->
@@ -1489,7 +1453,7 @@
 <h1 class="page-title">Contact and support</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev has two email addresses, one for getting help and one for everything else. Write in Arabic or English; a person reads every message. The same information is on the app's own <a href="https://arabdev.site/contact" dir="ltr">Contact page</a>, and <a href="https://arabdev.site/about" dir="ltr">About ArabDev</a> explains who runs the platform.</p>
+<p>Write in Arabic or English using the addresses on the <a href="https://arabdev.site/contact">contact page</a>. We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve.</p>
 
 <h2 id="contact-addresses">Which address to use</h2>
 <div class="table-wrap table-responsive">
@@ -1521,7 +1485,7 @@
 <p>Send security problems privately to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> with the subject "Security", and do not publish them until they are fixed. Include the steps to reproduce the problem and what an attacker could do with it. Please do not access other people's data or disrupt the service while testing.</p>
 
 <h3 id="contact-privacy">Privacy requests</h3>
-<p>To get a copy of your data, correct it, or ask a question about how it is used, write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> from your account's email address. Requests are acknowledged within 7 days and answered within 30. See the <a href="https://privacy.arabdev.site/en/#your-rights" target="_blank" rel="noopener">Privacy Policy</a> for your rights.</p>
+<p>For access, correction or deletion requests, write from your account address to <a href="mailto:support@arabdev.site">support@arabdev.site</a>. Include your username. See <a href="https://privacy.arabdev.site/en/#your-rights">your rights</a>.</p>
 
 <h2 id="contact-hello">Sponsors, contributors and partners</h2>
 <p>Write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> if you would like to:</p>
@@ -1549,7 +1513,7 @@
 </div>
 <p>ArabDev will only ever email you from an <span dir="ltr">@arabdev.site</span> address, and never asks for your password by email. Treat any other message claiming to be from ArabDev as suspicious.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== GLOSSARY -->
@@ -1559,6 +1523,8 @@
 <h1 class="page-title">Glossary</h1>
 </header>
 <div class="panel-body prose">
+<p>A <a href="#article-summary">summary</a> is a selection of original sentences. A <a href="#writing-posts-drafts">recovery copy</a> is text kept in this browser to help you resume a draft.</p>
+
 <dl>
   <dt><strong>Authenticator app</strong></dt><dd>A phone app, such as Google Authenticator, that makes a new six-digit sign-in code every 30 seconds. Optional; see <a href="#account-security-two-factor">Authenticator app</a>.</dd>
   <dt><strong>Bookmark</strong></dt><dd>A private save of a post, listed on your Bookmarks page and the Saved tab of your profile.</dd>
@@ -1586,21 +1552,49 @@
   <dt><strong>Username</strong></dt><dd>Your unique handle, used in your profile address and in mentions.</dd>
 </dl>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
+<article class="panel panel-default wiki-article surface" id="release-15" data-title="ArabDev 1.5 guide">
+<header class="panel-heading page-header">
+<h1 class="page-title">ArabDev 1.5 guide</h1>
+</header>
+<div class="panel-body prose">
+<p>Start at <a href="https://arabdev.site/">arabdev.site</a> to browse public posts and popular tags. Sign in to open <a href="https://arabdev.site/dashboard">your feed</a>. Choose the language and display mode in the footer.</p>
+<h2 id="release-15-reading">Reading and profiles</h2>
+<p>Open an author’s name, handle or picture to see their <a href="#profiles">profile</a>. In notifications the author and the post have separate links. From an article, jump to a heading in its contents or use <a href="#article-summary">Summarize this article</a>.</p>
+<h2 id="release-15-access">Access and help</h2>
+<p>Read about <a href="#account-security-bots">verification checks</a> and <a href="#account-security-leaked">why a password may be refused</a>. Look for the welcome email after creating your account. If a check fails repeatedly, see <a href="#troubleshooting">Troubleshooting</a> or <a href="#contact">contact support</a>.</p>
+</div>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
+</article>
 <article class="panel panel-default wiki-article surface" id="release-141" data-title="Sorting and filtering bookmarks">
 <header class="panel-heading page-header">
 <ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
 <h1 class="page-title">Sorting and filtering bookmarks (1.4.1)</h1>
 </header>
-<div class="panel-body prose"><p>Open Bookmarks and choose a collection or keep all saved posts in view. Select “With a private note” to revisit posts you annotated. Select “Oldest saves first” to start where your reading list began. You can use both options together. Open “Manage collections” to create a collection or rename or delete the selected one.</p><h2 id="site-width">Site width in version 1.4.1</h2><p>The homepage, navigation bar and feed now use more of the screen. Choose standard, wide or full site width from the customization control or Appearance page. Article reading width has its own setting. Wide is the default layout.</p></div></article>
+<div class="panel-body prose">
+<p>In <a href="https://arabdev.site/bookmarks">Bookmarks</a>, choose a collection. Select <strong>With a private note</strong> to find annotated posts and <strong>Oldest saves first</strong> to start with your earliest saves. Use either filter or both. Under <strong>Manage collections</strong> you can add a collection, rename it or remove it without losing the saved posts.</p>
+
+<h2 id="site-width">Site width in version 1.4.1</h2>
+<p>Choose Standard, Wide or Full width on the <a href="https://arabdev.site/appearance">Appearance page</a>. Site width affects navigation, the homepage and your feed. The separate reading width controls the article column.</p>
+</div>
+</article>
 <article class="panel panel-default wiki-article surface" id="release-14" data-title="What is new in 1.4">
 <header class="panel-heading page-header">
 <ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
 <h1 class="page-title">What is new in 1.4</h1>
 </header>
-<div class="panel-body prose"><p>Open Make it yours from the sliders icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or tinted background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</p><p>Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</p><p>Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</p><p>Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</p><p>GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</p><p>The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</p></div></article>
+<div class="panel-body prose">
+<p>Looking for a feature introduced in 1.4? Go directly to <a href="#settings-appearance">Appearance</a>, <a href="#writing-posts-drafts">Draft recovery</a>, <a href="#following-and-discovery-explore">Explore filters</a> or <a href="#getting-started-account">GitHub sign-in</a>.</p>
+<p>Open Make it yours from the sliders icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or tinted background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</p>
+<p>Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</p>
+<p>Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</p>
+<p>Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</p>
+<p>GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</p>
+<p>The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</p>
+</div>
+</article>
 
 <!-- ================================================================== DEVELOPERS OVERVIEW -->
 <article class="panel panel-default wiki-article surface" id="developers-overview" data-title="Architecture overview">
@@ -1609,7 +1603,7 @@
 <h1 class="page-title">Architecture overview</h1>
 </header>
 <div class="panel-body prose">
-<p>ArabDev is a single-page web application backed by a REST API. This article describes how the pieces fit together.</p>
+<p>The React client requests data from FastAPI. The API checks access and validates input before services use SQLAlchemy. The wiki, privacy policy and patch notes are separate static sites using Bootstrap 3.4.1 and jQuery. See <a href="#self-hosting">local setup</a> and <a href="#api-reference">API examples</a>.</p>
 
 <h2 id="developers-overview-stack">Technology</h2>
 <div class="table-wrap table-responsive">
@@ -1709,7 +1703,9 @@ ruff check .
 ruff format --check .
 pip-audit
 
-cd frontend
+cd ../frontend
+npm ci
+npm test
 npm run lint
 npm run format:check
 npm run build</code></pre>
@@ -1724,6 +1720,7 @@ npm run build</code></pre>
 <h1 class="page-title">Running and self-hosting</h1>
 </header>
 <div class="panel-body prose">
+<p>Run these commands in a fresh checkout with a new, isolated database. Check the database URL before setup. Do not run the demo seed against a database with user content.</p>
 
 <h2 id="self-hosting-local">Running locally</h2>
 <pre><code># Backend
@@ -1738,7 +1735,7 @@ uvicorn app.main:app --reload --port 8000
 
 # Frontend (second terminal)
 cd frontend
-npm install
+npm ci
 npm run dev                   # http://localhost:5173</code></pre>
 <p>The development server forwards <code>/api</code> and <code>/media</code> to the API on port 8000 and serves this wiki, the privacy policy and the patch notes at <code>/wiki/</code>, <code>/privacy/</code> and <code>/patch-notes/</code>.</p>
 
@@ -1761,16 +1758,16 @@ npm run dev                   # http://localhost:5173</code></pre>
     <tr><td><code>REFRESH_TOKEN_EXPIRE_DAYS</code></td><td>30</td><td>"Keep me signed in" lifetime.</td></tr>
     <tr><td><code>RATE_LIMIT_ENABLED</code></td><td><code>true</code></td><td>Turns rate limiting on or off.</td></tr>
     <tr><td><code>TRUSTED_PROXY_HOPS</code></td><td>1</td><td>How many proxies in front of the API append to <code>X-Forwarded-For</code>. 1 fits Vercel and the Docker nginx; add one per extra proxy, such as Cloudflare’s orange-cloud proxy.</td></tr>
-    <tr><td><code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code>, <code>SMTP_STARTTLS</code> or <code>SMTP_SSL</code></td><td>unset, 587</td><td>Outgoing mail. Without a host, emails are written to the log instead.</td></tr>
+    <tr><td><code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code>, <code>SMTP_STARTTLS</code> or <code>SMTP_SSL</code></td><td>unset, 587</td><td>Connect an SMTP provider. Use a local test mailbox for development. Codes are omitted from logs.</td></tr>
     <tr><td><code>MAIL_FROM</code></td><td><code>ArabDev &lt;noreply@arabdev.site&gt;</code></td><td>Sender of every email. Replies go to the support address.</td></tr>
-    <tr><td><code>EMAIL_CODES_ENABLED</code></td><td>follows the mail setup</td><td>Emailed six-digit codes. Unset: on in development, and in production only once SMTP is configured. <code>false</code> switches them off instantly if mail breaks.</td></tr>
-    <tr><td><code>TURNSTILE_SITE_KEY</code>, <code>TURNSTILE_SECRET_KEY</code></td><td>unset</td><td>Cloudflare Turnstile. The check runs only when both are set. Cloudflare’s test keys work on localhost.</td></tr>
+    <tr><td><code>EMAIL_CODES_ENABLED</code></td><td>Required in production</td><td>Production enforces email verification for email registration and account changes. Configure SMTP for delivery. Development follows the SMTP setting unless overridden. Sign-in follows the account’s security settings.</td></tr>
+    <tr><td><code>TURNSTILE_SITE_KEY</code>, <code>TURNSTILE_SECRET_KEY</code></td><td>unset</td><td>Set both keys and check allowed hostnames. Missing or invalid production credentials block protected actions.</td></tr>
     <tr><td><code>SPA_SHELL_URL</code>, <code>SPA_SHELL_PATH</code></td><td><code>FRONTEND_URL/app.html</code></td><td>Where the API reads the built app shell that it writes public pages into: a URL to fetch, or a file path. Docker Compose sets the URL to the frontend container.</td></tr>
     <tr><td><code>ADMIN_USERNAMES</code></td><td>unset</td><td>Comma-separated usernames that act as moderators, in addition to accounts with the administrator flag (<code>python -m app.cli make-admin</code>).</td></tr>
     <tr><td><code>MODERATION_EMAIL</code></td><td>the support address</td><td>Where new reports are emailed.</td></tr>
     <tr><td><code>REPORT_AUTO_HIDE_THRESHOLD</code></td><td>3</td><td>How many different people must report a post before it is hidden until reviewed.</td></tr>
     <tr><td><code>REPORT_RETENTION_DAYS</code></td><td>365</td><td>How long decided reports are kept before the scheduled clean-up deletes them.</td></tr>
-    <tr><td><code>PWNED_PASSWORDS_ENABLED</code></td><td><code>true</code></td><td>Checks new passwords against Have I Been Pwned's list of leaked passwords. Turn it off on a server without internet access.</td></tr>
+    <tr><td><code>PWNED_PASSWORDS_ENABLED</code></td><td><code>true</code></td><td>Required in production. A failed lookup blocks new passwords. Disable only in isolated local tests.</td></tr>
     <tr><td><code>INDEXNOW_ENABLED</code></td><td>on in production</td><td>Tells Bing, Yandex and the other IndexNow engines when a post is published, edited or deleted. The key file is served at <code>/&lt;key&gt;.txt</code>, and the key is derived from <code>SECRET_KEY</code>.</td></tr>
   </tbody>
 </table>
@@ -1805,9 +1802,11 @@ npm run dev                   # http://localhost:5173</code></pre>
 <p>With SQLite, back up <code>arabdev.db</code> and the media folder; while the API is running, use <code>sqlite3 arabdev.db ".backup backup.db"</code> for a consistent copy. With PostgreSQL, use your provider's backups (Neon keeps a restore window) or <code>pg_dump</code>; images are inside the database, so one dump covers everything.</p>
 
 <h2 id="self-hosting-email">Email</h2>
-<p>ArabDev sends mail over SMTP (<code>backend/app/services/email_service.py</code>): confirmation codes, security alerts and password reset links, each in the reader’s language with a plain-text copy. Any SMTP service works; arabdev.site sends through Google’s mail service as <code>noreply@arabdev.site</code>. Without <code>SMTP_HOST</code>, messages are written to the server log, which is how you read codes when developing locally. In production, codes stay switched off until SMTP is configured, so a missing mail provider cannot lock anyone out; after connecting one, sign in once to check that codes arrive.</p>
+<p>Use an isolated SMTP inbox to test verification, password resets, welcome messages and alerts in both languages. Confirm the public frontend address before testing links. Production delivery requires configured SMTP. Development records recent messages in the process-local test outbox. Do not rely on logs for codes or reset links.</p>
+
+
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== API REFERENCE -->
@@ -1817,31 +1816,36 @@ npm run dev                   # http://localhost:5173</code></pre>
 <h1 class="page-title">API reference</h1>
 </header>
 <div class="panel-body prose">
-<p>Everything the app does goes through a versioned REST API under <code>/api/v1</code>. Interactive documentation is served at <code>/api/docs</code> (Swagger UI) and <code>/api/redoc</code>, and the machine-readable description at <code>/api/v1/openapi.json</code>.</p>
+<p>Use the <code>/api/v1</code> prefix for the routes below. Test writes on a local instance with a test account. Obtain configuration from <code>GET /auth/config</code> and follow the challenge returned by the server.</p>
 
 <h2 id="api-reference-auth">Authentication</h2>
 <ul>
   <li>Send the access token as <code>Authorization: Bearer &lt;token&gt;</code>.</li>
   <li><code>POST /auth/login</code> and <code>POST /auth/register</code> return <code>{status, tokens, challenge}</code>. With <code>status: "authenticated"</code>, <code>tokens</code> holds <code>{access_token, token_type, expires_in, user}</code> and the refresh cookie is set. With <code>status: "verification_required"</code>, <code>challenge</code> holds <code>{challenge_id, email, purpose, expires_in, resend_in}</code>: send <code>{challenge_id, code}</code> to <code>POST /auth/verify</code> to receive the tokens, or <code>{challenge_id}</code> to <code>POST /auth/resend</code> for another code.</li>
-  <li>Sign-in, sign-up, password reset requests, email and password changes, new posts and new comments need a Cloudflare Turnstile token in the <code>X-Turnstile-Token</code> header when Turnstile is configured. <code>GET /auth/config</code> returns the public site key and whether codes are on.</li>
+  <li>Send a fresh <code>X-Turnstile-Token</code> for sign-up, sign-in, starting GitHub authorization, password recovery, password and email changes, publishing and commenting. For other protected writes, use the session-bound pass described below. A failed verification stops the request.</li>
   <li>Changing email (<code>POST /users/me/email</code>) and password (<code>POST /users/me/password</code>) answer with <code>{status, challenge}</code> the same way and are finished at <code>/verify</code> under the same path.</li>
   <li><code>POST /auth/refresh</code> and <code>POST /auth/logout</code> use the cookie and require an <code>X-ArabDev-Client</code> header, which protects them from cross-site requests.</li>
 </ul>
 
 <h2 id="api-reference-pagination">Pagination</h2>
-<p>Every list endpoint accepts <code>page</code> (from 1) and <code>limit</code> (1–20, default 20) and returns:</p>
+<p>Paginated feeds use <code>page</code> (starting at 1) and <code>limit</code> (up to 20). Here is an example of a page response.</p>
 <pre><code>{ "items": [...], "page": 1, "limit": 20, "total": 100, "pages": 5 }</code></pre>
 
 <h2 id="api-reference-errors">Errors</h2>
-<p>Errors always have a readable <code>detail</code> and a stable <code>code</code>. Validation errors add an <code>errors</code> list; errors about one field add <code>field</code>.</p>
+<p>Application errors include a readable <code>detail</code> and a stable <code>code</code>. Use <code>field</code> or <code>errors</code> if present. For <code>turnstile_unavailable</code> or <code>password_check_unavailable</code>, keep the form available and allow another attempt later.</p>
 <pre><code>{ "detail": "Username is already taken", "code": "username_taken", "field": "username" }</code></pre>
 <p>Common codes include <code>invalid_credentials</code>, <code>token_invalid</code>, <code>session_expired</code>, <code>rate_limited</code>, <code>username_taken</code>, <code>email_taken</code>, <code>password_too_weak</code>, <code>post_empty</code>, <code>not_post_author</code>, <code>cannot_repost_own</code>, <code>cannot_follow_self</code>, <code>follow_lists_private</code>, <code>file_too_large</code>, <code>file_not_image</code>, <code>media_not_owned</code>, <code>code_invalid</code>, <code>code_expired</code>, <code>code_used</code>, <code>code_attempts_exhausted</code>, <code>code_resend_too_soon</code>, <code>turnstile_missing</code>, <code>turnstile_expired</code>, <code>turnstile_failed</code>, <code>human_check_required</code>, <code>too_many_links</code>, <code>risky_link</code>, <code>duplicate_post</code>, <code>duplicate_comment</code> and <code>email_disposable</code>.</p>
 
 <h2 id="api-reference-endpoints">Endpoints</h2>
+<p>Summaries run in the browser. They do not require a separate API call.</p>
 <div class="table-wrap table-responsive">
 <table class="table table-striped">
   <thead><tr><th scope="col">Group</th><th scope="col">Endpoints</th></tr></thead>
   <tbody>
+    <tr><td>GitHub</td><td><code>POST /auth/github/start</code>, <code>POST /auth/github/complete</code></td></tr>
+    <tr><td>Discovery</td><td><code>GET /browse</code>, <code>GET /developers</code>, <code>GET /topics/following</code>, <code>PUT /topics/{slug}/follow</code></td></tr>
+    <tr><td>Reading list</td><td><code>GET|POST /library/collections</code>, <code>PUT|DELETE /library/collections/{id}</code>, <code>PUT /library/bookmarks/{post_id}</code></td></tr>
+    <tr><td>Series and answers</td><td><code>GET /series/mine</code>, <code>POST /series</code>, <code>GET|PUT|DELETE /series/{id}</code>, <code>PUT /posts/{post_id}/answer</code></td></tr>
     <tr><td>Authentication</td><td><code>GET /auth/config</code>, <code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>POST /auth/verify</code>, <code>POST /auth/resend</code>, <code>POST /auth/refresh</code>, <code>POST /auth/logout</code>, <code>GET /auth/availability</code>, <code>POST /auth/forgot-password</code>, <code>POST /auth/reset-password</code></td></tr>
     <tr><td>Your account</td><td><code>GET /users/me</code>, <code>PATCH /users/me/profile</code>, <code>PATCH /users/me/username</code>, <code>POST /users/me/email</code>, <code>POST /users/me/email/verify</code>, <code>POST /users/me/password</code>, <code>POST /users/me/password/verify</code>, <code>GET /users/me/sessions</code>, <code>DELETE /users/me/sessions/{id}</code>, <code>POST /users/me/sessions/revoke-others</code>, <code>GET /users/me/export</code>, <code>PUT /users/me/interests</code>, <code>GET|PATCH /users/me/settings</code>, <code>POST /users/me/onboarding/complete</code>, <code>POST|DELETE /users/me/avatar</code>, <code>DELETE /users/me</code>, <code>GET /users/me/bookmarks</code></td></tr>
     <tr><td>Users</td><td><code>GET /users/recommended</code>, <code>GET /users/{username}</code>, <code>GET /users/{username}/posts</code>, <code>GET /users/{username}/replies</code>, <code>GET /users/{username}/followers</code>, <code>GET /users/{username}/following</code>, <code>POST|DELETE /users/{id}/follow</code></td></tr>
@@ -1867,7 +1871,8 @@ npm run dev                   # http://localhost:5173</code></pre>
 
 <h2 id="api-reference-example">Example: publishing a post</h2>
 <pre><code>POST /api/v1/posts
-Authorization: Bearer eyJhbGciOi...
+Authorization: Bearer &lt;access-token&gt;
+X-Turnstile-Token: &lt;publish-post-token&gt;
 Content-Type: application/json
 
 {
@@ -1879,7 +1884,7 @@ Content-Type: application/json
 }</code></pre>
 <p>The response is the created post, with its sanitized HTML, tags, author, counters and your like, save and repost state.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <!-- ================================================================== CONTRIBUTING AND LICENSE -->
@@ -1889,6 +1894,7 @@ Content-Type: application/json
 <h1 class="page-title">Contributing and license</h1>
 </header>
 <div class="panel-body prose">
+<p>Start with the <a href="https://github.com/fut0r/Arabdev">ArabDev repository</a>. Reproduce the issue in a local checkout, write a regression test and submit a focused pull request. For interface changes check Arabic, English, keyboard focus and a phone viewport. Report security issues <a href="#contact-security">privately</a>.</p>
 
 <h2 id="contributing-and-license-license">The license</h2>
 <p>ArabDev is free software released under the <a href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">GNU General Public License, version 3 or later</a> (GPL-3.0-or-later). In short:</p>
@@ -1918,7 +1924,7 @@ Content-Type: application/json
 <h2 id="contributing-and-license-translations">Improving translations</h2>
 <p>Both languages live in two JSON files with identical keys. Arabic plural forms (zero, one, two, few, many, other) are supported and should be filled in for any text that contains a number.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
+<p class="article-footer">ArabDev 1.5 · Draft guide</p>
 </article>
 
 <nav class="prev-next" data-prev-next aria-label="Previous and next article">
@@ -1937,7 +1943,7 @@ Content-Type: application/json
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">ArabDev</h2>
     <dl class="facts">
-    <div><dt>Latest release</dt><dd>1.4.1, 23 Nov 2026</dd></div>
+    <div><dt>Guide</dt><dd>ArabDev 1.5 (draft)</dd></div>
     <div><dt>First release</dt><dd>1.0.0, 19 Sep 2026</dd></div>
     <div><dt>Languages</dt><dd>Arabic, English</dd></div>
     <div><dt>License</dt><dd>GNU GPL v3</dd></div>

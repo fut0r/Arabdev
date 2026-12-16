@@ -80,35 +80,30 @@
 <article class="panel panel-default surface">
 <header class="panel-heading page-header" id="top">
 <h1 class="page-title">Privacy policy</h1>
-<p class="page-lead">What we collect, why we need it, and what you can do about it.</p>
+<p class="page-lead">Draft for ArabDev 1.5. The dates and version history refer to the published policy.</p>
 </header>
 <div class="panel-body prose">
 <section class="summary" aria-labelledby="summary-title">
 <h2 id="summary-title">The short version</h2>
 <ul>
-  <li>We don't sell your information, to advertisers, data brokers or anyone else.</li>
-  <li>Passwords are stored as hashes, you can end a session from any device, and uploaded images lose their hidden metadata.</li>
-  <li>ArabDev has no analytics of its own. Ads come from Google AdSense, and we ask Google for non-personalised ads.</li>
-  <li>You can edit or delete anything you post, download a copy of your data, and delete your account whenever you like.</li>
+  <li>Reading a public post requires no account. Publishing a post makes it accessible to visitors and search engines.</li>
+  <li>Drafts, bookmark notes and account settings are private. The editor can leave a recovery copy in this browser.</li>
+  <li>We do not sell your information. <a href="#sharing">Service providers</a> help with hosting, email, verification and advertising.</li>
+  <li>Control visibility in Settings, <a href="#your-rights">download your data</a> or <a href="#account-deletion">delete your account</a>.</li>
 </ul>
 </section>
 
 
-<section class="policy-section" id="release-14-privacy" aria-labelledby="release-14-privacy-title"><h2 id="release-14-privacy-title">Personalization, saved reading and integrations in 1.4</h2><p>In 1.4.1, the bookmarks page sends the server your selected sort order and whether to show only posts with notes. The server uses these options to list your own bookmarks. Your notes remain private.</p><h3 id="site-width">Site width in version 1.4.1</h3><p>Site width is saved on your device and synced to your account when signed in. You can change it at any time on the Appearance page.</p><p>Colors, fonts, background and display size are stored on your device and in your account when signed in. The editor stores local recovery text in browser storage; it may remain after sign-out and can be removed by discarding recovery or clearing site data. Clear site data on shared devices after writing sensitive content. Bookmark collections, notes and digest preferences are private to the account and included in data exports. Series, posts and accepted answers are public.</p><p>When you use GitHub, we receive its account ID, display name and a verified email to identify or link the account. We do not store the GitHub access token; the identity link is deleted with your account. Accounts are never linked by email alone. Digest subscribers have an email address and weekly delivery status processed to avoid duplicates; delivery records contain the attempt time and status. Mail uses the configured SMTP provider. If S3 storage is enabled, new images are stored with the configured provider and may be served through its CDN; image metadata stripping still applies.</p></section>
+<section class="policy-section" id="release-14-privacy" aria-labelledby="release-14-privacy-title"><h2 id="release-14-privacy-title">Reading, bookmarks and appearance</h2>
+  <p>We use the collection, sort order and note filter you select to list your bookmarks. Collections and notes belong to your account and are part of your data export.</p><h3 id="site-width">Display preferences</h3>
+  <p>The browser remembers your site width, font, colours and display size. When you save preferences while signed in, we store them with your account. See <a href="#storage-list">browser storage</a>.</p>
+  <h3 id="summary-processing">Article summaries</h3>
+  <p>When you choose <strong>Summarize this article</strong>, your browser selects sentences from the text already on screen. This action does not send article text to a summarization provider or add a summary to your account.</p>
+</section>
 <!-- ============================================================ 1 -->
 <section class="policy-section" id="introduction" aria-labelledby="introduction-title">
   <h2 id="introduction-title">Introduction and scope</h2>
-  <p class="in-short">This policy covers the ArabDev website and app, its API, and the documentation sites published with it. It applies to everyone who visits, whether or not they have an account.</p>
-  <p>
-    ArabDev is a community for Arabic-speaking developers to share technical posts, follow each other,
-    discuss ideas and discover new topics. To do that, the service has to handle some information about
-    the people who use it: at the very least an email address and a password to sign in, and the posts,
-    comments and profile details that people choose to publish.
-  </p>
-  <p>
-    This policy describes what actually happens to that information. Where it names a cookie, a time
-    limit or a protection, that is how the service works today.
-  </p>
+  <p class="in-short">This policy applies to visitors and members using arabdev.site, its API and the associated documentation sites.</p>
   <h3>What this policy covers</h3>
   <ul>
     <li>The ArabDev web application at <a href="https://arabdev.site/dashboard" dir="ltr">arabdev.site</a>, including the sign-in and registration pages, the dashboard (your home feed at <span dir="ltr">arabdev.site/dashboard</span>), profiles, the editor, search, notifications and settings.</li>
@@ -140,7 +135,7 @@
 <!-- ============================================================ 2 -->
 <section class="policy-section" id="who-we-are" aria-labelledby="who-we-are-title">
   <h2 id="who-we-are-title">Who we are</h2>
-  <p class="in-short">The ArabDev team operates the service and decides how your information is used, which makes us responsible for it under data protection law.</p>
+  <p class="in-short">The ArabDev team operates the service and decides how to process personal information for the purposes described here.</p>
   <p>
     “ArabDev”, “we”, “us” and “our” in this policy mean the team that operates the official ArabDev
     service at <a href="https://arabdev.site/dashboard" dir="ltr">arabdev.site</a>. When you use ArabDev, we are the <strong>controller</strong> of your personal information:
@@ -160,21 +155,14 @@
 <!-- ============================================================ 3 -->
 <section class="policy-section" id="never-sell" aria-labelledby="never-sell-title">
   <h2 id="never-sell-title">We never sell your data</h2>
-  <p class="in-short">We do not sell, rent or trade your personal information, and we do not use it to target ads at you. Your information is safe and secure with us.</p>
-  <div class="alert callout strong">
-    <span class="callout-title">This is a firm commitment, not a default setting.</span>
-    <p>
-      ArabDev does not sell user information. We have never done so, we do not do so now, and we will not
-      do so in the future. There is no setting to opt out of because there is nothing to opt out of.
-    </p>
-  </div>
-  <p>In particular, we do <strong>not</strong>:</p>
+  <p class="in-short">We do not sell, rent or trade your information, including with advertisers or data brokers.</p>
+  <p>This commitment applies to past, present and future use of the service. We do not do any of the following.</p>
   <ul class="never-list">
     <li>Sell, rent, lease or trade your personal information to anyone, for money or for anything else of value.</li>
     <li>Give or license your information to data brokers, marketing companies or list sellers.</li>
-    <li>Share your information with advertisers. Advertisers never receive your name, username, email, interests, posts or activity.</li>
-    <li>Build advertising profiles about you, or use your posts, likes, follows or searches to choose which ads you see.</li>
-    <li>Put analytics scripts, fingerprinting code or social-media “like” buttons on ArabDev. The only third-party code on the site is Google’s advertising script and Cloudflare’s Turnstile check, both described in <a href="#advertising">Advertising</a> and <a href="#security">Security</a>.</li>
+    <li>Give advertisers personal account information, such as your email address, interests or interactions, for targeting. See <a href="#ads-measure">the information ad requests can reveal</a>.</li>
+    <li>Build advertising profiles or select ads based on your likes, follows or searches.</li>
+    <li>Add our own cross-site analytics, fingerprinting or social media tracking buttons. See <a href="#cookies-and-storage">third-party scripts</a> for advertising and security checks.</li>
     <li>Read your private information (such as your drafts or saved posts) for marketing purposes.</li>
     <li>Use your content to train commercial models for sale to third parties.</li>
   </ul>
@@ -194,41 +182,11 @@
 <!-- ============================================================ 4 -->
 <section class="policy-section" id="information-you-provide" aria-labelledby="provide-title">
   <h2 id="provide-title">Information you give us</h2>
-  <p class="in-short">To create an account you give us a username, an email address and a password. Everything else, such as your bio, picture and interests, is optional and yours to change.</p>
+  <p class="in-short">We use your registration details to create your account and your profile choices to identify you to other members.</p>
 
   <h3 id="provide-account">Account details</h3>
-  <p>When you register, we ask for:</p>
-  <div class="table-wrap table-responsive">
-    <table class="table table-striped">
-      <thead><tr><th scope="col">Information</th><th scope="col">Why we need it</th><th scope="col">Who can see it</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>Username</td>
-          <td>Your unique name on ArabDev. It forms your profile address (<code>/u/username</code>) and lets people mention you. It is 3 to 20 characters: lowercase letters, numbers and underscores, starting with a letter.</td>
-          <td><span class="label pill public">Public</span></td>
-        </tr>
-        <tr>
-          <td>Email address</td>
-          <td>To sign you in, to send the six-digit codes that confirm sign-ins, sign-ups and account changes, to let you reset a forgotten password, to warn you about changes to your account, and to contact you about important changes to this policy.</td>
-          <td><span class="label pill private">Only you</span></td>
-        </tr>
-        <tr>
-          <td>Password</td>
-          <td>To protect your account. We never store your password itself: we store a one-way hash made with Argon2id, so even we cannot read it (see <a href="#security">Security</a>).</td>
-          <td><span class="label pill never">No one, not even us</span></td>
-        </tr>
-        <tr>
-          <td>Interface language</td>
-          <td>The language you were using when you registered (Arabic or English), so ArabDev keeps talking to you in it.</td>
-          <td><span class="label pill private">Only you</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    We do not ask for your real name, date of birth, gender, phone number, national identity number,
-    address or payment details. ArabDev does not need them.
-  </p>
+  <p>For email registration we ask for a unique public username, an email address, a password and the interface language. We use email for access, verification and account notices. Your email is hidden from other members. We store an Argon2id password hash.</p>
+  <p>If you choose GitHub sign-in or linking, GitHub supplies an account identifier, name and verified email. We use these to create or identify the account. The identity link is kept with your account. A matching email alone does not link two accounts. We do not keep the GitHub access token.</p>
 
   <h3 id="provide-profile">Profile details (optional)</h3>
   <p>
@@ -259,33 +217,13 @@
   </p>
 
   <h3 id="provide-drafts">Drafts</h3>
-  <p>
-    When you save a draft in the editor, it is stored on our servers so that you can continue on another
-    device. Drafts are <strong>private</strong>: only you can see them, they never appear in feeds or
-    search, and you can discard them at any time. Publishing a draft turns it into a normal public post.
-  </p>
+  <p>Saved drafts are kept on the server so you can resume work on another device. Other members cannot read drafts in the feed or search. Publishing makes the text public. Your browser may also keep a <a href="#storage-list">local recovery copy</a>.</p>
 
   <h3 id="provide-images">Images you upload</h3>
-  <p>
-    When you upload a profile picture or an image for a post, we do not simply store the file you sent.
-    We check that it really is an image, then re-encode it into the WebP format. Re-encoding
-    <strong>removes hidden metadata</strong> that photos often carry, such as the camera model, the date
-    and time the photo was taken and, most importantly, <strong>GPS location</strong>. We store the cleaned
-    image together with basic technical details (its size, dimensions and format) and a note of which
-    account uploaded it.
-  </p>
-  <div class="alert callout good">
-    <span class="callout-title">Why this matters</span>
-    <p>Many phones embed the exact place a photo was taken. Because ArabDev strips that data from every upload, sharing a screenshot or photo does not reveal where you live or work.</p>
-  </div>
+  <p>We check the type, size and dimensions of uploaded images and re-encode them as WebP, stripping embedded metadata. We store the cleaned file, size, format, dimensions and uploader ID. Visible faces, text or locations remain in the image. Review screenshots before sharing. If object storage is configured, the provider stores images and its delivery network may serve them.</p>
 
   <h3 id="provide-settings">Settings and preferences</h3>
-  <p>We store the choices you make in Settings so they follow you across devices:</p>
-  <ul>
-    <li>Appearance: light, dark or system theme, and Arabic or English.</li>
-    <li>Privacy: whether you appear in suggestions and people search, whether your follower lists are visible, and who may mention you (everyone, people you follow, or no one).</li>
-    <li>Notifications: whether you are notified about likes, comments, new followers, reposts and mentions.</li>
-  </ul>
+  <p>We store your language, appearance, preferred feed, discoverability, follow list visibility and notification choices. Mention settings control whose mentions notify you. They do not prevent someone from typing your public username.</p>
 
   <h3 id="provide-contact">When you contact us</h3>
   <p>
@@ -311,7 +249,7 @@
 <!-- ============================================================ 5 -->
 <section class="policy-section" id="information-from-use" aria-labelledby="use-title">
   <h2 id="use-title">Information created as you use ArabDev</h2>
-  <p class="in-short">Using ArabDev naturally creates records such as who you follow, what you liked or saved, and your notifications. We keep them to run the features you use, not to profile you.</p>
+  <p class="in-short">Follows, likes, saves, replies and blocks link your account to another account or to a post. We use these records to display the right counts, feed and notifications.</p>
   <p>Some information is not typed in by you but is created by the things you do on ArabDev:</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
@@ -352,32 +290,10 @@
 <!-- ============================================================ 6 -->
 <section class="policy-section" id="automatic-information" aria-labelledby="automatic-title">
   <h2 id="automatic-title">Information collected automatically</h2>
-  <p class="in-short">Like every website, our servers see your IP address and basic browser details when you connect. We use them for security and to keep the service running, and we keep them only briefly.</p>
+  <p class="in-short">Requests include technical information such as your IP address and browser details. We use it to deliver pages and protect access.</p>
 
   <h3 id="automatic-ip">IP address</h3>
-  <p>
-    Your device's IP address is sent to our servers with every request; the internet cannot work without it.
-    We use it in two ways:
-  </p>
-  <ul>
-    <li>
-      <strong>Rate limiting.</strong> To stop password-guessing, spam and abuse, ArabDev limits how many
-      times certain actions can be performed in a short period (for example, ten sign-in attempts per
-      minute from one network, and eight per account every fifteen minutes). The limiter keeps counters
-      in a shared in-memory store (Redis), keyed either by IP address or by a one-way hash of an email
-      address, never the address itself. Each counter disappears when its window ends, after at most one
-      hour. Counters are not written to the database and hold nothing but a number.
-    </li>
-    <li>
-      <strong>Server logs.</strong> Our web servers record basic request logs: the time, the IP address,
-      the page or API address requested and whether it succeeded. We use these logs only to keep ArabDev
-      running, to fix errors and to investigate attacks or abuse, and we delete them within 30 days.
-    </li>
-  </ul>
-  <p>
-    We do not use IP addresses to work out your precise location, and we do not use them to build a
-    profile of you.
-  </p>
+  <p>We use network addresses for temporary rate limits, verification and investigating abuse. We can also limit repeated attempts using a hash of an email address. Server logs may include the time, IP address, requested page or API route and response status. See <a href="#retention">retention</a> for the published limits. We do not use IP addresses to calculate your precise location.</p>
 
   <h3 id="automatic-browser">Browser and device information</h3>
   <p>
@@ -391,33 +307,15 @@
   <h3 id="automatic-sessions">Sign-in sessions</h3>
   <p>
     When you sign in, we create a session record containing a <strong>hashed</strong> version of your
-    session token (never the token itself), when it expires, whether you ticked <em>Remember me</em>, and
+    session token (never the token itself), when it expires, whether you ticked <em>Keep me signed in</em>, and
     the user agent described above. These records let you stay signed in and let us sign you out
     everywhere when you change your password. You can see them yourself under
     <em>Settings → Security → Where you are signed in</em>, and end any of them there.
   </p>
 
   <h3 id="automatic-codes">Confirmation codes and the bot check</h3>
-  <p>
-    When you sign in, create an account, or change your email or password, we email you a six-digit
-    code. We store only a keyed hash of the code, together with the address it was sent to, the IP
-    address that asked for it, and whatever the code will confirm: for a new account, the chosen username
-    and the <em>hash</em> of the chosen password, never the password itself; for an email change, the new
-    address. The record is deleted one day after the code is used or expires. An account is not created
-    until its code is entered.
-  </p>
-  <p>
-    Security alert emails, such as one telling you about a new sign-in, include the IP address and the
-    browser that signed in, so you can recognise whether it was you.
-  </p>
-  <p>
-    Forms that bots target (sign-in, sign-up, password reset, account changes, publishing and commenting)
-    are protected by Cloudflare Turnstile, and while you are signed in a Turnstile check also runs in the
-    background about once every 30 minutes to cover the other things you change. Each check gives us a
-    one-time pass, which we verify with Cloudflare together with your IP address. Turnstile does not tell us
-    who you are, and we do not store its result: the 30-minute pass we hand back is a signed token that
-    stays in the page's memory and is not saved on our side.
-  </p>
+  <p>When email verification is required, the record contains a keyed hash of the code, the address, requesting IP and the information needed to complete the action. For example, a pending registration can include the username and a password hash. The email provider handles the code for delivery.</p>
+  <p>For human verification, Cloudflare Turnstile processes browser and network signals. Our server submits the challenge token and, when available, the client IP to Cloudflare. It checks the response, action, host and time. A failed or unavailable check prevents the protected action. For some changes, including editing a post or updating a profile, a signed pass tied to the account and session can be reused for up to 30 minutes in memory.</p>
 
   <h3 id="automatic-ads">Ad counts</h3>
   <p>
@@ -427,36 +325,20 @@
   </p>
 
   <h3 id="automatic-search">Search terms</h3>
-  <p>
-    When you search ArabDev, your search terms are used to find matching posts, developers and tags and
-    are then discarded. We do not keep a search history, and your searches are not added to your account
-    or used for advertising.
-  </p>
+  <p>The app sends your query to the server to suggest and find matching posts, developers and tags. We do not build an account search history for advertising. Search terms can appear in the page address and your browser history.</p>
 </section>
 
 <!-- ============================================================ 7 -->
 <section class="policy-section" id="not-collected" aria-labelledby="not-collected-title">
   <h2 id="not-collected-title">Information we do not collect</h2>
-  <p class="in-short">We deliberately collect as little as possible. Here is a list of things ArabDev does not ask for or record.</p>
-  <p>Collecting less is the most reliable way to protect information. ArabDev does <strong>not</strong> collect:</p>
-  <ul class="never-list">
-    <li>Your legal name, date of birth, gender, nationality or photo identification.</li>
-    <li>Your phone number or postal address.</li>
-    <li>Payment card or bank details. ArabDev is free and has nothing to pay for.</li>
-    <li>Your contacts or address book.</li>
-    <li>Precise location from your device's GPS. We also remove location data from uploaded photos.</li>
-    <li>Special categories of data, such as health, religion, political opinions or biometric data. We never ask for them; please do not include them in your profile.</li>
-    <li>Your browsing on other websites. ArabDev runs no analytics tags of its own, and asks Google for non-personalised ads.</li>
-    <li>Device fingerprints, meaning hidden identifiers calculated from your screen, fonts or hardware.</li>
-    <li>Keystrokes, mouse movements or session recordings.</li>
-    <li>Information about you from data brokers or other companies.</li>
-  </ul>
+  <p class="in-short">You can use ArabDev without giving us a government ID, phone number, precise location, address book or payment details.</p>
+  <p>We do not ask for your legal name, birth date, gender, nationality, sensitive personal details or biometric information. We do not buy profiles from data brokers, record browsing sessions or run our own cross-site analytics. Information you publish or send to support can still include personal details you choose to share. See <a href="#sharing">third-party services</a>.</p>
 </section>
 
 <!-- ============================================================ 8 -->
 <section class="policy-section" id="how-we-use" aria-labelledby="how-we-use-title">
   <h2 id="how-we-use-title">How we use information</h2>
-  <p class="in-short">We use your information to run ArabDev, to keep it and you secure, to communicate with you about your account, and to improve the service. Nothing else.</p>
+  <p class="in-short">We use the information below to operate ArabDev, respond to requests, deliver notifications and investigate problems.</p>
   <h3 id="use-provide">To provide the service</h3>
   <ul>
     <li>Create and maintain your account and sign you in.</li>
@@ -474,18 +356,9 @@
     <li>Clean uploaded content and remove unsafe code from posts before anyone sees them.</li>
   </ul>
   <h3 id="use-communicate">To communicate with you</h3>
-  <ul>
-    <li>Send the confirmation codes and password reset links you ask for.</li>
-    <li>Warn you when your password changes, your email address changes, or a new browser signs in. The email change notice always goes to the old address; the others can be switched off in Settings.</li>
-    <li>Tell you about important changes to your account, to the service or to this policy.</li>
-    <li>Tell you when one of your posts is reported or hidden for review, and the moderators' decision; and, when you report a post, tell you the outcome.</li>
-    <li>Reply when you contact us.</li>
-  </ul>
-  <p>
-    We do not send marketing emails. The only optional email is an occasional note about a new ArabDev
-    release; it is off unless you switch it on under Settings → Notifications, and you can switch it off
-    again at any time.
-  </p>
+  <p>We use the configured SMTP service to send verification codes, reset links, a welcome email when your account is created, moderation decisions, important service notices and security alerts. The provider handles the destination and message contents, including one-time codes or links when needed. Images in an email can request the logo from ArabDev when loaded.</p>
+  <p>Alerts may concern a new sign-in, suspicious session use, a password change, two-factor authentication or recovery codes. Manage optional alerts in <strong>Settings → Security</strong>. An address change also triggers a notice to the old inbox.</p>
+  <p>We do not send marketing emails. Release notifications and the weekly digest are optional under <strong>Settings → Notifications</strong>. When the digest is available, we use your email and record delivery attempts and status to avoid duplicates. Use the unsubscribe link to stop receiving it.</p>
   <h3 id="use-improve">To improve ArabDev</h3>
   <p>
     We look at information such as error reports, the overall number of posts and accounts, and aggregate
@@ -508,7 +381,7 @@
 <!-- ============================================================ 9 -->
 <section class="policy-section" id="legal-bases" aria-labelledby="legal-bases-title">
   <h2 id="legal-bases-title">Legal bases for processing</h2>
-  <p class="in-short">Some laws require us to name the legal reason for each use of your information. For most of what we do, it is to provide the service you signed up for.</p>
+  <p class="in-short">The grounds for processing depend on what you ask us to do and the law that applies to you.</p>
   <p>
     Data protection laws such as the EU and UK General Data Protection Regulation (GDPR), and several
     laws in the Arab world, allow personal information to be processed only when there is a valid legal
@@ -520,7 +393,7 @@
       <tbody>
         <tr><td>Performance of a contract</td><td>Creating your account, signing you in, publishing your posts and comments, showing your profile, building your feed, saving drafts, bookmarks and settings, and sending notifications and password reset emails. Without this processing we could not provide ArabDev to you.</td></tr>
         <tr><td>Legitimate interests</td><td>Keeping ArabDev secure (rate limiting, server logs, session protection), preventing abuse, counting ad impressions and clicks in aggregate, understanding usage in aggregate, and recommending developers and posts. We have weighed these interests against your rights and kept the processing minimal and expected.</td></tr>
-        <tr><td>Consent</td><td>Optional profile details you choose to publish, and any future optional features such as newsletters. You can withdraw consent at any time by removing the details or switching the feature off.</td></tr>
+        <tr><td>Consent</td><td>Optional profile details you choose to publish, and optional subscriptions such as the weekly digest. You can withdraw consent at any time by removing the details or switching the feature off.</td></tr>
         <tr><td>Legal obligation</td><td>Keeping records we are legally required to keep and responding to lawful requests from authorities.</td></tr>
       </tbody>
     </table>
@@ -533,7 +406,7 @@
 <!-- ============================================================ 10 -->
 <section class="policy-section" id="public-and-private" aria-labelledby="public-private-title">
   <h2 id="public-private-title">What is public and what is private</h2>
-  <p class="in-short">Your profile, posts, comments, reposts and follows are public. Your email, drafts, bookmarks, notifications and settings are private.</p>
+  <p class="in-short">Profiles, posts, series, replies and accepted answers are public. You can limit discovery and hide follow lists. Counts can remain visible.</p>
   <p>
     ArabDev is a public community, so a lot of what you do on it is meant to be seen. It is important to
     know exactly where the line is:
@@ -581,44 +454,18 @@
 <!-- ============================================================ 11 -->
 <section class="policy-section" id="sharing" aria-labelledby="sharing-title">
   <h2 id="sharing-title">When information is shared</h2>
-  <p class="in-short">We share information only with service providers who help us run ArabDev, when the law requires it, or to protect people. We never sell it.</p>
+  <p class="in-short">The sections below describe the information providers receive, and when disclosure may be needed for legal or safety reasons.</p>
   <p>Apart from the content you choose to make public, we share personal information only in these situations:</p>
 
   <h3 id="sharing-providers">Service providers</h3>
-  <p>
-    We use a small number of trusted companies to run ArabDev: the provider that hosts our servers and
-    database, the network that delivers the website's files, the mail provider that delivers sign-in codes
-    and password resets, the store that holds short-lived rate-limit counters, Cloudflare Turnstile for the
-    bot check on forms, and Google AdSense for the ads (see <a href="#advertising">Advertising</a>). Each
-    is named, with where it runs, in <a href="#international-transfers">Where information is processed</a>. Apart from Google's ad script, which runs in your browser
-    and never receives your account details, these providers:
-  </p>
-  <ul class="yes-list">
-    <li>Receive only the information they need to do their job.</li>
-    <li>Are bound by contracts that require them to protect it and to use it only on our instructions.</li>
-    <li>Are not allowed to use it for their own purposes, including advertising.</li>
-    <li>Must delete or return it when their service to us ends.</li>
-  </ul>
+  <p>Hosting, database, storage and delivery providers process requests and stored files. The SMTP provider delivers mail. Rate-limit storage holds temporary counters. GitHub handles optional authorization. Cloudflare verifies human checks. Google serves ads. Search engines can receive public URLs. See <a href="#international-transfers">processing locations</a>.</p>
+  <p>We limit information provided to processors to what the service requires. Our requirements for processors acting on our behalf include protecting that information, processing it only on our instructions, no reuse for their own advertising, and deleting or returning it when the service ends. Independent services, including Google advertising and GitHub authorization, also apply their own policies.</p>
 
   <h3 id="sharing-passwords">Checking new passwords</h3>
-  <p>
-    When you choose a new password (signing up, resetting it or changing it), our server works out its
-    SHA-1 hash and sends only the first five characters of that hash to the Have I Been Pwned service
-    (<span dir="ltr">api.pwnedpasswords.com</span>). The service answers with every hash from known data
-    breaches that starts with those five characters, and our server compares them itself. Your password,
-    the rest of its hash, your email address and your IP address are not sent. If the password is on the
-    list we ask you for another one; the result of the check is not stored.
-  </p>
+  <p>During registration, password changes and resets we reject common passwords locally. The server computes a SHA-1 hash and sends its first five hexadecimal characters to Have I Been Pwned. The server checks the remaining characters against the returned candidates. Your password, complete hash, email and personal IP are not sent to this service. If the check fails or identifies a leaked password, the new password cannot be accepted. Password storage uses Argon2id separately.</p>
 
   <h3 id="sharing-search-engines">Telling search engines about new posts</h3>
-  <p>
-    When a post is published, edited or deleted, ArabDev sends its address to IndexNow
-    (<span dir="ltr">api.indexnow.org</span>), which passes it to Bing, Yandex and other search engines
-    so their results stay current. The same message carries the addresses of the post's tags, the
-    homepage and, if your account appears in search and suggestions, your profile. These are public
-    addresses only: nothing else about you or your account is sent. Google is not sent anything; it
-    reads the sitemap.
-  </p>
+  <p>When IndexNow is enabled, publishing, editing or deleting a post can send public URLs to participating search engines. These can include the post, its tags, the homepage and a discoverable author profile. Search engines can also use the sitemap or RSS. Copies already indexed may outlast a deletion on ArabDev.</p>
 
   <h3 id="sharing-legal">Legal requirements</h3>
   <p>
@@ -648,27 +495,9 @@
 <!-- ============================================================ 12 -->
 <section class="policy-section" id="advertising" aria-labelledby="advertising-title">
   <h2 id="advertising-title">Advertising</h2>
-  <p class="in-short">ArabDev shows a small number of clearly labelled ads through Google AdSense. We ask Google for <em>non-personalised</em> ads, so they are chosen by the page and your general region, never by a profile of you. Google receives nothing from us about your account.</p>
-  <p>
-    Ads keep ArabDev free to use. They are the only way the platform pays for itself, and we set them up
-    to give away as little as possible about the people reading.
-  </p>
-
+  <p class="in-short">The app labels ads. It requests non-personalised ads from Google and may show direct sponsorships or ArabDev notices.</p>
   <h3 id="ads-how">How ads are chosen</h3>
-  <p>
-    Ad space on ArabDev is filled by <strong>Google AdSense</strong>. Google's script runs in your browser,
-    asks Google's ad servers for an ad, and displays it inside the labelled ad box. ArabDev sets the
-    <em>non-personalised ads</em> flag on every request. That means Google may use:
-  </p>
-  <ul>
-    <li>The content of the page the ad appears on.</li>
-    <li>Your approximate region, worked out from your IP address the same way any website can.</li>
-    <li>Limits that stop the same ad being shown to you too many times, and checks that catch click fraud.</li>
-  </ul>
-  <p>
-    It does <strong>not</strong> mean Google builds an advertising profile from what you read on ArabDev.
-    Non-personalised ads are not based on your past browsing or on interests inferred about you.
-  </p>
+  <p>Loading an AdSense unit connects your browser to Google. The page content and general region, based on IP, can inform ad selection. The non-personalised setting still allows requests needed to deliver ads, limit repeated impressions and check for fraud.</p>
 
   <h3 id="ads-where">Where ads appear</h3>
   <p>
@@ -679,22 +508,7 @@
   </p>
 
   <h3 id="ads-measure">What Google receives, and what it does not</h3>
-  <p>Because Google's ad code runs in your browser, Google can see what any embedded third party sees:</p>
-  <ul>
-    <li>Your IP address and the general location it suggests.</li>
-    <li>Your browser and device type, and the address of the ArabDev page you are on.</li>
-    <li>Cookies or similar storage it sets for frequency capping and fraud prevention.</li>
-  </ul>
-  <p>
-    Google does <strong>not</strong> receive your ArabDev account, username, email address, password,
-    drafts, bookmarks, likes, follows, interests or notifications. ArabDev never sends any of that to
-    Google or to anyone else, and it is not for sale. Google's handling of what it does collect is
-    governed by the <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google advertising policy</a>;
-    you can review and change what Google does with your data in
-    <a href="https://myadcenter.google.com/" rel="noopener" target="_blank">My Ad Center</a>. In the EEA, the
-    UK and Switzerland, Google shows its own consent message where the law requires one, and your answer
-    is recorded by Google, not by us.
-  </p>
+  <p>The ad script can process your IP, browser, device, page address and cookies or similar storage. Page addresses may contain a public username or search term. We do not pass private account fields, drafts or bookmark notes to the ad script for targeting. Review <a href="https://policies.google.com/technologies/ads">Google’s advertising policy</a> and <a href="https://myadcenter.google.com/">My Ad Center</a> for Google’s controls.</p>
 
   <h3 id="ads-advertisers">Who is allowed to sell our ad space</h3>
   <p>
@@ -719,36 +533,14 @@
   </p>
 
   <h3 id="ads-blocking">If you would rather not see ads</h3>
-  <p>
-    Ad blockers are your choice and ArabDev will not fight them: the site works the same with ads blocked,
-    and nothing is hidden behind them. ArabDev is also open source, so you can run your own copy with no
-    advertising at all.
-  </p>
-
-  <div class="alert callout good">
-    <span class="callout-title">Labelled, not disguised</span>
-    <p>Every ad is marked “Sponsored”, sits in its own dashed frame, and is designed to look different from posts, so you always know what you are looking at.</p>
-  </div>
+  <p>You can block ads without losing access to articles. If an extension also blocks human verification, protected forms may stop working. See <a href="#automatic-codes">verification</a>.</p>
 </section>
 
 <!-- ============================================================ 13 -->
 <section class="policy-section" id="cookies-and-storage" aria-labelledby="cookies-title">
   <h2 id="cookies-title">Cookies and browser storage</h2>
-  <p class="in-short">ArabDev itself uses one essential cookie to keep you signed in and a few small browser-storage entries to remember your preferences. ArabDev sets no advertising or tracking cookies of its own; Google and Cloudflare may set their own for the ad box and the bot check.</p>
-  <p>
-    Cookies and browser storage are small pieces of information that a website saves in your browser.
-    ArabDev uses them only where they are strictly necessary or remember a choice you made. None of the
-    cookies ArabDev sets track you.
-  </p>
-  <p>
-    Two third parties run code in your browser and may store something of their own: Google, for the ads
-    (frequency capping and fraud prevention; see <a href="#advertising">Advertising</a>), and Cloudflare
-    Turnstile, for the check that tells a person from a script, on forms and, while you are signed in, in the background.
-    Where the law requires consent for those, Google and Cloudflare ask for it themselves and record your
-    answer; ArabDev does not show a banner of its own, and nothing on this site depends on you accepting
-    one. Blocking them costs you nothing but the ads.
-  </p>
-
+  <p class="in-short">Cookies support sign-in. Browser storage keeps display choices and can help restore unsaved writing.</p>
+  <p>Third-party scripts can use their own browser storage. Blocking Google’s advertising script can affect ads. Blocking Cloudflare Turnstile can prevent a protected request, including a sign-in or publication.</p>
   <h3 id="cookies-list">Cookies</h3>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
@@ -757,19 +549,16 @@
         <tr>
           <td><code>arabdev_refresh</code></td>
           <td>Keeps you signed in. It holds a random session token that ArabDev exchanges for short-lived access. It is marked <em>HttpOnly</em>, so page scripts cannot read it, is sent only to ArabDev's sign-in endpoints, and is sent only over HTTPS in production.</td>
-          <td>30 days with <em>Remember me</em>; otherwise until you close the browser (and at most 12 hours)</td>
+          <td>30 days with <em>Keep me signed in</em>; otherwise until you close the browser (and at most 12 hours)</td>
           <td>Strictly necessary</td>
         </tr>
+        <tr><td><code>arabdev_github</code></td><td>HttpOnly cookie that links a GitHub authorization response to the browser that initiated it.</td><td>Up to 10 minutes. Removed on successful completion.</td><td>Needed for GitHub sign-in or linking</td></tr>
       </tbody>
     </table>
   </div>
-  <p>
-    That is the only cookie ArabDev sets. The short-lived access token that proves who you are to the API
-    is held only in the page's memory and disappears when you close the tab.
-  </p>
-
+  <p>The short-lived API access token stays in page memory. Neither the access token nor the refresh cookie is kept in local storage.</p>
   <h3 id="storage-list">Browser storage</h3>
-  <p>For display preferences stored on your device and synced to your account, and for local writing recovery, see <a href="#release-14-privacy">personalization and saved writing</a>.</p>
+  <p>When you are signed in, display preferences can also be saved in your <a href="#site-width">account settings</a>.</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
       <thead><tr><th scope="col">Key</th><th scope="col">Purpose</th><th scope="col">Contents</th></tr></thead>
@@ -777,48 +566,29 @@
         <tr><td><code>arabdev.lang</code></td><td>Remembers your interface language, including before you sign in.</td><td><code>ar</code> or <code>en</code></td></tr>
         <tr><td><code>arabdev.mode</code></td><td>Remembers light, dark or system appearance, so the page does not flash the wrong colours while loading.</td><td><code>light</code>, <code>dark</code> or <code>system</code></td></tr>
         <tr><td><code>arabdev.session</code></td><td>A hint that this browser has signed in before, so ArabDev knows whether to try to restore your session. It contains no identifier or token.</td><td><code>1</code>, or absent</td></tr>
-        <tr><td><code>mui-color-scheme-light</code>, <code>mui-color-scheme-dark</code></td><td>Older versions stored theme choices here. These entries may still appear in your browser. The current interface uses <code>arabdev.mode</code>.</td><td><code>light</code> or <code>dark</code></td></tr>
+        <tr><td><code>arabdev.appearance.v1</code></td><td>Layout and typography</td><td>Width, colour, density, font and related preferences</td></tr>
+        <tr><td><code>arabdev.editor.v1.*</code></td><td>Writing recovery by account and draft or post</td><td>Text, formatting, tags, links and editor details with a save time</td></tr>
         <tr><td><code>react-router-scroll-positions</code></td><td>Remembers how far you had scrolled on pages you visited in this tab, so the Back button returns you to the same place. Kept in session storage, which the browser deletes when you close the tab.</td><td>ArabDev page addresses and scroll positions</td></tr>
       </tbody>
     </table>
   </div>
-  <p>
-    All of these entries except the last are kept in local storage. None of them is sent to our servers or shared with anyone. You can clear them at any time
-    through your browser's settings; ArabDev will simply return to its default language and appearance.
-  </p>
+  <p>Scroll positions last for a browser tab. Other entries may remain after sign-out. When the editor reads a recovery copy it discards invalid or expired entries after seven days. Files may remain on disk until the next read or until site data is cleared. Save your work before clearing site data on a shared device.</p>
   <h3 id="cookies-dnt">Global Privacy Control and Do Not Track</h3>
-  <p>
-    Because ArabDev does not track you or sell or share your information, the result is already what these
-    signals ask for. We honour them automatically, and there is nothing further to switch off.
-  </p>
+  <p>We do not sell your information or build a cross-site behavioural profile. Browser privacy signals do not by themselves block outside scripts. You can manage cookies and permissions through your browser and review <a href="#advertising">advertising controls</a>.</p>
 </section>
 
 <!-- ============================================================ 14 -->
 <section class="policy-section" id="security" aria-labelledby="security-title">
   <h2 id="security-title">How we keep your information secure</h2>
-  <p class="in-short">Your information is kept safe and secure with modern, layered protections, from how passwords are stored to how every upload and post is checked.</p>
+  <p class="in-short">We use password hashes, expiring credentials, request limits and server-side checks. Review active devices and security settings regularly.</p>
   <p>
     Security is built into ArabDev from the ground up, not added afterwards. The main protections are:
   </p>
   <h3 id="security-passwords">Passwords</h3>
-  <ul>
-    <li>Passwords are hashed with <strong>Argon2id</strong>, a modern algorithm designed to make stolen hashes extremely costly to crack. We never store or log the password itself.</li>
-    <li>Passwords must be at least 8 characters and contain both letters and numbers, and we reject very repetitive ones.</li>
-    <li>When you change or reset your password, every other signed-in session is ended immediately.</li>
-    <li>Sign-in takes the same time whether or not an email address is registered, and the password reset page gives the same answer either way, so neither can be used to find out who has an account.</li>
-    <li>Signing in, creating an account and changing your email or password are confirmed with a six-digit code sent by email, so a stolen password alone is not enough. A code expires after 10 minutes, allows five attempts and works once. A new email address gets its code at the new address, and the old address is told about the change.</li>
-    <li>Each account allows eight sign-in attempts every fifteen minutes, however many networks they come from, and each inbox receives at most five password reset emails an hour.</li>
-    <li>A new password is checked against passwords leaked in public data breaches, and refused if it is on that list. See <a href="#sharing-passwords">Checking new passwords</a> for what is sent.</li>
-  </ul>
+  <p>Passwords are hashed with Argon2id. We check new passwords against a common-password list and <a href="#sharing-passwords">known breaches</a>. A password change or reset ends other sessions. Password reset requests receive a generic response.</p>
+  <p>We require email verification for email registration and changes to the email address or password. Sign-in may use an email code, an authenticator app or a recovery code according to your account settings. A code sent by email is valid once for ten minutes.</p>
   <h3 id="security-sessions">Sessions</h3>
-  <ul>
-    <li>Access tokens are short-lived (15 minutes) and kept only in the page's memory.</li>
-    <li>The long-lived session token is stored in an <em>HttpOnly</em> cookie that scripts cannot read, and in our database only as a SHA-256 hash.</li>
-    <li>Session tokens are <strong>rotated</strong> every time they are used. If an old token is ever used again, which suggests it was stolen, every session in that chain is ended.</li>
-    <li>Session refreshes require a special request header that other websites cannot send, which protects against cross-site request forgery.</li>
-    <li>Password reset links are single-use, expire after 30 minutes and are stored only as hashes.</li>
-    <li>You can see every browser signed in to your account under Settings → Security and sign any of them out, and you get an email when a new one signs in.</li>
-  </ul>
+  <p>API access tokens are short-lived. The server stores hashes of refresh tokens, rotates them and checks revocation. Unexpected reuse outside a brief overlap can end the affected session and trigger an alert. Refresh and sign-out requests require the application’s client header. Reset links expire after 30 minutes and can be used once. Open <strong>Settings → Security</strong> to end sessions you do not recognize.</p>
   <h3 id="security-two-factor">Authenticator app</h3>
   <ul>
     <li>You can add an authenticator app under Settings → Security. After that, signing in needs your password and a six-digit code from the app.</li>
@@ -827,26 +597,13 @@
     <li>Unless you switched account alerts off, we email you when the app is turned on or off, when a recovery code is used, and when new recovery codes are made.</li>
   </ul>
   <h3 id="security-content">Content and uploads</h3>
-  <ul>
-    <li>Every post is cleaned on the server with a strict allow-list before it is saved, and cleaned again in your browser before it is shown, so scripts and dangerous code cannot run.</li>
-    <li>Links in posts are marked so they do not pass your ArabDev page address to other sites and cannot control the ArabDev tab.</li>
-    <li>Uploaded images are checked, size-limited (5 MB) and re-encoded, which also removes hidden metadata and location data. Their dimensions are checked from the file header before the image is decoded, so an oversized image cannot exhaust the server's memory.</li>
-  </ul>
+  <p>Before saving a post, the server filters the HTML to supported elements and attributes. The reader filters it again before display. Uploaded images are checked for type, size and dimensions, then re-encoded. Do not share private keys, passwords or sensitive screenshots.</p>
   <h3 id="security-infrastructure">Infrastructure</h3>
-  <ul>
-    <li>In production, all traffic is encrypted with HTTPS.</li>
-    <li>Sensitive actions are rate limited to stop automated attacks. The counters are shared between all of ArabDev's servers, and the address they count is the one our own hosting recorded, which a visitor cannot forge.</li>
-    <li>Cloudflare Turnstile checks that a real browser is behind every sign-in, sign-up, reset, account change, post and comment, and, through a pass renewed in the background every 30 minutes, behind everything else a signed-in account changes.</li>
-    <li>Sign-ups and email changes to temporary inbox services are refused, a sign-up form filled in by a bot is turned away, and new accounts have limits on posting and links during their first day.</li>
-    <li>Every page is sent with security headers that force HTTPS (HSTS), stop other sites from framing ArabDev, block plugins and forms that post elsewhere, stop browsers from misinterpreting files, and switch off camera, microphone, location and payment access.</li>
-    <li>Production refuses to start with a missing or published placeholder signing key.</li>
-    <li>Access to servers and the database is limited to the people who operate ArabDev, and only for maintenance, security and legal obligations.</li>
-    <li>Secrets such as signing keys are kept out of the source code and must be set separately for every deployment.</li>
-  </ul>
+  <p>Production uses HTTPS and browser security headers. The API limits repeated requests and checks <a href="#automatic-codes">human verification</a> on protected actions. Operational access is restricted to authorized personnel for maintenance, security and legal obligations.</p>
   <h3 id="security-you">What you can do</h3>
   <ul>
     <li>Use a unique password for ArabDev, ideally from a password manager.</li>
-    <li>Only tick <em>Remember me</em> on your own devices, and sign out on shared ones.</li>
+    <li>Only tick <em>Keep me signed in</em> on your own devices, and sign out on shared ones.</li>
     <li>Keep <em>Email me a code when signing in</em> switched on under Settings → Security, and read the alert emails we send: if a sign-in wasn't you, change your password and end the unknown session there.</li>
     <li>Never share your password. ArabDev staff will never ask you for it.</li>
     <li>Never publish secrets such as API keys or tokens in your posts' code blocks.</li>
@@ -861,7 +618,7 @@
 <!-- ============================================================ 15 -->
 <section class="policy-section" id="retention" aria-labelledby="retention-title">
   <h2 id="retention-title">How long we keep information</h2>
-  <p class="in-short">We keep your account information for as long as you have an account. Technical records such as sessions and logs are deleted automatically after short, fixed periods.</p>
+  <p class="in-short">The following schedule includes service commitments and application cleanup rules. Expiry stops use of a credential. A later scheduled cleanup removes its record.</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
       <thead><tr><th scope="col">Information</th><th scope="col">How long we keep it</th></tr></thead>
@@ -873,11 +630,11 @@
         <tr><td>Notifications</td><td>Until the related post, comment or account is deleted, or your account is deleted.</td></tr>
         <tr><td>Blocks</td><td>Until you unblock the account, or either account is deleted.</td></tr>
         <tr><td>Authenticator app key and recovery codes</td><td>Until you turn the app off or delete your account. Old recovery codes are deleted when you make a new set.</td></tr>
-        <tr><td>Sign-in session records</td><td>Until the session expires or ends, plus 7 days (so that stolen tokens can still be recognised), then deleted automatically.</td></tr>
-        <tr><td>Password reset links</td><td>Valid for 30 minutes; deleted automatically one day after they are used or expire.</td></tr>
-        <tr><td>Rate-limit counters</td><td>For the length of the limit window, at most one hour, in a shared in-memory store. Email addresses in them are one-way hashes.</td></tr>
-        <tr><td>Confirmation codes</td><td>Valid for 10 minutes; the code’s hash, the IP address that asked for it and any details waiting on it are deleted one day after it is used or expires.</td></tr>
-        <tr><td>Reports</td><td>Until the moderators decide, then 12 months, after which the scheduled clean-up deletes them automatically.</td></tr>
+        <tr><td>Sign-in session records</td><td>Eligible for cleanup seven days after expiry or revocation.</td></tr>
+        <tr><td>Password reset links</td><td>Valid once for 30 minutes. Eligible for cleanup one day after use or expiry.</td></tr>
+        <tr><td>Rate-limit counters</td><td>Until each limit window ends. Account identifiers derived from emails are hashed.</td></tr>
+        <tr><td>Confirmation codes</td><td>Valid for 10 minutes. Pending details and the code hash are eligible for cleanup one day after use or expiry.</td></tr>
+        <tr><td>Reports</td><td>Pending review, then retained for 365 days after resolution before scheduled cleanup.</td></tr>
         <tr><td>A restriction or suspension</td><td>Until it ends or is lifted. The record of the decision stays with the report.</td></tr>
         <tr><td>Server logs</td><td>Up to 30 days.</td></tr>
         <tr><td>Aggregate ad totals</td><td>For as long as the ad exists. They contain no personal information.</td></tr>
@@ -895,11 +652,8 @@
 <!-- ============================================================ 16 -->
 <section class="policy-section" id="account-deletion" aria-labelledby="deletion-title">
   <h2 id="deletion-title">Deleting your account</h2>
-  <p class="in-short">You can permanently delete your account yourself from Settings. It takes effect immediately and removes everything linked to it.</p>
-  <p>
-    Go to <strong>Settings → Account</strong>, choose <strong>Delete my account</strong> and confirm with your password. The password
-    check makes sure nobody else can delete your account from a device you left signed in.
-  </p>
+  <p class="in-short">In Settings → Account choose Delete my account and confirm your password. Download your data first. Deletion cannot be undone.</p>
+  <p>Deletion removes the active account and related records, including linked GitHub identity and saved collections. It cannot clear browser recovery copies, messages in recipients’ inboxes or independent search caches. See <a href="#retention">retention</a> for reports, logs and backups.</p>
   <h3 id="deletion-what">What is deleted</h3>
   <p>Deletion is immediate and permanent. It removes:</p>
   <ul>
@@ -934,7 +688,7 @@
 <!-- ============================================================ 17 -->
 <section class="policy-section" id="your-rights" aria-labelledby="rights-title">
   <h2 id="rights-title">Your rights and choices</h2>
-  <p class="in-short">You can see, correct, download and delete your information, and object to how it is used. Most of this you can do yourself in Settings; for anything else, contact us.</p>
+  <p class="in-short">Use Settings → Security → Download my data for a copy. To exercise any of the rights below or request help, write to support@arabdev.site.</p>
   <p>
     Wherever you live, we give every ArabDev user the following rights. Some laws also give you
     additional rights, described in <a href="#regional-rights">Regional privacy laws</a>.
@@ -956,7 +710,7 @@
   </div>
   <h3 id="rights-process">How we handle requests</h3>
   <ul>
-    <li>We will confirm receipt within 7 days and respond fully within 30 days. If a request is complex, we may extend this by up to two more months, and we will tell you why.</li>
+    <li>We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve. For formal privacy requests, applicable legal deadlines still apply. We explain any extension and its reasons.</li>
     <li>To protect your account, we will ask you to confirm your identity, normally by writing from the email address on your account.</li>
     <li>Using your rights is free. We will never treat you differently for using them.</li>
     <li>If we cannot do what you asked, we will explain why and tell you how to challenge our decision.</li>
@@ -966,7 +720,7 @@
 <!-- ============================================================ 18 -->
 <section class="policy-section" id="regional-rights" aria-labelledby="regional-title">
   <h2 id="regional-title">Regional privacy laws</h2>
-  <p class="in-short">Depending on where you live, specific privacy laws give you additional protections. We respect them all, and the rights above already meet or exceed most of them.</p>
+  <p class="in-short">Additional rights may apply depending on where you live. Our general rights and choices remain available wherever you are.</p>
   <h3 id="regional-arab">Arab countries</h3>
   <p>
     Many Arab countries have modern personal data protection laws. Depending on where you live, these may
@@ -1015,7 +769,7 @@
 <!-- ============================================================ 19 -->
 <section class="policy-section" id="children" aria-labelledby="children-title">
   <h2 id="children-title">Children</h2>
-  <p class="in-short">ArabDev is not intended for children under 13, or under the older minimum age that applies where they live.</p>
+  <p class="in-short">ArabDev is for people aged 13 or older, subject to any higher minimum age required where they live.</p>
   <p>
     ArabDev is a community for developers and is not directed at children. You must be at least 13 years
     old to create an account. If the law in your country sets a higher age for using online services
@@ -1037,7 +791,7 @@
 <!-- ============================================================ 20 -->
 <section class="policy-section" id="international-transfers" aria-labelledby="transfers-title">
   <h2 id="transfers-title">Where information is processed</h2>
-  <p class="in-short">ArabDev's servers and providers may be in a different country from you. Wherever your information goes, it gets the same protection.</p>
+  <p class="in-short">Providers may process data outside your country. The table reflects the published provider list. Your requests can also reach outside verification and password-check services as described above.</p>
   <p>
     ArabDev is used by developers in many countries, and the servers and service providers we rely on may
     be located outside your country. For example, the website's files may be delivered through a global
@@ -1053,6 +807,9 @@
         <tr><td>Google</td><td>Delivers our emails (sent through Google's mail service as noreply@arabdev.site) and serves the ads (Google AdSense).</td><td>Google's worldwide network</td></tr>
         <tr><td>Cloudflare</td><td>Runs the Turnstile bot check, our domain's DNS, and forwards mail sent to support@ and hi@arabdev.site.</td><td>Cloudflare's worldwide network</td></tr>
         <tr><td>GitHub</td><td>Hosts the wiki, this policy and the patch notes, which contain no personal information.</td><td>GitHub's network</td></tr>
+        <tr><td>Have I Been Pwned</td><td>Checks new passwords using only a five-character hash prefix.</td><td>External API</td></tr>
+        <tr><td>IndexNow</td><td>Receives public URLs when configured.</td><td>Participating search engines</td></tr>
+        <tr><td>GitHub OAuth</td><td>Optional authorization for account creation, sign-in or linking.</td><td>GitHub network</td></tr>
       </tbody>
     </table>
   </div>
@@ -1067,7 +824,7 @@
 <!-- ============================================================ 21 -->
 <section class="policy-section" id="self-hosting" aria-labelledby="self-hosting-title">
   <h2 id="self-hosting-title">Self-hosted copies of ArabDev</h2>
-  <p class="in-short">Because ArabDev is open source, anyone can run their own copy. This policy covers the official service; whoever runs another copy is responsible for its data.</p>
+  <p class="in-short">An independent installation uses its operator’s services and settings. Contact that operator about information you provide there.</p>
   <p>
     The ArabDev software is published under the GNU General Public License version 3, which lets anyone
     run, study, modify and share it. Schools, companies and communities may therefore run their own
@@ -1088,7 +845,7 @@
 <!-- ============================================================ 22 -->
 <section class="policy-section" id="third-party-links" aria-labelledby="links-title">
   <h2 id="links-title">Links to other websites</h2>
-  <p class="in-short">Posts, profiles and ads can link to other websites. When you follow a link, you leave ArabDev and that site's privacy policy applies.</p>
+  <p class="in-short">Opening an external link connects your browser to the destination site, which applies its own privacy policy.</p>
   <p>
     Developers often link to documentation, code repositories and articles. ArabDev is not responsible for
     the content or privacy practices of other websites.
@@ -1111,7 +868,7 @@
 <!-- ============================================================ 23 -->
 <section class="policy-section" id="documentation-sites" aria-labelledby="docs-title">
   <h2 id="docs-title">The wiki, this policy and patch notes</h2>
-  <p class="in-short">The documentation sites are simple static pages. They set no cookies and send nothing about you anywhere.</p>
+  <p class="in-short">These static pages remember language and theme locally. The host still receives the network requests needed to serve the pages.</p>
   <p>
     The <a href="https://wiki.arabdev.site/en/">ArabDev Wiki</a>, this Privacy Policy and the <a href="https://patch.arabdev.site/en/">Patch notes</a>
     have their own addresses, <span dir="ltr">wiki.arabdev.site</span>, <span dir="ltr">privacy.arabdev.site</span> and
@@ -1134,7 +891,7 @@
 <!-- ============================================================ 24 -->
 <section class="policy-section" id="open-source" aria-labelledby="open-source-title">
   <h2 id="open-source-title">Open source and transparency</h2>
-  <p class="in-short">ArabDev's code is open, so anyone can check that it does what this policy says.</p>
+  <p class="in-short">Anyone can inspect the public application code. Configuration, credentials and account records are separate from the public source.</p>
   <p>
     Privacy promises are easier to trust when they can be checked. ArabDev is free software licensed under the
     <a href="https://arabdev.site/LICENSE.txt">GNU General Public License v3</a>. Its source code shows exactly which
@@ -1150,7 +907,7 @@
 <!-- ============================================================ 25 -->
 <section class="policy-section" id="incidents" aria-labelledby="incidents-title">
   <h2 id="incidents-title">If something goes wrong</h2>
-  <p class="in-short">If a security incident affects your information, we will act quickly to contain it and tell you what happened and what to do.</p>
+  <p class="in-short">If a security incident affects personal information, we investigate, limit the impact and notify affected people as described below.</p>
   <p>We prepare for security incidents in the hope of never needing to. If one happens, we will:</p>
   <ol>
     <li>Act immediately to contain it and stop any further harm.</li>
@@ -1165,12 +922,8 @@
 <!-- ============================================================ 26 -->
 <section class="policy-section" id="changes" aria-labelledby="changes-title">
   <h2 id="changes-title">Changes to this policy</h2>
-  <p class="in-short">If we change this policy, we will update the date at the top. For important changes, we will tell you in advance.</p>
-  <p>
-    ArabDev will grow, and this policy will change with it. When it does, we will update the
-    <em>Last updated</em> date and the version number at the top of this page, and record the change in
-    the history below.
-  </p>
+  <p class="in-short">Policy versions and ArabDev releases use separate numbering. The published version and its date are listed in the version history.</p>
+  <p>When we publish a revision, we update the policy date and record the changes below.</p>
   <ul>
     <li>For <strong>important changes</strong>, such as collecting a new kind of information or using it in a new way, we will notify you at least 30 days in advance, by email or with a clear notice in ArabDev.</li>
     <li>For <strong>minor changes</strong>, such as clearer wording or corrected links, we will update this page.</li>
@@ -1197,7 +950,7 @@
 <!-- ============================================================ 27 -->
 <section class="policy-section" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact us</h2>
-  <p class="in-short">Questions, requests or concerns about privacy? Write to us, and a person will reply.</p>
+  <p class="in-short">Choose the address below and write in Arabic or English. Never include passwords, verification codes or recovery links.</p>
   <div class="contact-card">
     <div>
       <strong>Privacy requests, account help and security reports</strong>
@@ -1209,7 +962,7 @@
     </div>
     <div>
       <strong>Response times</strong>
-      <span>We acknowledge within 7 days and respond fully within 30 days.</span>
+      <span>We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve.</span>
     </div>
   </div>
   <p>You can write to us in Arabic or English. To help us respond quickly, please:</p>
@@ -1233,7 +986,7 @@
 <!-- ============================================================ 28 -->
 <section class="policy-section" id="definitions" aria-labelledby="definitions-title">
   <h2 id="definitions-title">Definitions</h2>
-  <p class="in-short">What the key terms in this policy mean.</p>
+  <p class="in-short">These terms describe the people involved, the data and the technologies used in this policy.</p>
   <dl class="definitions">
     <dt>Personal information</dt>
     <dd>Any information that relates to an identified or identifiable person, such as an email address, a username, an IP address or a post written by you. Some laws call it “personal data”.</dd>
@@ -1272,7 +1025,7 @@
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">Details</h2>
     <dl class="facts">
-    <div><dt>Version</dt><dd>1.7</dd></div>
+    <div><dt>Published policy</dt><dd>1.7</dd></div>
     <div><dt>In effect since</dt><dd>19 Sep 2026</dd></div>
     <div><dt>Last updated</dt><dd>18 Oct 2026</dd></div>
     <div><dt>Covers</dt><dd><span dir="ltr">arabdev.site</span></dd></div>
@@ -1281,7 +1034,7 @@
   </section>
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">Questions about your data?</h2>
-    <div class="panel-body surface-body"><p>Write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a>. We reply within 7 days, and fully within 30.</p></div>
+    <div class="panel-body surface-body"><p>Write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a>. We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve.</p></div>
   </section>
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">Other documents</h2>

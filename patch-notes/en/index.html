@@ -46,7 +46,7 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="Releases">
   <h2 class="nav-heading">Releases</h2>
   <ul class="nav-list list-group">
-    <li><a class="list-group-item nav-link" href="#unreleased">Unreleased</a></li>
+    <li><a class="list-group-item nav-link" href="#v1-5"><span>ArabDev 1.5</span><span class="count">Draft</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 November 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-3-2"><span>1.3.2</span><span class="count">18 October 2026</span></a></li>
@@ -79,18 +79,51 @@
 <p class="filter-status" data-filter-status role="status" hidden></p>
 <div class="no-results alert alert-info" data-no-results hidden>No changes match your filters. Try another word, or show all changes.</div>
 
-<article class="panel panel-default release surface" id="unreleased" aria-labelledby="unreleased-title">
-  <header class="panel-heading release-header"><h2 id="unreleased-title">Unreleased</h2></header>
+<article class="panel panel-default release surface" id="v1-5" aria-labelledby="unreleased-title">
+  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><span class="label chip">Draft</span></header>
   <div class="panel-body prose">
-    <section class="area" id="interface-update" aria-labelledby="interface-update-title">
-      <h3 id="interface-update-title">ArabDev interface<span class="area-count"></span></h3>
+    <section class="area" id="v15-added" aria-labelledby="v15-added-title">
+      <h3 id="v15-added-title">Added<span class="area-count"></span></h3>
       <ul class="changes">
-      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">On wider screens the feed sits between account shortcuts and suggested content. On phones, posts appear in one column.</span></li>
-      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Sign-in and registration now use a centered form with account and help links together.</span></li>
-      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">The wiki now opens on its main page. Use the article index to jump to a section, or search the patch notes and filter changes by type.</span></li>
-      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">On smaller screens, press <kbd>Esc</kbd> to close the documentation menu and return keyboard focus to the menu button.</span></li>
-      <li data-type="developer"><span class="tag developer">Developer</span><span class="text">The app replaces Material UI with Base UI, React Suite and ArabDev styles. Icons come from Font Awesome 4.7 and Glyphicons.</span></li>
-      <li data-type="developer"><span class="tag developer">Developer</span><span class="text">The wiki, patch notes and privacy policy load local copies of Bootstrap 3.4.1 and jQuery 3.8.0 separately from the React app.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text">Summarize this article selects up to four sentences in reading order. Your browser does this on the device without sending the article to another service.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text">New accounts receive a separate welcome email in the chosen language after registration completes. Signing in again does not trigger another welcome email.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text">The footer groups platform, help, contribution and GitHub links with controls for language and theme.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="interface-update" aria-labelledby="interface-update-title">
+      <h3 id="interface-update-title">Changed<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Base UI, React Suite and ArabDev styles replace Material UI. Icons use Font Awesome 4.7 and Glyphicons.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Wide screens place the feed between account shortcuts and suggestions. Phones show one column of posts. Feed ranking and page navigation are unchanged.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">The homepage shows an Explore screenshot in the original laptop frame, followed by live popular tags. A compact tag list brings the first post higher on Explore.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Sign-in and registration group the fields and help links in one form. Verification, recovery, account and moderation emails have Arabic and English HTML and plain-text versions.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">The wiki, privacy policy and patch notes use local Bootstrap 3.4.1 and jQuery assets separately from the app. Updated account, editor and privacy guidance keeps the existing section links.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-fixed" aria-labelledby="v15-fixed-title">
+      <h3 id="v15-fixed-title">Fixed<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Names, avatars and handles link to developer profiles. In notifications, the actor links to their profile and the activity links to the related post.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Follower and following counts update after server confirmation. Failed requests leave counts unchanged. Switching lists no longer shows the previous account’s results.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Content links no longer use a class that some content filters hide. The article index skips blank headings and preserves existing links to the remaining sections.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Public pages can open while a session is restored. Private pages offer a retry after a connection failure without discarding the saved session hint.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Mobile layouts support right-to-left and left-to-right reading. Pressing Esc closes the documentation menu and returns focus to its button.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-security" aria-labelledby="v15-security-title">
+      <h3 id="v15-security-title">Security<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="security"><span class="tag security">Security</span><span class="text">The server checks Turnstile context and expiry. Protected actions in production stop if the required check cannot complete.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">New passwords are checked against a local blocklist and Pwned Passwords. Production requests must be retried if the breach check is unavailable.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Session validation checks revoked sessions. Local rate limits apply during shared storage outages. Production mail delivery requires an encrypted connection.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-performance" aria-labelledby="v15-performance-title">
+      <h3 id="v15-performance-title">Performance<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Reserving space while the article loads keeps the footer from shifting. In a local desktop Lighthouse run, article CLS measured 0.00013, compared with 0.00035 on the previous build.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">In the same local comparison, homepage LCP fell from 1.70 to 1.24 seconds. Profile LCP rose from 1.76 to 2.02 seconds and feed LCP from 1.77 to 1.81 seconds. User devices may produce different results.</span></li>
       </ul>
     </section>
   </div>
