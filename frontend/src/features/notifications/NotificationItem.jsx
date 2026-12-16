@@ -1,4 +1,4 @@
-import { ButtonBase, Stack, Icon } from '@/ui';
+import { Stack, Icon } from '@/ui';
 
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
@@ -22,12 +22,11 @@ export function notificationLink(notification) {
 export function NotificationItem({ notification, onOpen }) {
   const { t } = useTranslation();
   const { icon, color } = ICONS[notification.type];
+  const { actor } = notification;
+  const name = actor.display_name.trim() || actor.username;
   const unread = !notification.is_read;
   return (
-    <ButtonBase
-      component={RouterLink}
-      to={notificationLink(notification)}
-      onClick={onOpen}
+    <div
       className="u-width-100pct u-display-flex u-align-items-flex-start u-justify-content-flex-start u-gap-12 u-px-16 u-py-14 u-text-align-start u-position-relative"
       style={{ backgroundColor: unread ? 'var(--ad-subtle)' : 'transparent' }}
     >
@@ -38,27 +37,31 @@ export function NotificationItem({ notification, onOpen }) {
         <Icon name={icon} fontSize="small" />
       </div>
       <div className="u-flex-1 u-min-width-0">
-        <UserAvatar name={notification.actor.display_name} src={notification.actor.avatar_url} size={32} />
-        <p className="ad-body1 u-mt-6" style={{ fontWeight: unread ? 500 : 400 }}>
-          <span style={{ fontWeight: unread ? 800 : 700 }}>{notification.actor.display_name}</span>{' '}
-          {t(`notifications.${notification.type}`)}
-        </p>
-        {notification.post && (
-          <p data-color="text.secondary" dir="auto" className="ad-body2 ad-truncate u-mt-2">
-            {notification.post.title || notification.post.excerpt}
+        <RouterLink className="notification-actor" to={'/u/' + actor.username} onClick={onOpen}>
+          <UserAvatar name={name} src={actor.avatar_url} size={32} />
+          <bdi>{name}</bdi>
+        </RouterLink>
+        <RouterLink className="notification-detail" to={notificationLink(notification)} onClick={onOpen}>
+          <p className="ad-body1 u-mt-6" style={{ fontWeight: unread ? 500 : 400 }}>
+            {t(`notifications.${notification.type}`)}
           </p>
-        )}
-        {notification.comment_excerpt && (
-          <p
-            dir="auto"
-            className="ad-body2 u-mt-6 u-px-10 u-py-6 u-border-radius-4 u-border-1 u-border-color-border u-bgcolor-paper"
-          >
-            <MentionText text={notification.comment_excerpt} linkify={false} />
+          {notification.post && (
+            <p data-color="text.secondary" dir="auto" className="ad-body2 ad-truncate u-mt-2">
+              {notification.post.title || notification.post.excerpt}
+            </p>
+          )}
+          {notification.comment_excerpt && (
+            <p
+              dir="auto"
+              className="ad-body2 u-mt-6 u-px-10 u-py-6 u-border-radius-4 u-border-1 u-border-color-border u-bgcolor-paper"
+            >
+              <MentionText text={notification.comment_excerpt} linkify={false} />
+            </p>
+          )}
+          <p data-color="text.secondary" className="ad-caption u-mt-4">
+            <RelativeTime iso={notification.created_at} />
           </p>
-        )}
-        <p data-color="text.secondary" className="ad-caption u-mt-4">
-          <RelativeTime iso={notification.created_at} />
-        </p>
+        </RouterLink>
       </div>
       {unread && (
         <Stack direction="row" spacing={0.75} className="u-align-items-center u-flex-shrink-0">
@@ -66,6 +69,6 @@ export function NotificationItem({ notification, onOpen }) {
           <span className="ad-caption u-font-weight-700 u-color-link">{t('notifications.newBadge')}</span>
         </Stack>
       )}
-    </ButtonBase>
+    </div>
   );
 }

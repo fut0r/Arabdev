@@ -61,15 +61,17 @@ of it is open source, so you can check what it does.
 
 ## Security and privacy
 
-- **Passwords** are hashed with Argon2id. New ones are checked against Have I Been Pwned's list of
-  leaked passwords; only the first five characters of a SHA-1 hash leave the server.
+- **Passwords** are hashed with Argon2id. A local blocklist rejects common choices. The server then sends
+  only the first five hexadecimal characters of a SHA-1 hash to Have I Been Pwned and compares
+  the remaining characters locally. An unavailable check returns 503 so the visitor can retry.
 - **Sessions.** The access token lives only in memory for 15 minutes. The refresh token sits in an
   `httpOnly` cookie scoped to `/api/v1/auth`, is stored hashed and rotates on every use, so a
   replayed one ends the whole session. Changing the password signs every other device out.
 - **Bots.** Cloudflare Turnstile checks sign-up, sign-in, password resets, account changes,
-  publishing and commenting. Everything else a signed-in account changes (likes, follows, reposts,
-  reports, uploads, drafts, profile edits) needs a human pass, renewed by an invisible check every
-  30 minutes (`services/human_check.py`). The sign-up form has a hidden field that only bots fill in.
+  publishing and commenting. Profile and post edits, follows, uploads, drafts, account exports
+  and moderation use a separate human pass bound to the account and browser session for up to
+  30 minutes. Production requires both Turnstile keys and restricts challenges to the frontend
+  hostname or the exact names in `TURNSTILE_HOSTNAMES`. Protected actions fail closed.
 - **Spam.** During its first day an account can publish 5 posts and 20 comments an hour, with at most
   2 links each and none straight to a program download or a bare IP address. The same post twice in
   a day is refused, and so are throwaway inboxes (`services/spam_guard.py`).
@@ -79,7 +81,7 @@ of it is open source, so you can check what it does.
 - **Database.** Every query goes through SQLAlchemy with bound parameters, and search patterns are
   escaped. Tests send SQL injection attempts to search, sign-in, profiles and feeds.
 - **Limits and headers.** Sensitive actions are rate limited per network address and per account,
-  with counters shared through Redis. Pages are sent with HSTS, frame and content-type protection
+  with counters shared through Redis and local limits if Redis is unavailable. Pages are sent with HSTS, frame and content-type protection
   and a permissions policy; API answers and images with a policy that lets them run nothing.
 - **Ads** come from Google AdSense in non-personalised mode, in fixed and labelled places
   (`features/ads/placements.tsx`). Google never receives anything about your account.
@@ -154,11 +156,12 @@ all of them.
 | `FRONTEND_URL`                                             | `http://localhost:5173`          | Public address used in emails, links and the sitemap                                  |
 | `CORS_ORIGINS`                                             | local addresses                  | Comma-separated browser origins                                                       |
 | `TRUSTED_PROXY_HOPS`                                       | `1`                              | Proxies in front of the API that append to `X-Forwarded-For`                          |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | unset, 587                       | Outgoing mail. Without a host, emails are written to the log                          |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | unset, 587                       | Production verification requires working SMTP. Delivery logs omit addresses and codes. |
+| `SMTP_STARTTLS`, `SMTP_SSL`                                 | true, false                      | Production requires STARTTLS or implicit TLS. Port 465 usually uses `SMTP_SSL=true`.    |
 | `MAIL_FROM`                                                | `ArabDev <noreply@arabdev.site>` | Sender of every email                                                                 |
-| `EMAIL_CODES_ENABLED`                                      | follows the mail setup           | Emailed six-digit codes; `false` switches them off if mail breaks                     |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`               | unset                            | Cloudflare Turnstile and the human pass; off unless both are set                      |
-| `PWNED_PASSWORDS_ENABLED`                                  | `true`                           | The leaked-password check                                                             |
+| `EMAIL_CODES_ENABLED`                                      | on in production                 | SMTP is required for email challenges. Set `false` for local testing only.                     |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`               | unset                            | Both keys are required for protected production operations.                      |
+| `PWNED_PASSWORDS_ENABLED`                                  | `true`                           | Leaked-password checks are mandatory in production.                                                             |
 | `INDEXNOW_ENABLED`                                         | on in production                 | Announce new, edited and deleted posts to the IndexNow engines                        |
 | `ADMIN_USERNAMES`                                          | unset                            | Comma-separated moderators, besides accounts with the admin flag                      |
 | `MODERATION_EMAIL`                                         | the support address              | Where new reports are emailed                                                         |
@@ -265,6 +268,14 @@ ArabDev is free software, released under the
 
 Developed by Zyad Mohamed · <https://github.com/fut0r/Arabdev>
 
+
+## ArabDev 1.5 review
+
+[Verification report and rollback](docs/release-1.5.md) · [Feature inventory](docs/feature-inventory-1.5.md)
+
+Review the production configuration before rollout. The production API requires valid Turnstile
+credentials, access to Pwned Passwords and encrypted SMTP delivery for verification emails.
+The release uses the existing database schema.
 
 ## ArabDev 1.4.1
 

@@ -95,6 +95,8 @@ function contact(t) {
     h2(c.tipsTitle),
     list(c.tips.map(esc)),
     sections(c.sections),
+    h2(c.responseTitle),
+    p(c.response),
     `<p>${[link('/about', t.nav.about), link('/explore', t.nav.explore), link('/', SITE_NAME)].join(' · ')}</p>`,
   ].join('');
 }

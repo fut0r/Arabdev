@@ -232,11 +232,11 @@ export function PostByline({ post, size = 'feed' }) {
         className="u-font-weight-700"
         style={{ fontSize: size === 'page' ? '1rem' : '0.9375rem' }}
       >
-        {post.author.display_name}
+        {post.author.display_name.trim() || post.author.username}
       </Link>
-      <span className="ad-body2" data-color="text.secondary" dir="ltr">
+      <RouterLink to={`/u/${post.author.username}`} className="ad-body2" data-color="text.secondary" dir="ltr">
         @{post.author.username}
-      </span>
+      </RouterLink>
       <span className="ad-body2" data-color="text.secondary" aria-hidden>
         ·
       </span>
@@ -288,14 +288,25 @@ export function PostCard({ post }) {
       {post.reposted_by && (
         <p className="ad-caption u-mb-6 u-color-muted">
           <Icon name="retweet" />{' '}
-          {post.reposted_by.id === user?.id
-            ? t('post.youReposted')
-            : t('post.repostedBy', { name: post.reposted_by.display_name })}
+          {post.reposted_by.id === user?.id ? (
+            t('post.youReposted')
+          ) : (
+            <RouterLink to={'/u/' + post.reposted_by.username} data-color="text.secondary">
+              {t('post.repostedBy', { name: post.reposted_by.display_name.trim() || post.reposted_by.username })}
+            </RouterLink>
+          )}
         </p>
       )}
       <header>
-        <RouterLink to={'/u/' + post.author.username} aria-label={post.author.display_name}>
-          <UserAvatar name={post.author.display_name} src={post.author.avatar_url} size={compact ? 36 : 44} />
+        <RouterLink
+          to={'/u/' + post.author.username}
+          aria-label={post.author.display_name.trim() || post.author.username}
+        >
+          <UserAvatar
+            name={post.author.display_name.trim() || post.author.username}
+            src={post.author.avatar_url}
+            size={compact ? 36 : 44}
+          />
         </RouterLink>
         <div>
           <PostByline post={post} />

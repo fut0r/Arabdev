@@ -1,16 +1,22 @@
-import { Button, Link, Stack } from '@/ui';
+import { Button, Stack } from '@/ui';
 
-import { useMemo, useEffect, useRef } from 'react';
+import { useMemo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import hljs from 'highlight.js/lib/common';
 import 'highlight.js/styles/github-dark.css';
 import { sanitizePostHtml, sanitizePreparedArticleHtml } from '@/utils/html';
 import { useNotify } from '@/components/Notifier';
+import { extractSummary } from './summary';
+
 export function prepareArticle(html, copyLabel) {
   const doc = new DOMParser().parseFromString(sanitizePostHtml(html), 'text/html');
-  const headings = Array.from(doc.querySelectorAll('h2, h3')).map((heading, index) => {
+  const headings = [];
+  doc.querySelectorAll('h2, h3').forEach((heading, index) => {
     heading.id = `article-section-${index + 1}`;
-    return { id: heading.id, title: heading.textContent ?? '', nested: heading.tagName === 'H3' };
+    const title = heading.textContent.replace(/\s+/g, ' ').trim();
+    if (/[^\p{Cf}\s]/u.test(title)) {
+      headings.push({ id: heading.id, title, nested: heading.tagName === 'H3' });
+    }
   });
   const codes = [];
   doc.querySelectorAll('pre').forEach((pre) => {
@@ -38,7 +44,34 @@ export function prepareArticle(html, copyLabel) {
   });
   return { html: sanitizePreparedArticleHtml(doc.body.innerHTML), headings, codes };
 }
-export function ArticleReader({ html }) {
+function ArticleSummary({ content }) {
+  const { t, i18n } = useTranslation();
+  const [summary, setSummary] = useState(null);
+  const expanded = summary !== null;
+  return (
+    <section className="article-summary">
+      <Button
+        variant="outlined"
+        aria-expanded={expanded}
+        onClick={() => setSummary(expanded ? null : extractSummary(content.current, i18n.language))}
+      >
+        {t(expanded ? 'community.hideSummary' : 'community.summarize')}
+      </Button>
+      {expanded && (
+        <div role="status">
+          <p>{t(summary.length ? 'community.summaryDescription' : 'community.summaryShort')}</p>
+          {summary.map((sentence) => (
+            <p dir="auto" key={sentence}>
+              {sentence}
+            </p>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function ArticleReader({ html, isArticle = true }) {
   const { t } = useTranslation();
   const notify = useNotify();
   const article = useMemo(() => prepareArticle(html, t('community.copyCode')), [html, t]);
@@ -60,15 +93,19 @@ export function ArticleReader({ html }) {
   }, [article, notify, t]);
   return (
     <>
+      {isArticle && <ArticleSummary key={html} content={content} />}
       {article.headings.length > 1 && (
-        <nav aria-label={t('community.toc')} className="u-bgcolor-sunken u-border-radius-4 u-p-16 u-mb-24">
+        <nav
+          aria-label={t('community.toc')}
+          className="article-index u-bgcolor-sunken u-border-radius-4 u-p-16 u-mb-24"
+        >
           <p className="ad-body1 u-mb-8 u-font-weight-700">{t('community.toc')}</p>
           <Stack component="ol" className="u-m-0 u-padding-inline-start-24">
             {article.headings.map((h) => (
-              <li key={h.id} style={{ marginInlineStart: (h.nested ? 2 : 0) * 8 }}>
-                <Link href={`#${h.id}`} className="u-display-inline-block u-py-4">
-                  {h.title}
-                </Link>
+              <li key={h.id} className={h.nested ? 'nested' : undefined}>
+                <a href={`#${h.id}`}>
+                  <bdi>{h.title}</bdi>
+                </a>
               </li>
             ))}
           </Stack>

@@ -104,10 +104,10 @@ a {
   text-decoration: none;
 }
 a:hover,
-.ad-link[data-underline='always'] {
+.site-link[data-underline='always'] {
   text-decoration: underline;
 }
-.ad-link[data-underline='none'],
+.site-link[data-underline='none'],
 .ad-click:hover {
   text-decoration: none;
 }
@@ -468,11 +468,6 @@ button.ad-chip:hover {
 .u-pointer-events-none > * {
   pointer-events: auto;
 }
-.user-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
 .settings-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -531,4 +526,30 @@ button.ad-chip:hover {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.notification-actor {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 10px;
+  color: var(--ad-text);
+  font-weight: 700;
+}
+.notification-detail {
+  display: block;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.session-notice {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: var(--ad-paper);
+  color: var(--ad-text);
 }

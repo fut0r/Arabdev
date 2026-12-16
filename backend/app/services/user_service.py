@@ -113,7 +113,7 @@ def _apply_new_email(db: Session, user: User, email: str) -> User:
     try:
         email_service.send_security_alert(previous, "email_changed", users_repo.get_settings(db, user).language)
     except Exception:  # pragma: no cover - mail is best effort here
-        logger.warning("Could not tell the old address about an email change", exc_info=True)
+        logger.warning("Could not tell the old address about an email change")
     return user
 
 

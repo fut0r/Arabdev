@@ -18,7 +18,7 @@ export function Stack({ component: Element = 'div', direction = 'column', spacin
 export function Link({ component: Element = 'a', color, underline, variant, noWrap, className = '', ...props }) {
   return (
     <Element
-      className={'ad-link ' + className}
+      className={'site-link ' + className}
       data-color={color}
       data-underline={underline}
       data-variant={variant}

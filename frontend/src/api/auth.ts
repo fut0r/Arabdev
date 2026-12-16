@@ -13,9 +13,13 @@ export interface RegisterPayload {
 }
 
 export const authApi = {
-  githubStart: (language: string, password?: string) =>
+  githubStart: (language: string, password?: string, token?: string | null) =>
     api
-      .post<{ url: string }>('/auth/github/start', { language, link: password !== undefined, password })
+      .post<{ url: string }>(
+        '/auth/github/start',
+        { language, link: password !== undefined, password },
+        { headers: turnstileHeaders(token) },
+      )
       .then((r) => r.data),
   githubComplete: (code: string, state: string) =>
     api.post<AuthResult>('/auth/github/complete', { code, state }, { skipAuthRefresh: true }).then((r) => r.data),
@@ -58,6 +62,6 @@ export const authApi = {
   forgotPassword: (email: string, turnstileToken?: string | null) =>
     api.post('/auth/forgot-password', { email }, { headers: turnstileHeaders(turnstileToken) }).then((r) => r.data),
 
-  resetPassword: (payload: { token: string; password: string; password_confirm: string }) =>
-    api.post('/auth/reset-password', payload).then((r) => r.data),
+  resetPassword: (payload: { token: string; password: string; password_confirm: string }, challenge?: string | null) =>
+    api.post('/auth/reset-password', payload, { headers: turnstileHeaders(challenge) }).then((r) => r.data),
 };

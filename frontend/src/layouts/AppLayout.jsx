@@ -10,6 +10,7 @@ import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
 import { MobileNavigation } from './MobileNavigation';
 import { Navbar } from './Navbar';
 import { RightSidebar } from './RightSidebar';
+import { SiteFooter } from './SiteFooter';
 import { Sidebar } from './Sidebar';
 import './shell.css';
 
@@ -34,6 +35,7 @@ export function AppLayout() {
         </main>
         {!wide && <RightSidebar />}
       </div>
+      <SiteFooter />
       <MobileNavigation />
       {user && !user.onboarding_completed && <OnboardingDialog />}
     </div>

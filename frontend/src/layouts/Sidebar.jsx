@@ -21,10 +21,10 @@ function ProfileSummary({ user }) {
       {user.bio && <p dir="auto">{user.bio}</p>}
       <div className="summary-counts">
         <Link to={url + '/followers'}>
-          <strong>{user.followers_count}</strong> {t('profile.followers')}
+          <strong>{user.followers_count ?? '—'}</strong> {t('profile.followers')}
         </Link>
         <Link to={url + '/following'}>
-          <strong>{user.following_count}</strong> {t('profile.following')}
+          <strong>{user.following_count ?? '—'}</strong> {t('profile.following')}
         </Link>
       </div>
     </section>

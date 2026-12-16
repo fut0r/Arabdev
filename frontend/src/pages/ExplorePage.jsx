@@ -68,7 +68,7 @@ export default function ExplorePage({ projects = false }) {
               {t(projects ? 'explore.title' : 'community.projects')}
             </Button>
           </Stack>
-          <PopularTags limit={8} />
+          <PopularTags limit={8} compact />
           {!!followed.data?.length && (
             <div>
               <div className="u-mb-8">{t('community.followedTags')}</div>

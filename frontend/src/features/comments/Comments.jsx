@@ -50,7 +50,11 @@ function CommentItem({ comment, parent, onReply, onDelete, accepted, onAccept, a
   return (
     <Stack component="li" direction="row" spacing={1.5} className="u-px-16 u-py-14">
       <RouterLink to={`/u/${comment.author.username}`} className="u-height-fit-content u-border-radius-50pct">
-        <UserAvatar name={comment.author.display_name} src={comment.author.avatar_url} size={34} />
+        <UserAvatar
+          name={comment.author.display_name.trim() || comment.author.username}
+          src={comment.author.avatar_url}
+          size={34}
+        />
       </RouterLink>
       <div className="u-flex-1 u-min-width-0">
         <Stack direction="row" spacing={0.75} className="u-align-items-baseline u-flex-wrap-wrap">
@@ -60,20 +64,20 @@ function CommentItem({ comment, parent, onReply, onDelete, accepted, onAccept, a
             color="text.primary"
             className="u-font-weight-700"
           >
-            {comment.author.display_name}
+            {comment.author.display_name.trim() || comment.author.username}
           </Link>
-          <span className="ad-body2" data-color="text.secondary" dir="ltr">
+          <RouterLink to={`/u/${comment.author.username}`} className="ad-body2" data-color="text.secondary" dir="ltr">
             @{comment.author.username}
-          </span>
+          </RouterLink>
           <span className="ad-body2" data-color="text.secondary">
             · <RelativeTime iso={comment.created_at} />
           </span>
         </Stack>
         {accepted && <Chip color="success" size="small" label={t('community.solved')} />}
         {parent && (
-          <p className="ad-caption" data-color="text.secondary">
+          <RouterLink to={`/u/${parent.author.username}`} className="ad-caption" data-color="text.secondary">
             {t('comments.replyingTo', { username: parent.author.username })}
-          </p>
+          </RouterLink>
         )}
         <div className="u-mt-2">
           <CommentText text={comment.content} />

@@ -19,7 +19,7 @@ from app.core.security import (
     password_needs_rehash,
     verify_password,
 )
-from app.models import PasswordResetToken, RefreshToken, User
+from app.models import PasswordResetToken, RefreshToken, User, VerificationCode
 from app.repositories import users as users_repo
 from app.schemas.auth import AvailabilityOut, FieldAvailability, RegisterIn
 from app.services import email_service, spam_guard, two_factor_service, verification_service
@@ -80,6 +80,7 @@ def register(db: Session, data: RegisterIn, language: str = "ar", *, email_verif
     if email_verified:
         user.email_verified_at = utcnow()
     db.commit()
+    email_service.send_welcome(user.email, user.username, language)
     return user
 
 
@@ -119,6 +120,7 @@ def complete_registration(db: Session, challenge_id: str, code: str) -> User:
     )
     user.email_verified_at = utcnow()
     db.commit()
+    email_service.send_welcome(user.email, user.username, user.settings.language)
     return user
 
 
@@ -243,7 +245,7 @@ def issue_tokens(
 def rotate_refresh_token(db: Session, raw_token: str | None, user_agent: str | None = None) -> IssuedTokens:
     if not raw_token:
         raise Unauthorized("Your session has expired. Please sign in again.", "session_expired")
-    stored = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == hash_token(raw_token)))
+    stored = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == hash_token(raw_token)).with_for_update())
     if stored is None:
         raise Unauthorized("Your session has expired. Please sign in again.", "session_expired")
 
@@ -255,20 +257,36 @@ def rotate_refresh_token(db: Session, raw_token: str | None, user_agent: str | N
         and now - stored.rotated_at <= grace
         and stored.expires_at > now
     ):
-        # Another tab refreshed with the same cookie a moment ago: a race, not theft.
-        # The expiry check matters: without it an already-expired token replayed inside
-        # the grace window would mint a fresh session instead of ending here.
+        # Grace only covers another tab rotating a still-active session.
+        # Never recreate a family that was ended by logout or a password change.
+        live = db.scalar(
+            select(RefreshToken.id)
+            .where(
+                RefreshToken.family_id == stored.family_id,
+                RefreshToken.user_id == stored.user_id,
+                RefreshToken.revoked_at.is_(None),
+                RefreshToken.expires_at > now,
+            )
+            .limit(1)
+            .with_for_update()
+        )
+        if live is None:
+            raise Unauthorized("Your session has expired. Please sign in again.", "session_expired")
         user = users_repo.get_by_id(db, stored.user_id)
         if user is not None and user.is_active:
             return issue_tokens(db, user, remember=stored.remember, family_id=stored.family_id, user_agent=user_agent)
     if stored.revoked_at is not None:
-        # A rotated token was presented again: assume theft and end every session in this family.
-        db.execute(
+        # Only the request that actually revokes this family should notify the owner.
+        revoked = db.execute(
             update(RefreshToken)
             .where(RefreshToken.family_id == stored.family_id, RefreshToken.revoked_at.is_(None))
             .values(revoked_at=now)
         )
         db.commit()
+        if revoked.rowcount > 0 and stored.rotated_at is not None and stored.expires_at > now:
+            owner = users_repo.get_by_id(db, stored.user_id)
+            if owner and owner.is_active:
+                notify_security(db, owner, "suspicious_sign_in")
         raise Unauthorized("Your session has expired. Please sign in again.", "session_expired")
     if stored.expires_at <= now:
         raise Unauthorized("Your session has expired. Please sign in again.", "session_expired")
@@ -285,9 +303,12 @@ def rotate_refresh_token(db: Session, raw_token: str | None, user_agent: str | N
 def revoke_refresh_token(db: Session, raw_token: str | None) -> None:
     if not raw_token:
         return
+    family = db.scalar(select(RefreshToken.family_id).where(RefreshToken.token_hash == hash_token(raw_token)))
+    if family is None:
+        return
     db.execute(
         update(RefreshToken)
-        .where(RefreshToken.token_hash == hash_token(raw_token), RefreshToken.revoked_at.is_(None))
+        .where(RefreshToken.family_id == family, RefreshToken.revoked_at.is_(None))
         .values(revoked_at=utcnow())
     )
     db.commit()
@@ -298,6 +319,16 @@ def revoke_all_sessions(db: Session, user: User) -> None:
         update(RefreshToken)
         .where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None))
         .values(revoked_at=utcnow())
+    )
+    db.execute(
+        update(VerificationCode)
+        .where(VerificationCode.user_id == user.id, VerificationCode.consumed_at.is_(None))
+        .values(consumed_at=utcnow())
+    )
+    db.execute(
+        update(PasswordResetToken)
+        .where(PasswordResetToken.user_id == user.id, PasswordResetToken.used_at.is_(None))
+        .values(used_at=utcnow())
     )
     user.token_version += 1
 
@@ -372,12 +403,21 @@ def reset_password(db: Session, raw_token: str, new_password: str) -> None:
             "This reset link is invalid or has expired. Request a new one.", "reset_token_invalid", field="token"
         )
     ensure_not_breached(new_password)
-    user.hashed_password = hash_password(new_password)
-    user.password_changed_at = now
-    stored.used_at = now
-    revoke_all_sessions(db, user)
-    db.commit()
-    notify_security(db, user, "password_changed")
+    new_hash = hash_password(new_password)
+    # Claim only after the external check. Racing submissions cannot both succeed.
+    now = utcnow()
+    claimed = db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.id == stored.id,
+            PasswordResetToken.used_at.is_(None),
+            PasswordResetToken.expires_at > now,
+        )
+        .values(used_at=now)
+    )
+    if not claimed.rowcount:
+        raise UnprocessableEntity("This reset link is invalid or has expired.", "reset_token_invalid", field="token")
+    _apply_new_password(db, user, new_hash)
 
 
 def _check_password_change(db: Session, user: User, current_password: str, new_password: str) -> None:
@@ -441,7 +481,7 @@ def notify_security(db: Session, user: User, kind: str, detail: str | None = Non
     try:
         email_service.send_security_alert(user.email, kind, account_settings.language, detail)
     except Exception:  # pragma: no cover - mail is best effort here
-        logger.warning("Could not send the %s alert to user %s", kind, user.id, exc_info=True)
+        logger.warning("Could not send the %s alert", kind)
 
 
 # ------------------------------------------------------------ signed-in devices

@@ -4,13 +4,13 @@ import { Link } from 'react-router';
 
 import { communityApi } from '@/api/community';
 import { errorMessage } from '@/api/errors';
-import { discoveryApi } from '@/api/misc';
+import { TagLinks, usePopularTags } from '@/features/discovery/PopularTags';
 import { postsApi } from '@/api/posts';
 import { queryKeys } from '@/api/queryKeys';
-import { DocLinks, docUrls, newTab } from '@/components/DocLinks';
+import { docUrls, newTab } from '@/components/DocLinks';
 import { EmptyState } from '@/components/EmptyState';
 import { PostListSkeleton } from '@/components/LoadingState';
-import { Logo } from '@/components/Logo';
+import { SiteFooter } from '@/layouts/SiteFooter';
 import { ErrorState } from '@/components/common';
 import { HomepageAd } from '@/features/ads/placements';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -19,36 +19,18 @@ import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { MobileNavigation } from '@/layouts/MobileNavigation';
 import { Navbar } from '@/layouts/Navbar';
 import { DeveloperSuggestions } from '@/layouts/RightSidebar';
-import { CURRENT_YEAR, HOME_PATH, SOURCE_URL } from '@/site';
+import { HOME_PATH, SOURCE_URL } from '@/site';
 import { Button } from '@/ui';
 import { Icon } from '@/ui/Icon';
 import { useSeo } from '@/utils/seo';
 
 function TopicDirectory() {
   const { t } = useTranslation();
-  const { data, isPending } = useQuery({
-    queryKey: queryKeys.popularTags,
-    queryFn: () => discoveryApi.popularTags(20),
-    staleTime: 120_000,
-  });
+  const { data, isPending, isError, error, refetch } = usePopularTags();
   const topics = data?.filter((tag) => tag.posts_count > 0).slice(0, 10);
   return (
-    <section className="topic-directory" aria-labelledby="topic-heading">
-      <h2 id="topic-heading">{t('sidebar.popularTags')}</h2>
-      {topics?.length ? (
-        <ul className="topic-list">
-          {topics.map((tag) => (
-            <li key={tag.slug}>
-              <Link to={'/tags/' + encodeURIComponent(tag.slug)}>
-                <bdi>#{tag.slug}</bdi>
-                <span aria-label={t('explore.postsCount', { count: tag.posts_count })}>{tag.posts_count}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p role="status">{t(isPending ? 'common.loading' : 'explore.noTags')}</p>
-      )}
+    <section id="topics" className="topic-directory" aria-labelledby="topic-heading">
+      <h2 id="topic-heading">{t(topics?.length || isPending || isError ? 'sidebar.popularTags' : 'nav.quickLinks')}</h2>
       <nav aria-label={t('nav.quickLinks')} className="discover-links">
         <Link to="/explore?sort=trending&days=7">
           <Icon name="line-chart" />
@@ -59,7 +41,33 @@ function TopicDirectory() {
           {t('community.unanswered')}
         </Link>
       </nav>
+      {topics?.length ? (
+        <TagLinks topics={topics} />
+      ) : isError ? (
+        <ErrorState message={errorMessage(error, t)} onRetry={() => void refetch()} />
+      ) : (
+        isPending && <p role="status">{t('common.loading')}</p>
+      )}
     </section>
+  );
+}
+
+function PlatformPreview() {
+  const { language, mode, systemMode } = usePreferences();
+  const { t } = useTranslation();
+  const scheme = mode === 'system' ? systemMode : mode;
+  return (
+    <div className="platform-preview">
+      <img src="/screenshots/macbook-dashboard-ar-light.webp" width="1600" height="969" alt="" fetchPriority="high" />
+      <img
+        className="platform-screen"
+        src={`/screenshots/explore-${language}-${scheme}.webp`}
+        alt={t('home.screenshotAlt')}
+        width="1278"
+        height="832"
+        fetchPriority="high"
+      />
+    </div>
   );
 }
 
@@ -82,7 +90,7 @@ function Welcome() {
           </div>
           {!user && <small>{t('home.note')}</small>}
         </div>
-        <TopicDirectory />
+        <PlatformPreview />
       </div>
     </div>
   );
@@ -91,14 +99,16 @@ function Welcome() {
 function LatestPosts() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const featured = useQuery({
+    queryKey: ['browse', { sort: 'featured', page: 1 }],
+    queryFn: () => communityApi.browse({ sort: 'featured', page: 1 }),
+    staleTime: 60_000,
+  });
   const latest = useQuery({
     queryKey: queryKeys.feed('latest', 1),
     queryFn: () => postsApi.feed({ tab: 'latest', page: 1 }),
     staleTime: 60_000,
-  });
-  const featured = useQuery({
-    queryKey: ['browse', { sort: 'featured', page: 1 }],
-    queryFn: () => communityApi.browse({ sort: 'featured', page: 1 }),
+    enabled: !featured.data?.items.length,
   });
   const hasPicks = Boolean(featured.data?.items.length);
   const posts = (hasPicks ? featured : latest).data?.items.slice(0, 3) ?? [];
@@ -181,6 +191,7 @@ export default function LandingPage() {
       <main id="main" tabIndex={-1}>
         <Welcome />
         <div className="shell-width landing-body">
+          <TopicDirectory />
           <div className="landing-columns">
             <LatestPosts />
             <aside className="landing-side">
@@ -201,17 +212,7 @@ export default function LandingPage() {
           </section>
         </div>
       </main>
-      <footer className="shell-footer">
-        <div className="shell-width">
-          <div>
-            <Logo size={22} to={null} />
-            <small>
-              © {CURRENT_YEAR} ArabDev · {t('home.footerAbout')}
-            </small>
-          </div>
-          <DocLinks />
-        </div>
-      </footer>
+      <SiteFooter />
       <MobileNavigation />
     </div>
   );

@@ -8,6 +8,7 @@ import pytest
 from sqlalchemy import select, update
 
 from app.core.config import settings
+from app.core.security import decode_access_token
 from app.models import Post, User
 from app.services import human_check, turnstile_service
 from app.utils.time import utcnow
@@ -27,9 +28,17 @@ def turnstile_on(monkeypatch):
 def _configure(monkeypatch) -> None:
     monkeypatch.setattr(settings, "turnstile_site_key", "0xSITE")
     monkeypatch.setattr(settings, "turnstile_secret_key", "0xSECRET")
-    monkeypatch.setattr(
-        turnstile_service, "siteverify", lambda token, *, remote_ip=None: {"success": token == "good-token"}
-    )
+    monkeypatch.setattr(settings, "turnstile_hostnames", ["arabdev.test"])
+
+    def siteverify(token, *, remote_ip=None):
+        return {
+            "success": token in {"good-token", "publish-token"},
+            "action": "publish_post" if token == "publish-token" else "human_check",
+            "hostname": "arabdev.test",
+            "challenge_ts": utcnow().isoformat(),
+        }
+
+    monkeypatch.setattr(turnstile_service, "siteverify", siteverify)
 
 
 def human_pass(client, account) -> str:
@@ -38,6 +47,7 @@ def human_pass(client, account) -> str:
     )
     assert response.status_code == 200, response.text
     assert response.json()["expires_in"] == 1800
+    assert response.headers["cache-control"] == "no-store"
     return response.json()["token"]
 
 
@@ -56,7 +66,7 @@ def test_writes_need_a_human_pass_when_turnstile_is_on(client, make_user, make_p
     post = client.post(
         f"{API}/posts",
         json={"content_html": "<p>Needs a fresh token, as before</p>"},
-        headers={**author.headers, "X-Turnstile-Token": "good-token"},
+        headers={**author.headers, "X-Turnstile-Token": "publish-token"},
     ).json()
 
     refused = client.post(f"{API}/posts/{post['id']}/like", headers=reader.headers)
@@ -87,7 +97,8 @@ def test_the_pass_needs_a_solved_check_and_is_never_a_login(client, make_user, t
     # Signing out everywhere (or a new password) moves token_version and voids every pass.
     db.execute(update(User).where(User.id == reader.id).values(token_version=User.token_version + 1))
     db.commit()
-    assert human_check.is_valid(token, db.get(User, reader.id)) is False
+    family = decode_access_token(reader.token)["fam"]
+    assert human_check.is_valid(token, db.get(User, reader.id), family) is False
 
 
 def test_without_turnstile_keys_nothing_is_asked(client, make_user, make_post):

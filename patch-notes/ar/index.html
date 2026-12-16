@@ -46,7 +46,7 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="الإصدارات">
   <h2 class="nav-heading">الإصدارات</h2>
   <ul class="nav-list list-group">
-    <li><a class="list-group-item nav-link" href="#unreleased">قيد التطوير</a></li>
+    <li><a class="list-group-item nav-link" href="#v1-5"><span>ArabDev 1.5</span><span class="count">للمراجعة</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 نوفمبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-3-2"><span>1.3.2</span><span class="count">18 أكتوبر 2026</span></a></li>
@@ -79,18 +79,51 @@
 <p class="filter-status" data-filter-status role="status" hidden></p>
 <div class="no-results alert alert-info" data-no-results hidden>لا توجد تغييرات تطابق عوامل التصفية. جرّب كلمة أخرى، أو اعرض كل التغييرات.</div>
 
-<article class="panel panel-default release surface" id="unreleased" aria-labelledby="unreleased-title">
-  <header class="panel-heading release-header"><h2 id="unreleased-title">قيد التطوير</h2></header>
+<article class="panel panel-default release surface" id="v1-5" aria-labelledby="unreleased-title">
+  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><span class="label chip">للمراجعة</span></header>
   <div class="panel-body prose">
-    <section class="area" id="interface-update" aria-labelledby="interface-update-title">
-      <h3 id="interface-update-title">واجهة عرب ديف<span class="area-count"></span></h3>
+    <section class="area" id="v15-added" aria-labelledby="v15-added-title">
+      <h3 id="v15-added-title">جديد<span class="area-count"></span></h3>
       <ul class="changes">
-      <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تعرض الخلاصة المنشورات في الوسط على الشاشات الواسعة، مع اختصارات الحساب في جانب والوسوم والمقترحات في الجانب الآخر. على الهاتف تظهر المنشورات في عمود واحد.</span></li>
-      <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تجمع صفحة الدخول حقول الحساب وروابط المساعدة في نموذج واحد. وتستخدم صفحة إنشاء الحساب التخطيط نفسه.</span></li>
-      <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">يمكنك التنقّل بين مقالات الويكي والعودة إلى أي قسم من فهرس المقالة. وفي ملاحظات الإصدار يمكنك البحث وتصفية التغييرات حسب النوع.</span></li>
-      <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">على الشاشات الصغيرة، يمكنك إغلاق قائمة أقسام التوثيق بمفتاح <kbd>Esc</kbd>. يعود التركيز إلى زر القائمة لتتابع التنقّل بلوحة المفاتيح.</span></li>
-      <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">استُبدلت مكوّنات <bdi dir="ltr">Material UI</bdi> في التطبيق بمكوّنات مبنية على <bdi dir="ltr">Base UI</bdi> و<bdi dir="ltr">React Suite</bdi> مع أنماط خاصة بعرب ديف. تأتي الأيقونات من <bdi dir="ltr">Font Awesome 4.7</bdi> و<bdi dir="ltr">Glyphicons</bdi>.</span></li>
-      <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">تستخدم صفحات الويكي وملاحظات الإصدار وسياسة الخصوصية <bdi dir="ltr">Bootstrap 3.4.1</bdi> و<bdi dir="ltr">jQuery 3.8.0</bdi> محليًا، بمعزل عن تطبيق <bdi dir="ltr">React</bdi>.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text">زر «تلخيص هذا المقال» يعرض حتى أربع جمل من النص بترتيبها الأصلي. يختار المتصفح الجمل على جهازك دون إرسال المقال إلى خدمة أخرى.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text">بعد اكتمال إنشاء الحساب، يرسل عرب ديف رسالة ترحيب واحدة باللغة المختارة. تبقى رسالة رمز التحقق مستقلة عنها.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text">يضم التذييل روابط المنصة والمساعدة والمساهمة وGitHub، مع قوائم لتغيير اللغة والمظهر.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="interface-update" aria-labelledby="interface-update-title">
+      <h3 id="interface-update-title">تغييرات<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">حلّت مكونات Base UI وReact Suite وأنماط عرب ديف محل Material UI. تستخدم الواجهة أيقونات Font Awesome 4.7 وGlyphicons.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تظهر اختصارات الحساب والخلاصة والاقتراحات في أعمدة على الشاشات الواسعة، وتُعرض المنشورات في عمود واحد على الهاتف. بقي ترتيب الخلاصات والتنقل بالصفحات كما هما.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تعرض الرئيسية لقطة من صفحة استكشاف داخل صورة الجهاز الأصلية. تليها الوسوم الشائعة من المنصة. اختصرنا قائمة الوسوم في استكشاف لإظهار المنشورات في مساحة أقرب.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تجمع صفحات الدخول والتسجيل الحقول وروابط المساعدة في نموذج واحد. تتوفر رسائل التحقق والاستعادة وتنبيهات الحساب والإشراف بالعربية والإنجليزية بصيغتي HTML والنص العادي.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تستخدم الويكي وسياسة الخصوصية وملاحظات الإصدار نسخًا محلية من Bootstrap 3.4.1 وjQuery بمعزل عن التطبيق. حُدّثت تعليمات الحساب والمحرر والخصوصية مع الحفاظ على روابط الأقسام.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">نرد على رسائل الدعم خلال 24 ساعة. قد تستغرق بعض المشكلات التي تتطلب تحقيقًا إضافيًا وقتًا أطول لحلها.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-fixed" aria-labelledby="v15-fixed-title">
+      <h3 id="v15-fixed-title">إصلاحات<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">تفتح الأسماء والصور والمعرّفات ملفات المطورين. في الإشعارات يفتح الاسم الملف الشخصي ويفتح نص النشاط المنشور المرتبط به.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">تتحدث أعداد المتابعة بعد تأكيد الخادم. لا يتغير العدد عند فشل الطلب، ولا تظهر بيانات الحساب السابق أثناء تبديل قوائم المتابعة.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">فصلنا روابط المحتوى عن فئة تنسيق قد تحجبها مرشحات الإعلانات. يتجاهل فهرس المقال العناوين الفارغة ويحفظ الروابط السابقة للعناوين الأخرى.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">يمكن فتح الصفحات العامة أثناء استعادة الجلسة. عند تعذر الاتصال، يمكن إعادة المحاولة على الصفحات الخاصة دون فقد إشارة الجلسة المحفوظة.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">رُوجعت محاذاة النصوص المختلطة والقوائم على الهاتف بالاتجاهين. يمكن إغلاق قائمة التوثيق بمفتاح Esc والعودة إلى زر القائمة.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-security" aria-labelledby="v15-security-title">
+      <h3 id="v15-security-title">الأمان<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">يتحقق الخادم من سياق تحدي Turnstile وصلاحيته. تتوقف الإجراءات المحمية في الإنتاج إذا تعذر إتمام التحقق المطلوب.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">يفحص الخادم كلمات المرور الجديدة بقائمة محلية وخدمة Pwned Passwords. يطلب إعادة المحاولة إذا تعذر فحص التسريبات في الإنتاج.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">تشمل الحماية التحقق من الجلسات الملغاة وحدود الطلبات عند تعذر الاتصال بمخزنها المشترك. يتطلب إرسال البريد في الإنتاج اتصالًا مشفرًا.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v15-performance" aria-labelledby="v15-performance-title">
+      <h3 id="v15-performance-title">الأداء<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">حجزنا مساحة المحتوى أثناء تحميل المقال حتى لا يتحرك التذييل. في تجربة Lighthouse محلية لسطح المكتب بلغ مؤشر CLS للمقال 0.00013، مقارنةً بـ 0.00035 في النسخة السابقة.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">في القياس المحلي نفسه انخفض LCP للرئيسية من 1.70 إلى 1.24 ثانية. ارتفع للملف الشخصي من 1.76 إلى 2.02 ثانية وللخلاصة من 1.77 إلى 1.81 ثانية. قد تختلف النتائج على أجهزة المستخدمين.</span></li>
       </ul>
     </section>
   </div>

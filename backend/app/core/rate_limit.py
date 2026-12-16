@@ -29,13 +29,13 @@ class MemoryRateLimiter:
         now = int(time.time())
         window_start = now - (now % window)
         with self._lock:
-            start, count = self._hits.get(key, (window_start, 0))
-            if start != window_start:
-                start, count = window_start, 0
+            expires, count = self._hits.get(key, (0, 0))
+            if expires <= now:
+                expires, count = window_start + window, 0
             count += 1
-            self._hits[key] = (start, count)
+            self._hits[key] = (expires, count)
             if len(self._hits) > 50_000:
-                self._hits = {k: v for k, v in self._hits.items() if v[0] == window_start}
+                self._hits = {k: v for k, v in self._hits.items() if v[0] > now}
         return count <= limit, window - (now - window_start)
 
     def reset(self) -> None:
@@ -92,13 +92,13 @@ def client_ip(request: Request) -> str:
 
 
 def _hit(key: str, limit: int, window: int) -> tuple[bool, int]:
-    if not settings.rate_limit_enabled:
+    if not settings.rate_limit_enabled and settings.environment != "production":
         return True, 0
     try:
         return get_limiter().hit(key, limit, window)
-    except Exception:  # Never take the API down because Redis hiccupped.
-        logger.warning("Rate limiter unavailable, allowing request", exc_info=True)
-        return True, 0
+    except Exception as exc:
+        logger.warning("Shared rate limiter unavailable (%s), using local counters", type(exc).__name__)
+        return _memory_limiter.hit(key, limit, window)
 
 
 def _refuse(retry_after: int) -> TooManyRequests:

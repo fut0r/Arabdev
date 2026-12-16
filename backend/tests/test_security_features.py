@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import select, update
 
 from app.core.config import settings
+from app.core.errors import ServiceUnavailable, UnprocessableEntity
 from app.models import RecoveryCode, User
 from app.services import email_service, password_check, two_factor_service
 from tests.conftest import API, PASSWORD
@@ -163,7 +164,7 @@ def test_turning_it_off_and_new_recovery_codes(client, make_user):
 @pytest.fixture
 def breaches(monkeypatch):
     """Pretend the Pwned Passwords range API knows one leaked password."""
-    leaked = "Password123"
+    leaked = "LeakedExample125"
     monkeypatch.setattr(settings, "pwned_passwords_enabled", True)
     calls = []
 
@@ -204,7 +205,9 @@ def test_only_a_hash_prefix_leaves_the_server(monkeypatch):
         def __exit__(self, *args):
             return False
 
-        def read(self):
+        status = 200
+
+        def read(self, size):
             suffix = hashlib.sha1(b"hunter2", usedforsecurity=False).hexdigest().upper()[5:]
             return f"0000000000000000000000000000000000A:0\r\n{suffix}:17\r\n".encode()
 
@@ -220,14 +223,57 @@ def test_only_a_hash_prefix_leaves_the_server(monkeypatch):
     assert "hunter2" not in seen["url"]
 
 
-def test_an_unreachable_service_does_not_block_anyone(monkeypatch):
+def test_an_unreachable_service_blocks_new_passwords(monkeypatch, caplog):
     def broken(*_args, **_kwargs):
-        raise OSError("network down")
+        raise OSError("network down: logging this exception would disclose a prefix")
 
     monkeypatch.setattr(password_check.urllib.request, "urlopen", broken)
     monkeypatch.setattr(settings, "pwned_passwords_enabled", True)
     assert password_check.breach_count("anything") is None
-    password_check.ensure_not_breached("anything")  # does not raise
+    with pytest.raises(ServiceUnavailable) as error:
+        password_check.ensure_not_breached("anything")
+    assert error.value.code == "password_check_unavailable"
+    assert "network down" not in caplog.text
+
+
+@pytest.mark.parametrize("weak", ["Password123", "Qwerty123", "ArabDev@123", "Ｐａｓｓｗｏｒｄ１"])
+def test_common_passwords_refused_before_any_network_call(weak, breaches):
+    _, calls = breaches
+    with pytest.raises(UnprocessableEntity) as error:
+        password_check.ensure_not_breached(weak, field="new_password")
+    assert error.value.code == "password_too_common"
+    assert error.value.field == "new_password"
+    assert calls == []
+
+
+def test_hibp_is_required_in_production_even_if_disabled_locally(monkeypatch):
+    monkeypatch.setattr(settings, "environment", "production")
+    monkeypatch.setattr(settings, "pwned_passwords_enabled", False)
+    monkeypatch.setattr(password_check, "breach_count", lambda _: None)
+    with pytest.raises(ServiceUnavailable):
+        password_check.ensure_not_breached("ExampleLongPassword321")
+
+
+@pytest.mark.parametrize("body", [b"", b"error", b"0" * 35 + b":0", b"Z" * 35 + b":1", b"F" * 35 + b":n/a", b"\xff"])
+def test_invalid_password_range_is_not_a_clean_result(monkeypatch, body):
+    from io import BytesIO
+
+    response = BytesIO(body)
+    response.status = 200
+    monkeypatch.setattr(password_check.urllib.request, "urlopen", lambda *_, **__: response)
+    assert password_check.breach_count("example") is None
+
+
+def test_reset_password_outage_keeps_link_valid_for_retry(client, make_user, monkeypatch):
+    user = make_user()
+    email_service.outbox.clear()
+    client.post(f"{API}/auth/forgot-password", json={"email": user.email})
+    token = email_service.outbox[0].body.split("token=")[1].split()[0]
+    payload = {"token": token, "password": "NewExample456", "password_confirm": "NewExample456"}
+    monkeypatch.setattr(settings, "pwned_passwords_enabled", True)
+    for count, status in [(None, 503), (2, 422), (0, 200)]:
+        monkeypatch.setattr(password_check, "breach_count", lambda _, count=count: count)
+        assert client.post(f"{API}/auth/reset-password", json=payload).status_code == status
 
 
 # ---------------------------------------------------------------- blocking

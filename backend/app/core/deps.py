@@ -2,13 +2,15 @@ from typing import Annotated
 
 from fastapi import Depends, Header
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.errors import Forbidden, Unauthorized
 from app.core.permissions import is_admin
 from app.core.security import decode_access_token
-from app.models import User
+from app.models import RefreshToken, User
+from app.utils.time import utcnow
 
 bearer_scheme = HTTPBearer(auto_error=False, description="Access token from /auth/login")
 
@@ -28,7 +30,18 @@ def get_current_user_optional(
         user_id = int(payload["sub"])
     except (TypeError, ValueError):
         raise Unauthorized("Your session has expired", "token_invalid") from None
-    user = db.get(User, user_id)
+    # One indexed lookup. Ending a session invalidates access immediately,
+    # including any human pass issued to that browser.
+    family = payload.get("fam")
+    if not isinstance(family, str) or not family:
+        raise Unauthorized("Your session has expired", "token_invalid")
+    active = select(RefreshToken.id).where(
+        RefreshToken.user_id == user_id,
+        RefreshToken.family_id == family,
+        RefreshToken.revoked_at.is_(None),
+        RefreshToken.expires_at > utcnow(),
+    )
+    user = db.scalar(select(User).where(User.id == user_id, active.exists()))
     if user is None or not user.is_active or payload.get("ver") != user.token_version:
         raise Unauthorized("Your session has expired", "token_invalid")
     return user

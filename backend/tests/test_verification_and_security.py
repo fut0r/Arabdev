@@ -6,6 +6,7 @@ import pytest
 
 from app.core.config import settings
 from app.services import email_service, turnstile_service
+from app.utils.time import utcnow
 from tests.conftest import API, PASSWORD
 
 CODE = re.compile(r"\b(\d{6})\b")
@@ -26,7 +27,7 @@ def last_code(to: str | None = None) -> str:
     for message in reversed(email_service.outbox):
         if to and message.to != to:
             continue
-        found = CODE.search(message.subject)
+        found = CODE.search(message.body)
         if found:
             return found.group(1)
     raise AssertionError(f"no code was emailed to {to or 'anyone'}: {[m.subject for m in email_service.outbox]}")
@@ -220,12 +221,16 @@ def test_turnstile_blocks_requests_without_a_token(client, make_user, monkeypatc
     account = make_user("layla", "layla@example.com")
     monkeypatch.setattr(settings, "turnstile_site_key", "0xTEST")
     monkeypatch.setattr(settings, "turnstile_secret_key", "0xSECRET")
+    monkeypatch.setattr(settings, "turnstile_hostnames", ["arabdev.test"])
     calls: list[dict] = []
 
     def fake_siteverify(token, *, remote_ip=None):
         calls.append({"token": token, "ip": remote_ip})
         return {
             "success": token == "good-token",
+            "action": "publish_post",
+            "hostname": "arabdev.test",
+            "challenge_ts": utcnow().isoformat(),
             "error-codes": [] if token == "good-token" else ["invalid-input-response"],
         }
 

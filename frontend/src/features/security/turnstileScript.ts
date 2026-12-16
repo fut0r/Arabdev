@@ -53,15 +53,23 @@ export function loadTurnstile(): Promise<TurnstileApi> {
   loader = new Promise<TurnstileApi>((resolve, reject) => {
     const existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
     const script = existing ?? document.createElement('script');
-    const done = () => {
-      if (window.turnstile) resolve(window.turnstile);
-      else reject(new Error('Turnstile loaded without an API'));
-    };
-    script.addEventListener('load', done);
-    script.addEventListener('error', () => {
+    const timeout = window.setTimeout(fail, 15000);
+    function fail() {
+      window.clearTimeout(timeout);
+      script.removeEventListener('load', done);
+      script.removeEventListener('error', fail);
+      script.remove();
       loader = null;
       reject(new Error('Turnstile could not be loaded'));
-    });
+    }
+    function done() {
+      window.clearTimeout(timeout);
+      script.removeEventListener('error', fail);
+      if (window.turnstile) resolve(window.turnstile);
+      else fail();
+    }
+    script.addEventListener('load', done, { once: true });
+    script.addEventListener('error', fail, { once: true });
     if (!existing) {
       script.id = SCRIPT_ID;
       script.src = SCRIPT_URL;

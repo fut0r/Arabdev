@@ -74,6 +74,7 @@ def get_report(report_id: int, db: DbSession, moderator: AdminUser) -> ReportCas
     "/reports/{report_id}/decision",
     response_model=DecisionOut,
     summary="Decide a case",
+    dependencies=[RequireHuman],
     description=(
         "Closes every open report on the same post. remove_post deletes it; otherwise a hidden post is shown again. "
         "author_action restricts the author from publishing for restrict_days, or suspends the account. "
@@ -89,6 +90,11 @@ def restricted(db: DbSession, _admin: AdminUser) -> list[RestrictedAccount]:
     return report_service.restricted_accounts(db)
 
 
-@admin.post("/users/{user_id}/lift", response_model=RestrictedAccount, summary="End a restriction or suspension")
+@admin.post(
+    "/users/{user_id}/lift",
+    response_model=RestrictedAccount,
+    summary="End a restriction or suspension",
+    dependencies=[RequireHuman],
+)
 def lift(user_id: int, db: DbSession, _admin: AdminUser) -> RestrictedAccount:
     return report_service.lift(db, user_id)

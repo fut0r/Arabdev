@@ -4,17 +4,17 @@ The widget hands the browser a token; this checks that token with Cloudflare bef
 request is allowed through. Tokens are single-use and expire after five minutes, so each
 protected action needs its own. The secret key never leaves the server.
 
-Both keys must be configured for the checks to run; without them every call is allowed,
-which keeps local development and the test suite working.
+Only offline development and tests may run without a pair of keys.
 """
 
 import json
 import logging
-import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 from collections.abc import Callable
+from datetime import datetime, timedelta
+from http.client import HTTPException
 from typing import Annotated
 
 from fastapi import Header, Request
@@ -22,11 +22,15 @@ from fastapi import Header, Request
 from app.core.config import settings
 from app.core.errors import ServiceUnavailable, UnprocessableEntity
 from app.core.rate_limit import client_ip
+from app.utils.time import utcnow
 
 logger = logging.getLogger("arabdev.turnstile")
 
 TOKEN_HEADER = "X-Turnstile-Token"  # noqa: S105 - a header name, not a secret
 MAX_TOKEN_LENGTH = 2048
+MAX_AGE = timedelta(minutes=5)
+CLOCK_SKEW = timedelta(seconds=10)
+MAX_RESPONSE_BYTES = 16384
 
 # Cloudflare's own wording, mapped to what the visitor should do about it.
 _RETRYABLE = {"timeout-or-duplicate", "invalid-input-response", "missing-input-response"}
@@ -34,6 +38,18 @@ _RETRYABLE = {"timeout-or-duplicate", "invalid-input-response", "missing-input-r
 
 class TurnstileUnavailable(ServiceUnavailable):
     code = "turnstile_unavailable"
+
+    def __init__(self) -> None:
+        super().__init__("We could not run the security check just now. Please try again.")
+
+
+def required() -> bool:
+    """An incomplete configuration must never switch a protected route off."""
+    if settings.turnstile_configured:
+        return True
+    if settings.environment == "production" or settings.turnstile_site_key or settings.turnstile_secret_key:
+        raise TurnstileUnavailable()
+    return False
 
 
 def _post(token: str, remote_ip: str | None, idempotency_key: str) -> dict:
@@ -48,7 +64,13 @@ def _post(token: str, remote_ip: str | None, idempotency_key: str) -> dict:
         method="POST",
     )
     with urllib.request.urlopen(request, timeout=settings.turnstile_timeout_seconds) as response:  # noqa: S310
-        return json.loads(response.read().decode("utf-8"))
+        raw = response.read(MAX_RESPONSE_BYTES + 1)
+        if response.status != 200 or len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError("Invalid Siteverify response")
+        result = json.loads(raw)
+        if not isinstance(result, dict) or not isinstance(result.get("success"), bool):
+            raise ValueError("Malformed Siteverify response")
+        return result
 
 
 def siteverify(token: str, *, remote_ip: str | None = None) -> dict:
@@ -58,58 +80,64 @@ def siteverify(token: str, *, remote_ip: str | None = None) -> dict:
     mistaken for someone replaying the token.
     """
     idempotency_key = str(uuid.uuid4())
-    last_error: Exception | None = None
     for attempt in range(2):
         try:
             return _post(token, remote_ip, idempotency_key)
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
-            last_error = exc
-            logger.warning("Turnstile verification attempt %d failed: %s", attempt + 1, exc)
-    raise TurnstileUnavailable(
-        "We could not run the security check just now. Please try again.",
-        "turnstile_unavailable",
-    ) from last_error
+        except (HTTPException, OSError, ValueError):
+            logger.warning("Turnstile verification attempt %d failed", attempt + 1)
+    raise TurnstileUnavailable()
+
+
+def _valid_host(hostname: object) -> bool:
+    if not isinstance(hostname, str) or not hostname:
+        return False
+    allowed = settings.turnstile_hostnames
+    if allowed:
+        return hostname.lower() in {host.lower() for host in allowed}
+    if settings.environment == "production":
+        return hostname.lower() == urllib.parse.urlparse(settings.frontend_url).hostname
+    return True
+
+
+def _fresh(timestamp: object) -> bool:
+    if not isinstance(timestamp, str):
+        return False
+    try:
+        solved = datetime.fromisoformat(timestamp)
+    except ValueError:
+        return False
+    return solved.tzinfo is not None and -CLOCK_SKEW <= utcnow() - solved < MAX_AGE
 
 
 def verify(token: str | None, *, action: str, remote_ip: str | None = None) -> None:
-    """Raise unless the token is a fresh, unused token for this action."""
-    if not settings.turnstile_configured:
+    """Siteverify enforces single use across workers, including concurrent submissions."""
+    if not required():
         return
-    if not token or len(token) > MAX_TOKEN_LENGTH:
+    if not token or not token.strip() or len(token) > MAX_TOKEN_LENGTH:
         raise UnprocessableEntity(
             "Please complete the security check and try again.", "turnstile_missing", field="turnstile_token"
         )
 
     result = siteverify(token, remote_ip=remote_ip)
-    if result.get("success"):
-        hostname = result.get("hostname")
-        allowed = settings.turnstile_hostnames
-        if allowed and hostname and hostname not in allowed:
-            logger.warning("Turnstile token solved on unexpected hostname %r (action=%s)", hostname, action)
+    if result.get("success") is True:
+        if result.get("action") != action or not _valid_host(result.get("hostname")):
             raise UnprocessableEntity(
                 "Please complete the security check and try again.", "turnstile_failed", field="turnstile_token"
             )
-        served_action = result.get("action")
-        if served_action and served_action != action:
-            logger.warning("Turnstile token for action %r used on %r", served_action, action)
+        if _fresh(result.get("challenge_ts")):
+            return
+    else:
+        codes = result.get("error-codes", [])
+        if not isinstance(codes, list) or not all(isinstance(code, str) for code in codes):
+            raise TurnstileUnavailable()
+        if any(code.endswith("input-secret") or code == "internal-error" for code in codes):
+            raise TurnstileUnavailable()
+        if not _RETRYABLE.intersection(codes):
             raise UnprocessableEntity(
                 "Please complete the security check and try again.", "turnstile_failed", field="turnstile_token"
             )
-        return
-
-    codes = [str(code) for code in result.get("error-codes") or []]
-    logger.warning("Turnstile rejected a token (action=%s, codes=%s)", action, codes)
-    if any(code in _RETRYABLE for code in codes):
-        raise UnprocessableEntity(
-            "That security check expired. Please try again.", "turnstile_expired", field="turnstile_token"
-        )
-    if any(code.endswith("input-secret") for code in codes):
-        # Our configuration is wrong, not the visitor's fault; don't blame them for it.
-        raise TurnstileUnavailable(
-            "We could not run the security check just now. Please try again.", "turnstile_unavailable"
-        )
     raise UnprocessableEntity(
-        "Please complete the security check and try again.", "turnstile_failed", field="turnstile_token"
+        "That security check expired. Please try again.", "turnstile_expired", field="turnstile_token"
     )
 
 

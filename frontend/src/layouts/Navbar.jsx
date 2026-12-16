@@ -119,7 +119,7 @@ function GuestActions() {
 
 export function Navbar() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, status, restoreSession } = useAuth();
   const links = usePrimaryLinks();
   return (
     <header className="site-header">
@@ -145,7 +145,17 @@ export function Navbar() {
           >
             <Icon name="sliders" />
           </NavLink>
-          {user ? <AccountMenu user={user} /> : <GuestActions />}
+          {status === 'loading' ? (
+            <span role="status">{t('common.loading')}</span>
+          ) : status === 'unavailable' ? (
+            <Button title={t('auth.restoreFailed')} onClick={restoreSession}>
+              {t('common.retry')}
+            </Button>
+          ) : user ? (
+            <AccountMenu user={user} />
+          ) : (
+            <GuestActions />
+          )}
         </div>
       </div>
     </header>

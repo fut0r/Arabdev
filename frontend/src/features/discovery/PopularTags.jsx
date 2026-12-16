@@ -4,16 +4,38 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
 import { discoveryApi } from '@/api/misc';
+import { ErrorState } from '@/components/common';
+import { errorMessage } from '@/api/errors';
 import { queryKeys } from '@/api/queryKeys';
 import { displayFont } from '@/theme/typography';
-/** Ranked list of the most used tags; the rank uses Anton like a scoreboard. */
-export function PopularTags({ limit = 10 }) {
-  const { t } = useTranslation();
-  const { data, isPending } = useQuery({
+export function usePopularTags() {
+  return useQuery({
     queryKey: queryKeys.popularTags,
     queryFn: () => discoveryApi.popularTags(20),
-    staleTime: 2 * 60_000,
+    staleTime: 120_000,
   });
+}
+
+export function TagLinks({ topics }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="topic-list">
+      {topics.map((tag) => (
+        <li key={tag.slug}>
+          <RouterLink to={'/tags/' + encodeURIComponent(tag.slug)}>
+            <bdi>#{tag.slug}</bdi>
+            <span aria-label={t('explore.postsCount', { count: tag.posts_count })}>{tag.posts_count}</span>
+          </RouterLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PopularTags({ limit = 10, compact = false }) {
+  const { t } = useTranslation();
+  const { data, isPending, error, refetch } = usePopularTags();
+  if (error) return <ErrorState message={errorMessage(error, t)} onRetry={() => void refetch()} />;
   if (isPending) {
     return (
       <Stack spacing={1} className="u-px-16 u-pb-16">
@@ -31,6 +53,7 @@ export function PopularTags({ limit = 10 }) {
       </p>
     );
   }
+  if (compact) return <TagLinks topics={tags} />;
   return (
     <ol className="u-list-style-none u-m-0 u-p-0 u-pb-8">
       {tags.map((tag, index) => (

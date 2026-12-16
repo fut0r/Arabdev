@@ -10,7 +10,8 @@ import {
 } from '@/features/preferences/appearance';
 import { PreferencesProvider, usePreferences } from '@/features/preferences/PreferencesProvider';
 import { neutralLight, neutralDark } from '@/theme/colors';
-import { prepareArticle } from '@/features/posts/ArticleReader';
+import { extractSummary } from '@/features/posts/summary';
+import { ArticleReader, prepareArticle } from '@/features/posts/ArticleReader';
 import '@/i18n';
 vi.mock('@/components/Notifier', () => ({ useNotify: () => vi.fn() }));
 function Controls() {
@@ -79,5 +80,42 @@ describe('article reading', () => {
     expect(article.html).toContain('data-copy-code="0"');
     expect(article.html).toContain('hljs-');
     expect(article.html).not.toMatch(/<script|onerror=/);
+  });
+});
+
+describe('reader regressions', () => {
+  it('omits blank titles while keeping old fragments valid', () => {
+    const article = prepareArticle('<h2>أولاً</h2><h2>&nbsp;&#8203;</h2><h3>API <code>GET</code></h3>', 'Copy');
+    expect(article.headings.map(({ id, title }) => [id, title])).toEqual([
+      ['article-section-1', 'أولاً'],
+      ['article-section-3', 'API GET'],
+    ]);
+    expect(article.html).toContain('id="article-section-3"');
+  });
+  it('uses distinct sentences from the article, excluding tables, quotes and code', () => {
+    const content = document.createElement('div');
+    const lines = [
+      'تستخدم التطبيقات ذاكرة التخزين المؤقت.',
+      'Cache keys identify stored values.',
+      'تتغير مفاتيح التخزين عند تحديث البيانات.',
+      'A stale cache can show outdated values.',
+    ];
+    content.innerHTML =
+      '<blockquote><p>Never include this quote.</p></blockquote><table><tbody><tr><td><p>Never include this table.</p></td></tr></tbody></table><pre><code>Never include this code.</code></pre>' +
+      [...lines, lines[0]].map((s) => '<p>' + s + '</p>').join('');
+    const result = extractSummary(content, 'ar');
+    expect(result).toHaveLength(2);
+    expect(result).toEqual(lines.filter((line) => result.includes(line)));
+  });
+  it('resets an open summary on article change and hides the tool on notes', () => {
+    const { container, rerender } = render(<ArticleReader html="<p>A short text.</p>" />);
+    const trigger = container.querySelector('.article-summary button')!;
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(container.querySelector('.article-summary [role=status]')).toHaveTextContent(/\S/);
+    rerender(<ArticleReader html="<p>Another article</p>" />);
+    expect(container.querySelector('.article-summary button')).toHaveAttribute('aria-expanded', 'false');
+    rerender(<ArticleReader html="<p>Short note</p>" isArticle={false} />);
+    expect(container.querySelector('.article-summary')).toBeNull();
   });
 });

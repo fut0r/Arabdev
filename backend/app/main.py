@@ -93,17 +93,14 @@ async def lifespan(_app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    if settings.environment == "production" and not settings.turnstile_configured and not settings.turnstile_disabled:
+    if settings.environment == "production" and not settings.turnstile_configured:
         logger.error(
-            "Only one Turnstile key is set; Turnstile needs BOTH the site and secret key, so bot checks are DISABLED."
-            if bool(settings.turnstile_site_key) != bool(settings.turnstile_secret_key)
-            else "TURNSTILE IS NOT CONFIGURED: bot checks on register/login/publish/comment are DISABLED "
-            "and every request is being allowed through (fail-open). Set TURNSTILE_SITE_KEY and "
-            "TURNSTILE_SECRET_KEY, or set TURNSTILE_DISABLED=true to accept running without bot protection."
+            "Turnstile is not configured. Protected operations will return 503 until production "
+            "TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are set."
         )
     app = FastAPI(
         title="ArabDev API",
-        version="1.4.1",
+        version="1.5.0",
         description="REST API for ArabDev, a community for Arabic-speaking developers.",
         openapi_tags=OPENAPI_TAGS,
         contact={

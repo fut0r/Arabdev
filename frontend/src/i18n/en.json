@@ -75,18 +75,18 @@
   "home": {
     "metaTitle": "Technical posts by Arabic-speaking developers",
     "eyebrow": "For Arabic-speaking developers",
-    "title": "A home for Arabic-speaking developers",
-    "lead": "Read technical posts in Arabic and English, share your projects and questions, and follow developers whose work interests you.",
+    "title": "A place for developers who write in Arabic.",
+    "lead": "Share a project, write about a problem you solved and follow developers working on topics you care about.",
     "note": "Anyone can read. You only need an account to post, comment or follow.",
-    "screenshotAlt": "The ArabDev dashboard: the feed, a technical post and the popular tags",
+    "screenshotAlt": "Explore on ArabDev with recent posts and popular tags",
     "openApp": "Go to your feed",
     "browse": "Browse posts",
     "latestTitle": "Latest posts",
     "latestAll": "See all",
     "featuresTitle": "Writing and reading on ArabDev",
     "featuresSub": "Find out how the editor, feeds and account settings work.",
-    "f1Title": "An editor that handles code",
-    "f1Body": "Headings, lists, quotes, tables, links and code blocks. You can preview a post before publishing and keep drafts for later.",
+    "f1Title": "Writing a technical article",
+    "f1Body": "Include code, tables and quotes. Preview the article before publishing or save it as a draft.",
     "f2Title": "Three feeds",
     "f2Body": "For you mixes the people you follow with the topics you picked. Following and Latest are newest first.",
     "f3Title": "Tags",
@@ -100,8 +100,8 @@
     "openTitle": "Open source",
     "openBody": "All the code is on GitHub under the GPL v3. You can read it, run your own copy or send a pull request.",
     "openLink": "View the code on GitHub",
-    "privacyTitle": "We don't sell your data",
-    "privacyBody": "Ads are shown by Google AdSense in non-personalised mode, and we don't add analytics of our own. Deleting your account removes your posts, comments and uploads.",
+    "privacyTitle": "Data and privacy",
+    "privacyBody": "Find out how we use account data, what other readers see and how to request a copy of your data.",
     "privacyLink": "Read the privacy policy",
     "finalTitle": "What are you working on?",
     "finalBody": "Create an account to share a project or ask a question.",
@@ -114,24 +114,23 @@
     "lead": "ArabDev is an open-source community where developers write about their work and discuss technical questions in Arabic and English.",
     "sections": [
       {
-        "title": "Why it exists",
+        "title": "Writing in Arabic and English",
         "body": [
-          "A lot of what Arabic-speaking developers write is scattered across sites that were never built for the language: layouts that are only mirrored, fonts that don't suit the script, and editors that break as soon as a right-to-left sentence meets a line of code.",
-          "ArabDev starts from Arabic instead of adding it later. Every paragraph picks its own direction, so an Arabic explanation and an English snippet sit in the same post without breaking. The interface is complete in both Arabic and English, and you can switch at any time."
+          "Explain an idea in Arabic and include code in English in the same post. Code blocks read left to right. You can change the interface language at any time."
         ]
       },
       {
         "title": "What you can do here",
         "body": [
           "Write posts with headings, lists, quotes, tables, links, images and code blocks, save drafts, and tag your posts so the right readers find them.",
-          "Follow developers and pick from 25 interests, read a feed in pages of twenty posts rather than an endless scroll, and like, save, repost and comment. Explore shows what is trending and which tags are popular, and search covers posts, people and tags.",
+          "Follow developers and choose interests for your feed. Search for posts, people or tags and bookmark posts to read later.",
           "Posts, profiles and tags can be read without an account. You need one only to write, comment and follow."
         ]
       },
       {
         "title": "Who runs it",
         "body": [
-          "ArabDev is built and run by a small independent team. It opened in September 2026 and is developed in the open: the whole codebase is published under the GNU General Public License v3, so anyone can read it, run their own copy, or send improvements.",
+          "An independent team runs ArabDev. You can review the code on GitHub, run a local copy or contribute changes under GPL-3.0-or-later.",
           "Every release is described in the patch notes, and the wiki documents how each feature works."
         ]
       },
@@ -143,7 +142,7 @@
         ]
       },
       {
-        "title": "Keeping it a good place",
+        "title": "Community guidelines",
         "body": [
           "The community guidelines are short: share what you learned, credit other people's work, and criticise the code, not the person. Harassment, hate, spam and copied content get removed.",
           "Every post has a report button. Moderators review each report and can remove a post, pause an account's publishing for a time, or suspend it. The author is always told what was decided, and never who reported them."
@@ -165,7 +164,7 @@
     "title": "Contact us",
     "lead": "Choose the address that fits your question. You can write in Arabic or English.",
     "supportTitle": "Support and safety",
-    "supportBody": "Help with your account, something that is not working, a post or account that breaks the guidelines, a privacy request, or a security problem.",
+    "supportBody": "Email us for help with your account, privacy requests, or to report a bug, a security issue or a violation of the guidelines.",
     "helloTitle": "Sponsorship, contributions and questions",
     "helloBody": "Sponsoring ArabDev or placing an ad, contributing code or translations, partnerships, press, and anything else.",
     "sections": [
@@ -192,10 +191,6 @@
         "body": [
           "To get a copy of your data, correct it, or ask how it is used, write from the email address linked to your account. You can also download your data yourself under Settings → Security."
         ]
-      },
-      {
-        "title": "When to expect an answer",
-        "body": ["We acknowledge messages within 7 days and answer fully within 30."]
       }
     ],
     "tipsTitle": "What to include",
@@ -205,7 +200,9 @@
       "What you expected, what happened instead, and the exact wording of any error.",
       "Your browser and device, and whether ArabDev was in Arabic or English."
     ],
-    "wikiLink": "Open the wiki"
+    "wikiLink": "Open the wiki",
+    "response": "We respond to support emails within 24 hours. Some issues may take longer to investigate and resolve.",
+    "responseTitle": "When to expect an answer"
   },
   "twoFactor": {
     "title": "Authenticator app",
@@ -267,7 +264,7 @@
     "forgotSubtitle": "Enter the email you signed up with and we'll send you a reset link.",
     "sendResetLink": "Send reset link",
     "resetSent": "If an account exists for {{email}}, a reset link is on its way. It expires in 30 minutes.",
-    "resetDevHint": "No mail service is configured in development: the link is printed in the backend console.",
+    "resetDevHint": "Configure a local mail server to receive the reset link during development.",
     "backToSignIn": "Back to sign in",
     "resetTitle": "Choose a new password",
     "resetSubtitle": "Your other sessions will be signed out.",
@@ -275,7 +272,9 @@
     "confirmNewPassword": "Confirm new password",
     "resetButton": "Change password",
     "resetDone": "Password changed. You can sign in now.",
-    "resetMissingToken": "This reset link is incomplete. Request a new one."
+    "resetMissingToken": "This reset link is incomplete. Request a new one.",
+    "restoring": "Restoring your session…",
+    "restoreFailed": "We couldn’t restore your session. Check your connection and try again."
   },
   "register": {
     "title": "Create your account",
@@ -692,7 +691,7 @@
     "loginCode": "Email me a code when signing in",
     "loginCodeHelp": "A password alone is not enough: each sign-in is confirmed from your inbox.",
     "securityAlerts": "Tell me about account changes",
-    "securityAlertsHelp": "An email when your password changes or a new browser signs in.",
+    "securityAlertsHelp": "Get an email when your password changes, a new browser signs in or a revoked session is used again.",
     "devices": "Where you are signed in",
     "devicesHelp": "Review active browsers and sign out of any you don’t recognize.",
     "thisDevice": "This device",
@@ -876,7 +875,7 @@
     "report_not_found": "This report no longer exists.",
     "report_already_resolved": "Someone already decided this report.",
     "cannot_moderate_admin": "Moderators can't restrict or suspend another moderator.",
-    "password_breached": "This password has turned up in a data breach, so attackers already try it. Pick another one.",
+    "password_breached": "This password appeared in a data breach. Choose a different password you have not used before.",
     "blocked": "You can't do that with this account.",
     "cannot_block_self": "You can't block yourself.",
     "two_factor_code_invalid": "That code isn't right. Check the app and try again.",
@@ -903,7 +902,9 @@
     "github_email_required": "Verify your GitHub email first.",
     "github_link_existing": "Sign in to your existing account and link GitHub in Security settings.",
     "github_already_linked": "A GitHub identity is already linked.",
-    "github_unavailable": "GitHub is unavailable. Try again later."
+    "github_unavailable": "GitHub is unavailable. Try again later.",
+    "password_check_unavailable": "We couldn't check this password for known breaches. Please try again shortly.",
+    "password_too_common": "This password is too common. Choose a different one."
   },
   "appearance": {
     "title": "Make it yours",
@@ -999,6 +1000,17 @@
     "mySeries": "My series",
     "renameCollection": "Rename selected collection",
     "interest": "Interest",
-    "allInterests": "All interests"
+    "allInterests": "All interests",
+    "summarize": "Summarize this article",
+    "hideSummary": "Hide summary",
+    "summaryDescription": "Sentences selected from the article on this device.",
+    "summaryShort": "There isn’t enough text to summarize this article."
+  },
+  "footer": {
+    "platform": "Platform",
+    "resources": "Resources",
+    "report": "Report an issue",
+    "contribute": "Contribute",
+    "help": "Privacy and support"
   }
 }

@@ -111,3 +111,31 @@
   background: var(--ad-subtle);
   color: var(--ad-link);
 }
+
+.article-index a {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-block: 4px;
+  color: var(--ad-link);
+}
+.article-index .nested {
+  margin-inline-start: 1rem;
+}
+.ad-prose :is(h2, h3)[id],
+#post-title,
+#comments {
+  scroll-margin-top: calc(var(--shell-header) + 16px);
+}
+.article-summary {
+  margin-bottom: 16px;
+}
+.article-summary p {
+  margin-top: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.article-summary p:first-child {
+  color: var(--ad-muted);
+  font-size: 0.875rem;
+}
