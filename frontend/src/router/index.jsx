@@ -28,6 +28,7 @@ const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const LandingPage = lazy(() => import('@/pages/LandingPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const ModerationPage = lazy(() => import('@/pages/ModerationPage'));
+const BidiPage = lazy(() => import('@/pages/BidiPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const wide = { wide: true };
@@ -80,6 +81,7 @@ export const router = createBrowserRouter([
           },
           { path: 'series/:seriesId', element: <SeriesPage /> },
           { path: 'appearance', element: <AppearancePage />, handle: wide },
+          { path: 'tools/bidi', element: <BidiPage /> },
           { path: 'about', element: <AboutPage /> },
           { path: 'contact', element: <ContactPage /> },
           { path: 'search', element: <SearchPage /> },

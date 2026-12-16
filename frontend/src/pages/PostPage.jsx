@@ -44,12 +44,16 @@ export default function PostPage() {
   const { direction, appearance } = usePreferences();
   const navigate = useNavigate();
   const postId = Number(useParams().postId);
+  const validId = Number.isSafeInteger(postId) && postId > 0;
   const query = useQuery({
     queryKey: queryKeys.post(postId),
     queryFn: () => postsApi.get(postId),
-    enabled: Number.isInteger(postId),
+    enabled: validId,
   });
   const post = query.data;
+  const code = errorCode(query.error);
+  const unavailable = !validId || code === 'post_not_found' || code === 'post_under_review';
+  const noindex = unavailable || Boolean(post?.under_review);
   const { user } = useAuth();
   const client = useQueryClient();
   const notify = useNotify();
@@ -66,31 +70,33 @@ export default function PostPage() {
   useSeo({
     title: post?.title ?? (post ? t('post.by', { name: post.author.display_name }) : null),
     description: post ? summarise(plainText) : null,
-    canonical: `/posts/${postId}`,
+    noindex,
+    canonical: validId ? `/posts/${postId}` : null,
     type: 'article',
     image: post?.image?.url ? new URL(post.image.url, SITE_URL).href : null,
     publishedAt: post?.created_at,
     authorName: post?.author.display_name,
-    jsonLd: post
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'DiscussionForumPosting',
-          headline: post.title || summarise(plainText, 80),
-          articleBody: summarise(plainText, 500),
-          datePublished: post.created_at,
-          dateModified: post.edited_at ?? post.updated_at,
-          author: { '@type': 'Person', name: post.author.display_name, url: `${SITE_URL}/u/${post.author.username}` },
-          url: `${SITE_URL}/posts/${post.id}`,
-          keywords: post.tags.map((tag) => tag.name).join(', '),
-          commentCount: post.comments_count,
-          interactionStatistic: {
-            '@type': 'InteractionCounter',
-            interactionType: 'https://schema.org/LikeAction',
-            userInteractionCount: post.likes_count,
-          },
-          inLanguage: post.language === 'mul' ? ['ar', 'en'] : post.language,
-        }
-      : null,
+    jsonLd:
+      post && !noindex
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'DiscussionForumPosting',
+            headline: post.title || summarise(plainText, 80),
+            articleBody: summarise(plainText, 500),
+            datePublished: post.created_at,
+            dateModified: post.edited_at ?? post.created_at,
+            author: { '@type': 'Person', name: post.author.display_name, url: `${SITE_URL}/u/${post.author.username}` },
+            url: `${SITE_URL}/posts/${post.id}`,
+            keywords: post.tags.map((tag) => tag.name).join(', '),
+            commentCount: post.comments_count,
+            interactionStatistic: {
+              '@type': 'InteractionCounter',
+              interactionType: 'https://schema.org/LikeAction',
+              userInteractionCount: post.likes_count,
+            },
+            inLanguage: post.language === 'mul' ? ['ar', 'en'] : post.language,
+          }
+        : null,
   });
   const back = () => (window.history.length > 1 ? navigate(-1) : navigate(HOME_PATH));
   return (
@@ -117,7 +123,7 @@ export default function PostPage() {
         )}
       </Stack>
 
-      {query.isPending ? (
+      {validId && query.isPending ? (
         <div className="u-p-20">
           <Stack direction="row" spacing={1.5} className="u-align-items-center">
             <Skeleton variant="circular" width={48} height={48} />
@@ -131,11 +137,11 @@ export default function PostPage() {
             <Skeleton key={i} />
           ))}
         </div>
-      ) : query.isError ? (
-        errorCode(query.error) === 'post_not_found' || errorCode(query.error) === 'post_under_review' ? (
+      ) : unavailable || query.isError ? (
+        unavailable ? (
           <EmptyState
             icon={<Icon name="search-minus" />}
-            title={errorCode(query.error) === 'post_under_review' ? t('errors.post_under_review') : t('post.notFound')}
+            title={code === 'post_under_review' ? t('errors.post_under_review') : t('post.notFound')}
             action={{ label: t('common.goHome'), to: HOME_PATH }}
           />
         ) : (
@@ -202,7 +208,7 @@ export default function PostPage() {
               onComment={() => document.getElementById('comments')?.querySelector('textarea')?.focus()}
             />
           </div>
-          <ArticleAd />
+          {!query.isPlaceholderData && <ArticleAd post={post} />}
           <Divider />
           <CommentsSection post={post} />
         </>

@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PostListSkeleton } from '@/components/LoadingState';
 import { SiteFooter } from '@/layouts/SiteFooter';
 import { ErrorState } from '@/components/common';
-import { HomepageAd } from '@/features/ads/placements';
+import { hasSubstantialContent, HomepageAd } from '@/features/ads/placements';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { PostCard } from '@/features/posts/PostCard';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
@@ -96,9 +96,7 @@ function Welcome() {
   );
 }
 
-function LatestPosts() {
-  const { t } = useTranslation();
-  const { user } = useAuth();
+function useLandingPosts() {
   const featured = useQuery({
     queryKey: ['browse', { sort: 'featured', page: 1 }],
     queryFn: () => communityApi.browse({ sort: 'featured', page: 1 }),
@@ -111,7 +109,14 @@ function LatestPosts() {
     enabled: !featured.data?.items.length,
   });
   const hasPicks = Boolean(featured.data?.items.length);
-  const posts = (hasPicks ? featured : latest).data?.items.slice(0, 3) ?? [];
+  const source = hasPicks ? featured : latest;
+  const posts = source.data?.items.slice(0, 6) ?? [];
+  return { hasPicks, posts, latest, featured, eligible: source.isSuccess && hasSubstantialContent(posts) };
+}
+
+function LatestPosts({ hasPicks, posts, latest, featured }) {
+  const { t } = useTranslation();
+  const { user } = useAuth();
 
   return (
     <section className="landing-posts" aria-labelledby="latest-title">
@@ -181,6 +186,7 @@ function SiteGuide() {
 export default function LandingPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const feed = useLandingPosts();
   useSeo({ title: t('home.metaTitle'), description: t('home.lead'), canonical: '/' });
   return (
     <div className="site-shell">
@@ -193,14 +199,19 @@ export default function LandingPage() {
         <div className="shell-width landing-body">
           <TopicDirectory />
           <div className="landing-columns">
-            <LatestPosts />
+            <LatestPosts {...feed} />
             <aside className="landing-side">
+              <section className="site-guide" aria-labelledby="tool-title">
+                <h2 id="tool-title">{t('bidi.title')}</h2>
+                <p>{t('bidi.summary')}</p>
+                <a href="/tools/bidi">{t('bidi.open')}</a>
+              </section>
               <DeveloperSuggestions />
-              <HomepageAd kind="display" />
+              {feed.eligible && <HomepageAd kind="display" />}
             </aside>
           </div>
           <SiteGuide />
-          <HomepageAd kind="banner" />
+          {feed.eligible && hasSubstantialContent(feed.posts.slice(3)) && <HomepageAd kind="banner" />}
           <section className="publish-invitation">
             <div>
               <h2>{t('home.finalTitle')}</h2>

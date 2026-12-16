@@ -49,7 +49,7 @@
       ]
     },
     {
-      "source": "/(appearance|my-series|auth/github/callback|dashboard|login|forgot-password|reset-password|create|drafts|notifications|bookmarks|profile/edit|settings|admin|search)(/.*)?",
+      "source": "/(appearance|my-series|auth/github/callback|dashboard|login|register|forgot-password|reset-password|create|drafts|notifications|bookmarks|profile/edit|settings|admin|search)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -133,6 +133,10 @@
     {
       "source": "/explore",
       "destination": "/api/index"
+    },
+    {
+      "source": "/tools/bidi",
+      "destination": "/tools/bidi/index.html"
     },
     {
       "source": "/about",

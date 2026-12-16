@@ -3,6 +3,7 @@ import io
 from PIL import Image
 
 from app.core.config import settings
+from app.models import Ad
 from tests.conftest import API, PASSWORD, image_bytes
 
 
@@ -156,12 +157,16 @@ def test_delete_account_cleans_up_counters(client, make_user, make_post):
     assert client.get(f"{API}/users/omar").status_code == 404
 
 
-def test_ads_rotate_predictably_and_track_clicks(client, make_user):
+def test_ads_rotate_predictably_and_track_clicks(client, make_user, db):
+    assert client.get(f"{API}/ads", params={"placement": "feed", "lang": "en"}).json() == []
+    for name in ("Example A", "Example B"):
+        db.add(Ad(sponsor="Example", title=name, body="Test copy", cta_label="Read", target_url="/explore"))
+    db.commit()
     admin = make_user("boss")
     first = client.get(f"{API}/ads", params={"placement": "feed", "lang": "en", "limit": 2, "offset": 0}).json()
     second = client.get(f"{API}/ads", params={"placement": "feed", "lang": "en", "limit": 2, "offset": 1}).json()
     assert len(first) == 2 and first[1]["id"] == second[0]["id"]
-    assert all(ad["sponsor"] == "ArabDev" for ad in first)
+    assert all(ad["sponsor"] == "Example" for ad in first)
 
     assert client.post(f"{API}/ads/{first[0]['id']}/click").status_code == 204
     assert client.get(f"{API}/ads/manage", headers=admin.headers).json()["code"] == "admin_required"

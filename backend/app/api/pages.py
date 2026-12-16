@@ -32,25 +32,27 @@ CACHE_MISSING = "public, max-age=0, s-maxage=60"
 
 def _respond(build: Callable[[], Page | None]) -> HTMLResponse:
     shell, source = page_service.load_shell()
+    noindex = True
     try:
         page = build()
         html = page_service.render(page, shell) if page is not None else shell
         status = page.status if page is not None else 200
         cache = CACHE_FOUND if status == 200 else CACHE_MISSING
+        noindex = page is None or page.noindex
     except Exception:
         # The app can still load and show its own error; never turn a page into a server error.
         logger.exception("Could not write the page into the shell")
         html, status, cache = shell, 200, "no-store"
-    return HTMLResponse(
-        html,
-        status_code=status,
-        headers={
-            "Cache-Control": cache,
-            # Matches the static pages, which the host serves with this value.
-            "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
-            "X-ArabDev-Shell": source,
-        },
-    )
+    headers = {
+        "Cache-Control": cache,
+        # Matches the static pages, which the host serves with this value.
+        "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+        "X-ArabDev-Shell": source,
+    }
+    if noindex:
+        # The shell is shared, and the client can replace its meta tags during startup.
+        headers["X-Robots-Tag"] = "noindex"
+    return HTMLResponse(html, status_code=status, headers=headers)
 
 
 @router.api_route("/posts/{post_id}", methods=["GET", "HEAD"])

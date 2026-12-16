@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
 import { DocLinks } from '@/components/DocLinks';
-import { SidebarAd } from '@/features/ads/placements';
 import { PopularTags } from '@/features/discovery/PopularTags';
 import { RecommendedDevelopers } from '@/features/users/RecommendedDevelopers';
 import { API_ORIGIN, CURRENT_YEAR } from '@/site';
@@ -20,14 +19,14 @@ export function DeveloperSuggestions() {
   );
 }
 
-export function RightSidebar() {
+export function RightSidebar({ adTargetRef }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const showingTopics = pathname === '/explore' || pathname === '/projects';
   return (
     <aside className="shell-context" aria-label={t('sidebar.whoToFollow')}>
       <DeveloperSuggestions />
-      <SidebarAd />
+      {showingTopics && <div className="discovery-ad" ref={adTargetRef} />}
       {!showingTopics && (
         <section className="sidebar-panel">
           <div className="panel-heading">

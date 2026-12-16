@@ -328,7 +328,11 @@ def test_sitemap_lists_posts_and_findable_profiles(client, make_user, make_post)
     body = response.text
     assert f"/posts/{post['id']}</loc>" in body
     assert "/u/layla</loc>" in body
-    assert "/tags/python</loc>" in body
+    assert "/tags/python</loc>" not in body
+    assert client.get("/tags/python").headers["x-robots-tag"] == "noindex"
+    make_post(account, "<p>A second Python post</p>", tags=["python"])
+    assert "/tags/python</loc>" in client.get("/sitemap.xml").text
+    assert "x-robots-tag" not in client.get("/tags/python").headers
     assert "/u/ghost</loc>" not in body  # opted out of being findable
 
 

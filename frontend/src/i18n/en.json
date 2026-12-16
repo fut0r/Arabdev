@@ -1,4 +1,49 @@
 {
+  "bidi": {
+    "title": "Text direction inspector",
+    "summary": "Two identifiers look identical but search finds only one? Locate invisible spacing and direction marks in your code.",
+    "open": "Try the inspector",
+    "metaTitle": "Text direction and hidden Unicode inspector",
+    "metaDescription": "Find directional controls, joiners and hidden spaces in Arabic and English text or code. Inspect line and column positions in your browser.",
+    "lead": "Locate a character that changed the display order or made two apparently identical strings compare differently.",
+    "local": "The inspector processes your text in this tab without uploading or saving it. Keep passwords and private keys out of pasted samples.",
+    "enable": "Enable JavaScript to inspect text. You can read the examples below without it.",
+    "label": "Text or code",
+    "example": "Try an example",
+    "reset": "Clear text",
+    "placeholder": "Paste your text or load the example",
+    "found": "Characters found · {{count}}",
+    "limit": "Showing the first 50 matches. The preview includes every match.",
+    "clean": "No supported direction marks, joiners or hidden spaces found.",
+    "loc": "Line {{line}}, column {{column}}",
+    "results": "Select a character to highlight it in the original text. Columns count Unicode code points from the start of the line.",
+    "output": "Text with visible escapes",
+    "copy": "Copy preview",
+    "copied": "Copied",
+    "failed": "Copy failed. Select the preview and copy it manually.",
+    "sections": [
+      {
+        "title": "Why does search miss a word I can see?",
+        "body": [
+          "Try the example and look for arabdev on the second line. A zero-width space, U+200B, sits between the b and the d. The preview marks its position with \\u200B. Comparing the string to \"arabdev\" in JavaScript returns false because it contains eight code points instead of seven.",
+          "Choose ZWSP, delete the selected character and compare again. For a filename or translation key, check references before renaming it. Copying the diagnostic preview includes the literal escapes."
+        ]
+      },
+      {
+        "title": "When should I keep direction marks?",
+        "body": [
+          "In the first line, LRI and PDI isolate a version number from the surrounding Arabic. Try removing the pair and placing the version next to a comma or parenthesis to see how nearby characters affect the display order.",
+          "In HTML, wrap the version in <bdi dir=\"ltr\">v1.5</bdi>. For a username whose direction you cannot predict, let the browser choose with <bdi dir=\"auto\">."
+        ]
+      },
+      {
+        "title": "What does the inspector detect?",
+        "body": [
+          "It checks ALM, LRM and RLM marks, directional embeddings, overrides and isolates, plus ZWSP, ZWNJ, ZWJ, WJ and BOM. A joiner like ZWJ can be part of a combined emoji or affect how letters connect. Decide which characters to keep before editing."
+        ]
+      }
+    ]
+  },
   "common": {
     "appName": "ArabDev",
     "save": "Save",
@@ -137,7 +182,7 @@
       {
         "title": "How it is paid for",
         "body": [
-          "ArabDev is free to use. The servers are paid for by ads in a few fixed places: the homepage, between posts in the feed, the sidebar and under a post. Every ad is labelled, and we ask Google for non-personalised ads, so they aren't picked from what you read or write.",
+          "ArabDev is free to use. Google AdSense ads may help cover running costs. Look for the Advertisement label on selected public pages. You can read the same content even when no ad appears.",
           "We do not sell your information. The privacy policy explains in plain language what is collected, why, and for how long."
         ]
       },
@@ -166,7 +211,7 @@
     "supportTitle": "Support and safety",
     "supportBody": "Email us for help with your account, privacy requests, or to report a bug, a security issue or a violation of the guidelines.",
     "helloTitle": "Sponsorship, contributions and questions",
-    "helloBody": "Sponsoring ArabDev or placing an ad, contributing code or translations, partnerships, press, and anything else.",
+    "helloBody": "Sponsoring ArabDev, contributing code or translations, partnerships, press, and anything else.",
     "sections": [
       {
         "title": "Before you write",
@@ -787,10 +832,7 @@
     "emptyAction": "Start writing"
   },
   "ads": {
-    "googleLabel": "Advertisement",
-    "label": "Sponsored",
-    "promotedBy": "Promoted by {{sponsor}}",
-    "whyAd": "Ads help keep ArabDev free. They are always labelled."
+    "googleLabel": "Advertisement"
   },
   "sidebar": {
     "whoToFollow": "Developers to follow",

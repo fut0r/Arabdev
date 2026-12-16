@@ -298,17 +298,6 @@ export interface Media {
   size_bytes: number;
 }
 
-export interface Ad {
-  id: number;
-  sponsor: string;
-  title: string;
-  body: string;
-  cta_label: string;
-  target_url: string;
-  image_url: string | null;
-  placement: string;
-}
-
 export interface FollowState {
   user_id: number;
   following: boolean;

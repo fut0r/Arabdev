@@ -14,7 +14,7 @@ import { USERNAME_PATTERN, useUsernameAvailability } from '@/features/auth/useUs
 import { VerifyCode } from '@/features/auth/VerifyCode';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { TurnstileWidget, useTurnstile } from '@/features/security/Turnstile';
-import { useDocumentTitle } from '@/hooks';
+import { useSeo } from '@/utils/seo';
 import { HOME_PATH } from '@/site';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FIELDS = ['username', 'email', 'password', 'password_confirm'];
@@ -26,7 +26,7 @@ export default function RegisterPage() {
   const [serverError, setServerError] = useState(null);
   const [challenge, setChallenge] = useState(null);
   const turnstile = useTurnstile({ action: 'register' });
-  useDocumentTitle(t('register.title'));
+  useSeo({ title: t('register.title'), noindex: true });
   const {
     register,
     handleSubmit,

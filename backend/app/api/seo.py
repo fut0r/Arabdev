@@ -6,17 +6,19 @@ the edge for an hour. The same list is what `python -m app.cli indexnow` sends t
 engines, and /<key>.txt is the key file that protocol asks for (services/indexnow.py).
 """
 
+from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 from fastapi import APIRouter, Response
 from fastapi.responses import PlainTextResponse
-from sqlalchemy import desc, func, select
+from sqlalchemy import desc, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.deps import DbSession
 from app.core.errors import NotFound
-from app.models import Post, Series, Tag, User, UserSettings, post_tags
+from app.models import Post, Profile, Series, User, UserSettings
+from app.repositories import tags as tags_repo
 from app.repositories.posts import visible
 from app.services import indexnow
 
@@ -29,14 +31,11 @@ MAX_PROFILES = 2000
 MAX_TAGS = 500
 
 # Paths exactly as the pages name themselves in their canonical link, so the two agree.
-# The homepage and Explore change whenever someone posts; the rest only when we edit them.
-LIVE_PAGES: list[tuple[str, str, str]] = [("/", "daily", "1.0"), ("/explore", "hourly", "0.9")]
+# Only include standalone documents here. Sign-up and the client-only directory are app screens.
 FIXED_PAGES: list[tuple[str, str, str]] = [
-    ("/projects", "daily", "0.7"),
-    ("/developers", "weekly", "0.6"),
+    ("/tools/bidi", "monthly", "0.7"),
     ("/about", "monthly", "0.6"),
     ("/contact", "monthly", "0.5"),
-    ("/register", "monthly", "0.5"),
 ]
 
 # (path, last modified as YYYY-MM-DD or None, change frequency, priority)
@@ -48,33 +47,39 @@ def sitemap_entries(db: Session) -> list[Entry]:
     # like and comment, and a lastmod that changes daily is one search engines learn to ignore.
     changed = func.coalesce(Post.edited_at, Post.created_at)
     # Only what a visitor can open: not posts hidden for review or by suspended accounts.
-    posts = db.execute(select(Post.id, changed).where(visible()).order_by(desc(Post.created_at)).limit(MAX_POSTS)).all()
+    posts = db.execute(
+        select(Post.id, changed).where(visible()).order_by(desc(Post.created_at), desc(Post.id)).limit(MAX_POSTS)
+    ).all()
     newest = max((when for _, when in posts), default=None)
     newest_day = newest.date().isoformat() if newest else None
 
-    entries: list[Entry] = [(path, newest_day, freq, priority) for path, freq, priority in LIVE_PAGES]
+    entries: list[Entry] = [("/", newest_day, "daily", "1.0")]
+    if posts:
+        entries.append(("/explore", newest_day, "hourly", "0.9"))
+        if db.scalar(select(Post.id).where(visible(), Post.kind == "project").limit(1)):
+            entries.append(("/projects", None, "daily", "0.7"))
     entries += [(path, None, freq, priority) for path, freq, priority in FIXED_PAGES]
     entries += [(f"/posts/{post_id}", when.date().isoformat(), "weekly", "0.8") for post_id, when in posts]
 
-    # Only accounts that asked to be findable, exactly as the privacy settings promise.
+    # A discoverable account still needs something public to read besides a username.
     profiles = db.scalars(
         select(User.username)
         .join(UserSettings, UserSettings.user_id == User.id)
-        .where(User.is_active.is_(True), UserSettings.discoverable.is_(True))
+        .outerjoin(Profile, Profile.user_id == User.id)
+        .where(
+            User.is_active.is_(True),
+            UserSettings.discoverable.is_(True),
+            or_(func.trim(Profile.bio) != "", User.id.in_(select(Post.author_id).where(visible()))),
+        )
         .order_by(desc(User.created_at))
         .limit(MAX_PROFILES)
     )
     entries += [(f"/u/{username}", None, "weekly", "0.5") for username in profiles]
 
-    # Busiest tags first: those are the pages worth crawling often.
-    tags = db.scalars(
-        select(Tag.slug)
-        .join(post_tags, post_tags.c.tag_id == Tag.id)
-        .group_by(Tag.id)
-        .order_by(desc(func.count(post_tags.c.post_id)))
-        .limit(MAX_TAGS)
-    )
-    entries += [(f"/tags/{slug}", None, "daily", "0.4") for slug in tags]
+    # Use Explore's visibility rules, including when the last post under a tag is hidden.
+    # A single preview is a second path to the same post, not a topic collection.
+    tags = db.execute(tags_repo.stats_stmt().having(func.count() >= 2).limit(MAX_TAGS))
+    entries += [(f"/tags/{quote(tag.slug)}", None, "daily", "0.4") for tag in tags]
     series_ids = db.scalars(
         select(Series.id)
         .where(Series.id.in_(select(Post.series_id).where(visible(), Post.series_id.is_not(None))))

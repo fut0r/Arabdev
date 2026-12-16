@@ -49,7 +49,7 @@
 
     <link rel="preload" href="/fonts/tajawal/tajawal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/anton/anton-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+    <meta name="google-adsense-account" content="ca-pub-9780622975838808" />
 
     <!-- What the site is, in the form search engines read. -->
     <script type="application/ld+json">
@@ -95,7 +95,11 @@
         padding: 1.5rem 1rem 3rem;
         font-family: Tajawal, 'Segoe UI', Tahoma, system-ui, sans-serif;
         line-height: 1.8;
+        overflow-wrap: anywhere;
       }
+      #prerender img { max-width: 100%; height: auto; }
+      #prerender pre, #prerender table { display: block; max-width: 100%; overflow-x: auto; }
+      #prerender pre { direction: ltr; text-align: left; padding: 1rem; background: #f4f4f4; color: #191919; }
       .js #prerender {
         display: none;
       }
@@ -113,16 +117,7 @@
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         } catch (e) {}
       })();
-      // Ads are requested without personalisation: no profile is built from who reads what.
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.requestNonPersonalizedAds = 1;
     </script>
-    <script
-      id="adsbygoogle-script"
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9780622975838808"
-      crossorigin="anonymous"
-    ></script>
   </head>
   <body>
     <div id="root">

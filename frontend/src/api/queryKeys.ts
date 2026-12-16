@@ -24,7 +24,6 @@ export const queryKeys = {
   popularTags: ['popular-tags'] as const,
   recommended: (limit: number) => ['recommended', limit] as const,
   interests: ['interests'] as const,
-  ads: (placement: string, lang: string, offset: number) => ['ads', placement, lang, offset] as const,
   moderationSummary: ['moderation', 'summary'] as const,
   moderationCases: (status: 'open' | 'resolved', page: number) => ['moderation', 'cases', status, page] as const,
   moderationCase: (reportId: number) => ['moderation', 'case', reportId] as const,

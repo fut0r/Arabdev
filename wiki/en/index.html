@@ -350,7 +350,7 @@
 <p>The box at the top of the feed ("What are you working on?") and the <strong>Write a post</strong> button both open the full post editor. See <a href="#writing-posts">Writing posts</a>.</p>
 
 <h2 id="home-feed-ads">Ads in the feed</h2>
-<p>Ads appear after the 3rd, 9th and 15th post of a page, and only when another post follows, so there are at most three per page. They are labelled and never look like posts. See <a href="#ads">Ads on ArabDev</a>.</p>
+<p>Your personal feed at <code>/dashboard</code> has no ad placements. You may see labelled ads while browsing public pages such as Explore or a tag.</p>
 <p class="see-also">Main article: <a href="#ads">Ads on ArabDev</a>.</p>
 
 <h2 id="home-feed-empty">When the feed is empty</h2>
@@ -550,6 +550,10 @@
 
 <h2 id="formatting-reference-code">Code and copies</h2>
 <p>Use inline code for a name such as <code>fetch</code>. For several lines, choose a code block and paste the snippet. Keep explanations outside the block so Arabic reads right to left and code stays left to right. Check the published article for syntax highlighting. Use <strong>Copy code</strong> to copy the original text. If clipboard access is denied, select the text and copy it manually.</p>
+<h3 id="unicode-inspector">Checking text for invisible characters</h3>
+<p>If punctuation appears on the wrong side of a line or two identical-looking names behave differently, paste the affected snippet into the <a href="https://arabdev.site/tools/bidi">Text direction inspector</a>. It locates direction controls and invisible characters in your browser without uploading the snippet. Check each match in context before editing. Some marks help Arabic words and Latin names appear in the right order.</p>
+<p>For example, <code dir="ltr">arab\u200bdev</code> includes a zero-width space between the two words. A search for <code dir="ltr">arabdev</code> may miss it. Use the line and column in the result to find the character in your original text.</p>
+
 <h2 id="formatting-reference-tables">Working with tables</h2>
 <ol>
   <li>Choose the table button while your cursor is outside a table.</li>
@@ -1146,32 +1150,28 @@
 <h1 class="page-title">Ads on ArabDev</h1>
 </header>
 <div class="panel-body prose">
-<p>An advertisement may appear beside public content or between posts. Look for the advertisement or sponsor label. See <a href="https://privacy.arabdev.site/en/#advertising">advertising and privacy</a> for the difference between Google units and direct sponsorships.</p>
+<p>ArabDev uses Google AdSense for ads on selected public pages. Reading and posting do not depend on whether an ad loads.</p>
 
 <h2 id="ads-placement">Where ads appear</h2>
 <ul>
-  <li><strong>Homepage:</strong> one ad after the latest posts and, on screens wide enough for it, a 728×90 banner near the bottom.</li>
-  <li><strong>Feeds:</strong> after the 3rd, 9th and 15th post of a page, and only when another post follows, so a page never ends on an ad.</li>
-  <li><strong>Side column:</strong> one ad, on large screens.</li>
-  <li><strong>A post's page:</strong> one ad between the post and its comments.</li>
-  <li><strong>Automatic placements:</strong> Google may place a few ads of its own elsewhere on the page, such as a bar along the edge of the screen. Google marks these as ads itself.</li>
-  <li><strong>Never inside content:</strong> no ads inside posts or comments, and no ads made to look like posts.</li>
+  <li>The public homepage can show ads alongside its selection of posts.</li>
+  <li>Explore and Projects can show a sidebar ad on wide screens.</li>
+  <li>A tag page can show an ad after the third and ninth posts if another post follows.</li>
+  <li>An article with an estimated reading time of at least two minutes and a substantial preview can show an ad before the comments.</li>
 </ul>
+<p>ArabDev checks for at least three distinct, substantial previews before requesting ads on a list. Posts under review prevent ad placements on the affected list or article. The personal dashboard, search, editor, settings and text inspection tool have no ad placements.</p>
 
 <h2 id="ads-labels">How to recognise an ad</h2>
-<ul>
-  <li>Google ads sit in a frame labelled <strong>Advertisement</strong>.</li>
-  <li>Sponsor ads and ArabDev's own notices are labelled <strong>Sponsored</strong>, say who is promoting them, and have an information icon explaining why the ad is there. They have no profile picture or buttons, so they can't be mistaken for posts.</li>
-</ul>
+<p>Look for <strong>Advertisement</strong> above the ad. The label is separate from the author’s name and post actions.</p>
 
 <h2 id="ads-selection">How ads are chosen</h2>
-<p>ArabDev requests non-personalised ads from Google AdSense. Google receives technical data when its script loads. Direct sponsor and house placements are served separately by ArabDev.</p>
+<p>Google serves the ad. Loading AdSense connects your browser to Google, which may receive your IP address and the page address. See <a href="https://privacy.arabdev.site/en/#advertising">advertising and privacy</a> for details on cookies and your choices.</p>
 
 <h2 id="ads-counting">What is counted</h2>
-<p>For direct sponsor and ArabDev ads, ArabDev keeps two totals: how many times each was shown and how many times it was clicked. Google counts views and clicks of its own ads to pay ArabDev, and ArabDev sees only those totals. None of these numbers are linked to you or to any account.</p>
+<p>Google measures activity on its ads. The current website does not use ArabDev’s older ad service to request ads or record clicks.</p>
 
 <h2 id="ads-house">When Google has no ad</h2>
-<p>Google doesn't always have an ad for every place. If it has none, or hasn't answered within six seconds, the place in the feed or the side column shows a sponsor's ad or one of ArabDev's notices instead (for example, an invitation to share an open-source project); anywhere else the space simply closes. ArabDev's notices are labelled "Promoted by ArabDev". To sponsor ArabDev, write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>.</p>
+<p>If Google reports that a slot is empty or its script cannot load, the slot closes. ArabDev no longer inserts its own notices or a sponsor’s card in that space.</p>
 
 <h2 id="ads-blocking">If you use an ad blocker</h2>
 <p>That is your choice. ArabDev works the same with ads blocked and never hides anything behind them. If a blocker also stops Cloudflare's security check, sign-in and posting may ask you to try again; see <a href="#account-security-bots">The security check</a>.</p>
@@ -1340,7 +1340,7 @@
 
 <h2 id="faq-privacy">Privacy and ads</h2>
 <h3 id="faq-sell">Does ArabDev sell my data?</h3>
-<p>No. ArabDev does not sell, rent or trade personal information, and ads are never chosen using your personal data. See the <a href="https://privacy.arabdev.site/en/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+<p>No. ArabDev does not sell, rent or trade personal information. See <a href="https://privacy.arabdev.site/en/#advertising">what Google can receive when ads load</a>.</p>
 <h3 id="faq-who-liked">Can people see which posts I liked?</h3>
 <p>The author of a post is notified when you like it. There is no public list of your likes.</p>
 <h3 id="faq-bookmarks-private">Are bookmarks private?</h3>
@@ -1348,7 +1348,7 @@
 <h3 id="faq-block">How do I block someone?</h3>
 <p>Open the ⋯ menu on their profile or on one of their posts and choose <strong>Block</strong>. They aren't told. To undo it, use the same menu or <strong>Settings → Privacy → Blocked accounts</strong>. See <a href="#privacy-and-safety-blocking">Blocking</a>.</p>
 <h3 id="faq-ads-count">How many ads will I see?</h3>
-<p>Up to three in a page of the feed (after the 3rd, 9th and 15th post), one in the side column on large screens, one under a post, and one or two on the homepage. Google may add a few automatic placements, which it marks as ads. See <a href="#ads">Ads on ArabDev</a>.</p>
+<p>It depends on the page, its content, your screen size and whether Google supplies an ad. There are no ad slots in your personal feed. See <a href="#ads-placement">where ads appear</a>.</p>
 
 <h2 id="faq-other">Other</h2>
 <h3 id="faq-messages">Is there private messaging?</h3>
@@ -1461,7 +1461,7 @@
   <thead><tr><th scope="col">Address</th><th scope="col">Write to it about</th></tr></thead>
   <tbody>
     <tr><td><a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a></td><td>Problems with your account, signing in or password resets; bugs and anything that does not work as described in this wiki; reporting posts, comments or profiles that break the <a href="#community-guidelines">community guidelines</a>; security problems; privacy requests such as a copy of your data.</td></tr>
-    <tr><td><a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a></td><td>Sponsoring ArabDev or advertising on it; contributing code, translations or documentation; partnerships and commitments with communities, companies and universities; press; and general questions about ArabDev.</td></tr>
+    <tr><td><a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a></td><td>Sponsorship, contributions to the code or documentation, translations, partnerships, press and general questions.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1490,7 +1490,7 @@
 <h2 id="contact-hello">Sponsors, contributors and partners</h2>
 <p>Write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> if you would like to:</p>
 <ul>
-  <li>Sponsor ArabDev or place an ad. Ads follow strict rules; see <a href="#ads">Ads on ArabDev</a>.</li>
+  <li>Discuss support for the project. Google AdSense handles the website’s <a href="#ads">ad placements</a>.</li>
   <li>Contribute code, fix a translation or improve this wiki. See <a href="#contributing-and-license">Contributing and license</a>.</li>
   <li>Bring your community, company or university to ArabDev, or make a longer-term commitment to support it.</li>
   <li>Ask anything else about ArabDev.</li>
@@ -1534,7 +1534,6 @@
   <dt><strong>Feed</strong></dt><dd>A list of posts. The home feed has three tabs: For you, Following and Latest.</dd>
   <dt><strong>Follow</strong></dt><dd>Subscribing to someone's posts and reposts in your Following feed.</dd>
   <dt><strong>Confirmation code</strong></dt><dd>A six-digit code emailed to confirm a sign-in, a new account, or a change of email or password. Valid for 10 minutes, once.</dd>
-  <dt><strong>House ad</strong></dt><dd>An ad in which ArabDev promotes its own features, shown where Google has no ad and no sponsor ad is booked.</dd>
   <dt><strong>Security check</strong></dt><dd>Cloudflare Turnstile, which checks that a real browser is behind sign-ins, sign-ups, posts, comments and everything else you change. Usually invisible.</dd>
   <dt><strong>Interest</strong></dt><dd>One of 25 topics you can pick to shape your feed and suggestions.</dd>
   <dt><strong>Moderator</strong></dt><dd>A member of the ArabDev team who reviews reports and decides whether to keep a post, remove it, or restrict or suspend its author.</dd>
@@ -1546,7 +1545,7 @@
   <dt><strong>Restricted account</strong></dt><dd>An account the moderators stopped from posting, commenting and reposting until a set date. It can still read, like and save.</dd>
   <dt><strong>RSS feed</strong></dt><dd>A list of the newest posts that feed readers can follow, for the whole site, a tag or a person. See <a href="#tags-and-interests-rss">RSS feeds</a>.</dd>
   <dt><strong>RTL / LTR</strong></dt><dd>Right-to-left (Arabic) and left-to-right (English) text direction.</dd>
-  <dt><strong>Sponsored</strong></dt><dd>The label on ads from sponsors and on ArabDev's own notices. Google ads are labelled <strong>Advertisement</strong>.</dd>
+  <dt><strong>Advertisement</strong></dt><dd>The label above a <a href="#ads">Google AdSense ad</a>.</dd>
   <dt><strong>Tag</strong></dt><dd>A keyword describing a post, such as <code>#python</code>. Up to 5 per post.</dd>
   <dt><strong>Trending</strong></dt><dd>Posts from the last 7 days ranked by how quickly they are gathering likes, comments and reposts.</dd>
   <dt><strong>Username</strong></dt><dd>Your unique handle, used in your profile address and in mentions.</dd>
@@ -1684,7 +1683,7 @@
     <tr><td><code>likes</code>, <code>bookmarks</code>, <code>reposts</code>, <code>follows</code></td><td>One row per person and target</td></tr>
     <tr><td><code>notifications</code></td><td>Who did what to whom, and whether it was read</td></tr>
     <tr><td><code>media</code></td><td>Uploaded images: owner, kind, storage key, size and dimensions</td></tr>
-    <tr><td><code>ads</code></td><td>Ads with placement, language, schedule and total counts</td></tr>
+    <tr><td><code>ads</code></td><td>Older ad records and aggregate counts for clients using the legacy API</td></tr>
     <tr><td><code>refresh_tokens</code>, <code>password_reset_tokens</code></td><td>Hashed session and reset tokens with expiry</td></tr>
     <tr><td><code>verification_codes</code></td><td>Hashed six-digit codes, what each confirms, attempts and expiry</td></tr>
     <tr><td><code>reports</code></td><td>Reports on posts: reason, details, who reported, a copy of the post's title and opening, and the moderators' decision</td></tr>
@@ -1773,11 +1772,11 @@ npm run dev                   # http://localhost:5173</code></pre>
 </table>
 </div>
 
-<p>Google AdSense unit ids are not settings: they live in <code>frontend/src/site.ts</code>. Change them there when you run your own copy.</p>
+<p>The website only loads Google AdSense on the production origin in <code>frontend/src/site.ts</code>. If you deploy your own site, use your own domain and publisher and unit IDs. Update the account tag in <code>frontend/index.html</code> and the authorised seller in <code>frontend/public/ads.txt</code> to match.</p>
 
 <h2 id="self-hosting-commands">Management commands</h2>
 <ul>
-  <li><code>python -m app.cli seed</code> adds the 25 interests and the house ads. Safe to run repeatedly.</li>
+  <li><code>python -m app.cli seed</code> adds the 25 interests. Safe to run repeatedly.</li>
   <li><code>python -m app.cli seed --demo</code> also adds ten fictional developers and 26 posts. For development only.</li>
   <li><code>python -m app.cli make-admin USERNAME</code> gives a user administrator rights.</li>
   <li><code>python -m app.cli purge-tokens</code> deletes ended sign-in sessions and old password reset links. The API also does this when it starts, then every six hours on a server, or once a day on Vercel through the scheduled job in <code>vercel.json</code>.</li>
@@ -1856,7 +1855,7 @@ npm run dev                   # http://localhost:5173</code></pre>
     <tr><td>Search, tags, interests</td><td><code>GET /search?q=&amp;type=all|posts|users|tags</code>, <code>GET /tags/popular</code>, <code>GET /tags/{slug}</code>, <code>GET /interests</code></td></tr>
     <tr><td>Notifications</td><td><code>GET /notifications</code>, <code>GET /notifications/unread-count</code>, <code>POST /notifications/read-all</code>, <code>POST /notifications/{id}/read</code></td></tr>
     <tr><td>Media</td><td><code>POST /media</code>, <code>DELETE /media/{id}</code></td></tr>
-    <tr><td>Ads</td><td><code>GET /ads</code>, <code>POST /ads/{id}/click</code>; for administrators, <code>GET|POST /ads/manage</code> and <code>PUT|DELETE /ads/manage/{id}</code></td></tr>
+    <tr><td>Legacy ads API, unused by the website</td><td><code>GET /ads</code>, <code>POST /ads/{id}/click</code>; for administrators, <code>GET|POST /ads/manage</code> and <code>PUT|DELETE /ads/manage/{id}</code></td></tr>
     <tr><td>Moderation</td><td><code>POST /posts/{id}/report</code>; for moderators, <code>GET /admin/summary</code>, <code>GET /admin/reports?status=open|resolved</code>, <code>GET /admin/reports/{id}</code>, <code>POST /admin/reports/{id}/decision</code>, <code>GET /admin/restricted</code>, <code>POST /admin/users/{id}/lift</code></td></tr>
     <tr><td>Health</td><td><code>GET /health</code></td></tr>
     <tr><td>Search engines</td><td><code>GET|HEAD /sitemap.xml</code> and the IndexNow key file <code>GET /&lt;key&gt;.txt</code> (at the site root, outside <code>/api</code>)</td></tr>

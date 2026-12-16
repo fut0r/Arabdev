@@ -7,7 +7,7 @@ import { communityApi } from '@/api/community';
 import { PageHeader, Surface } from '@/components/common';
 import { EmptyState } from '@/components/EmptyState';
 import { PopularTags } from '@/features/discovery/PopularTags';
-import { PagedPosts } from '@/features/posts/PagedPosts';
+import { hasNoPublicPosts, PagedPosts } from '@/features/posts/PagedPosts';
 import { SearchBar } from '@/features/search/SearchBar';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useSeo } from '@/utils/seo';
@@ -53,6 +53,7 @@ export default function ExplorePage({ projects = false }) {
   useSeo({
     title: t(projects ? 'community.projects' : 'explore.title'),
     canonical: projects ? '/projects' : '/explore',
+    noindex: hasNoPublicPosts(query),
   });
   return (
     <Stack spacing={2}>
@@ -157,6 +158,7 @@ export default function ExplorePage({ projects = false }) {
           )}
         </Stack>
         <PagedPosts
+          adPlacement="sidebar"
           query={query}
           page={page}
           onPageChange={(v) => change('page', String(v))}

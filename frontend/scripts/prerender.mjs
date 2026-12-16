@@ -60,6 +60,11 @@ function home(t) {
       link('/about', t.nav.about),
       link('/contact', t.nav.contact),
     ].join(' · ')}</p>`,
+    h2(h.latestTitle),
+    `<p>${link('/explore?sort=latest', h.latestAll)}</p>`,
+    h2(t.bidi.title),
+    p(t.bidi.summary),
+    `<p>${link('/tools/bidi', t.bidi.open)}</p>`,
     h2(h.featuresTitle),
     p(h.featuresSub),
     list([1, 2, 3, 4, 5, 6].map((n) => pair(h[`f${n}Title`], h[`f${n}Body`]))),
@@ -70,6 +75,18 @@ function home(t) {
     h2(h.finalTitle),
     p(h.finalBody),
     `<p>${esc(t.contact.supportTitle)}: ${mail(SUPPORT_EMAIL)} · ${esc(t.contact.helloTitle)}: ${mail(HELLO_EMAIL)}</p>`,
+  ].join('');
+}
+
+function bidi(t) {
+  const b = t.bidi;
+  return [
+    `<h1>${esc(b.title)}</h1>`,
+    p(b.lead),
+    p(b.local),
+    p(b.enable),
+    sections(b.sections),
+    `<p>${link('/explore', t.nav.explore)} · ${link('/', SITE_NAME)}</p>`,
   ].join('');
 }
 
@@ -146,11 +163,12 @@ writeFileSync(
   page(shell, '/', arabic.t.home.metaTitle, arabic.t.home.lead, everyLanguage(home)),
 );
 
-for (const [name, build] of [
+for (const [name, build, key = name] of [
+  ['tools/bidi', bidi, 'bidi'],
   ['about', about],
   ['contact', contact],
 ]) {
-  const text = arabic.t[name];
+  const text = arabic.t[key];
   mkdirSync(resolve(dist, name), { recursive: true });
   writeFileSync(
     resolve(dist, name, 'index.html'),
@@ -161,4 +179,4 @@ for (const [name, build] of [
 // The same untouched shell, for the API to write posts, profiles and tags into.
 if (process.env.VERCEL) writeFileSync(resolve(root, '..', 'backend', 'spa_shell.html'), shell);
 
-console.log('prerender: wrote the homepage, /about, /contact and the app shell');
+console.log('prerender: wrote the homepage, /about, /contact, /tools/bidi and the app shell');

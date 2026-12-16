@@ -1,14 +1,4 @@
-import type {
-  Ad,
-  Interest,
-  Media,
-  Notification,
-  Page,
-  SearchResults,
-  SearchType,
-  TagDetail,
-  TagStat,
-} from '@/types/api';
+import type { Interest, Media, Notification, Page, SearchResults, SearchType, TagDetail, TagStat } from '@/types/api';
 import { fitForUpload } from '@/utils/upload';
 
 import { api } from './client';
@@ -42,10 +32,4 @@ export const mediaApi = {
       .then((r) => r.data);
   },
   remove: (id: number) => api.delete(`/media/${id}`),
-};
-
-export const adsApi = {
-  list: (params: { placement: 'feed' | 'sidebar'; lang: string; limit: number; offset: number }) =>
-    api.get<Ad[]>('/ads', { params }).then((r) => r.data),
-  click: (id: number) => api.post(`/ads/${id}/click`),
 };

@@ -14,7 +14,7 @@ import { postsApi } from '@/api/posts';
 import { queryKeys } from '@/api/queryKeys';
 import { Surface } from '@/components/common';
 import { EmptyState } from '@/components/EmptyState';
-import { PagedPosts } from '@/features/posts/PagedPosts';
+import { hasNoPublicPosts, PagedPosts } from '@/features/posts/PagedPosts';
 import { usePageParam } from '@/hooks';
 import { useSeo } from '@/utils/seo';
 export default function TagPage() {
@@ -38,16 +38,17 @@ export default function TagPage() {
     onError: (e) => notify(errorMessage(e, t), 'error'),
   });
   const [page, setPage] = usePageParam();
-  useSeo({
-    title: `#${slug}`,
-    description: t('tag.metaDescription', { tag: slug }),
-    canonical: `/tags/${slug}`,
-  });
   const detail = useQuery({ queryKey: queryKeys.tag(slug), queryFn: () => discoveryApi.tag(slug), retry: false });
   const posts = useQuery({
     queryKey: queryKeys.tagPosts(slug, page),
     queryFn: () => postsApi.feed({ tab: 'latest', page, tag: slug }),
     placeholderData: keepPreviousData,
+  });
+  useSeo({
+    title: `#${slug}`,
+    description: t('tag.metaDescription', { tag: slug }),
+    canonical: `/tags/${slug}`,
+    noindex: hasNoPublicPosts(posts) || (posts.isSuccess && !posts.isPlaceholderData && posts.data.total < 2),
   });
   return (
     <Surface>
@@ -84,7 +85,7 @@ export default function TagPage() {
         query={posts}
         page={page}
         onPageChange={setPage}
-        withAds
+        adPlacement="feed"
         empty={
           <EmptyState
             icon={<Icon name="hashtag" />}

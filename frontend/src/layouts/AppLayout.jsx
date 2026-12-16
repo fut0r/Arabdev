@@ -1,8 +1,9 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useMatches } from 'react-router';
 
 import { LoadingState } from '@/components/LoadingState';
+import { DiscoveryAdTarget } from '@/features/ads/placements';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { RestrictionNotice } from '@/features/moderation/RestrictionNotice';
 import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
@@ -17,6 +18,7 @@ import './shell.css';
 export function AppLayout() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const [adTarget, setAdTarget] = useState(null);
   const wide = useMatches().some((match) => match.handle?.wide);
 
   return (
@@ -30,10 +32,12 @@ export function AppLayout() {
         <main id="main" tabIndex={-1}>
           <RestrictionNotice />
           <Suspense fallback={<LoadingState minHeight={400} />}>
-            <Outlet />
+            <DiscoveryAdTarget value={adTarget}>
+              <Outlet />
+            </DiscoveryAdTarget>
           </Suspense>
         </main>
-        {!wide && <RightSidebar />}
+        {!wide && <RightSidebar adTargetRef={setAdTarget} />}
       </div>
       <SiteFooter />
       <MobileNavigation />

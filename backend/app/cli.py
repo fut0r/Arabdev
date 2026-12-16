@@ -1,6 +1,6 @@
 """Management commands.
 
-python -m app.cli seed            # interests + house ads (safe to run repeatedly)
+python -m app.cli seed            # interests (safe to run repeatedly)
 python -m app.cli seed --demo     # ...plus fictional developers and posts for local development
 python -m app.cli make-admin USERNAME
 python -m app.cli indexnow        # send every page in the sitemap to Bing, Yandex and the others
@@ -17,10 +17,10 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.security import hash_password
-from app.models import Ad, Comment, Follow, Interest, Like, Post, Repost, User
+from app.models import Comment, Follow, Interest, Like, Post, Repost, User
 from app.repositories import tags as tags_repo
 from app.repositories import users as users_repo
-from app.seed_data import HOUSE_ADS, INTERESTS
+from app.seed_data import INTERESTS
 from app.services.auth_service import purge_expired_tokens
 from app.utils.html import html_to_text, sanitize_post_html
 from app.utils.time import utcnow
@@ -32,10 +32,6 @@ def seed_reference_data(db: Session) -> None:
         interest = existing.get(slug) or Interest(slug=slug)
         interest.name_en, interest.name_ar, interest.position = name_en, name_ar, position
         db.add(interest)
-
-    if db.scalar(select(Ad.id).limit(1)) is None:
-        for ad in HOUSE_ADS:
-            db.add(Ad(**ad))
     db.commit()
 
 
@@ -144,7 +140,7 @@ def submit_everything(db: Session) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
-    seed = sub.add_parser("seed", help="Insert reference data (interests, house ads)")
+    seed = sub.add_parser("seed", help="Insert reference data (interests)")
     seed.add_argument("--demo", action="store_true", help="Also create fictional demo accounts and posts")
     admin = sub.add_parser("make-admin", help="Grant administrator rights")
     admin.add_argument("username")

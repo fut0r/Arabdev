@@ -77,7 +77,7 @@ export default function HomePage() {
           <Tab value="latest" label={t('feed.tabLatest')} />
         </Tabs>
       </div>
-      <PagedPosts query={query} page={page} onPageChange={setPage} empty={empty} withAds />
+      <PagedPosts query={query} page={page} onPageChange={setPage} empty={empty} />
     </section>
   );
 }

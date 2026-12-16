@@ -1,0 +1,15 @@
+/* A responsive ad must be able to grow and scroll with the page. */
+:is(.landing-side, .shell-context):has(.google-ad) {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.google-ad {
+  min-width: 0;
+  padding-block: 16px;
+}
+
+.discovery-ad:empty {
+  display: none;
+}

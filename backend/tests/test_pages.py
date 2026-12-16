@@ -2,6 +2,7 @@
 description and text into the app shell."""
 
 import re
+from urllib.parse import quote
 
 import pytest
 from sqlalchemy import update
@@ -69,6 +70,7 @@ def test_a_post_page_carries_its_own_title_and_text(client, make_user, make_post
     assert response.headers["content-type"].startswith("text/html")
     assert "s-maxage=60" in response.headers["cache-control"]
     assert response.headers["x-arabdev-shell"] == "file"
+    assert "x-robots-tag" not in response.headers
 
     assert "<title>Borrowed slices in Rust · ArabDev</title>" in html
     assert 'name="description"\n      content="Why Allocating a String per field was slow.' in html
@@ -81,6 +83,8 @@ def test_a_post_page_carries_its_own_title_and_text(client, make_user, make_post
     for expected in ("Borrowed slices in Rust", "Allocating a String per field was slow.", "fn main() {}", "#rust"):
         assert expected in text
     assert "Great write-up" in text
+    assert "<h2>Why</h2>" in html
+    assert "<pre><code>fn main() {}</code></pre>" in html
     assert '<a href="/u/layla">' in html and '<a href="/tags/rust">' in html
     # The app still starts from the same shell.
     assert '<script type="module" src="/assets/app-abc123.js"></script>' in html
@@ -100,6 +104,23 @@ def test_text_is_escaped_not_trusted(client, make_user, make_post, db):
     assert "<img src=x" not in html and "&lt;img src=x" in html
     # Structured data cannot close its own script element either.
     assert "</script> & co" not in html
+
+
+def test_source_links_and_code_survive_without_trusting_stored_html(client, make_user, make_post, db):
+    author = make_user("layla")
+    content = (
+        '<p><a href="https://example.org/guide">Source</a></p><pre dir="ltr"><code>if ready:\n    run()</code></pre>'
+    )
+    post = make_post(author, content=content)
+    # Historical markup must pass the current allowlist, even if its visible text still matches.
+    unsafe = content.replace("<p>", '<p onclick="bad()">') + "<script>bad()</script>"
+    db.execute(update(Post).where(Post.id == post["id"]).values(content_html=unsafe, link_url="javascript:bad()"))
+    db.commit()
+    html = client.get(f"/posts/{post['id']}").text
+    assert 'href="https://example.org/guide"' in html
+    assert 'rel="noopener noreferrer nofollow ugc"' in html
+    assert 'dir="ltr"><code>if ready:\n    run()</code>' in html
+    assert "bad()" not in html
 
 
 def test_missing_hidden_and_suspended_posts_are_not_found(client, make_user, make_post, db):
@@ -164,6 +185,7 @@ def test_accounts_that_opted_out_of_discovery_get_the_plain_shell(client, make_u
     response = client.get("/u/layla")
     assert response.status_code == 200
     assert response.text == SHELL
+    assert response.headers["x-robots-tag"] == "noindex"
 
 
 def test_a_shell_that_cannot_be_read_still_gives_a_working_page(client, make_user, make_post, monkeypatch, tmp_path):
@@ -189,9 +211,62 @@ def test_a_failure_while_writing_the_page_serves_the_shell(client, monkeypatch):
     assert response.status_code == 200
     assert response.text == SHELL
     assert response.headers["cache-control"] == "no-store"
+    assert response.headers["x-robots-tag"] == "noindex"
 
 
 def test_sitemap_lists_the_about_and_contact_pages(client):
     sitemap = client.get("/sitemap.xml").text
     assert "<loc>https://arabdev.site/about</loc>" in sitemap
     assert "<loc>https://arabdev.site/contact</loc>" in sitemap
+    assert "<loc>https://arabdev.site/tools/bidi</loc>" in sitemap
+    assert "/register</loc>" not in sitemap
+    assert "/developers</loc>" not in sitemap
+
+
+def test_discoverable_profile_with_bio_is_indexable_without_posts(client, make_user):
+    author = make_user("layla")
+    client.patch(
+        f"{API}/users/me/profile",
+        json={"display_name": "Layla Hassan", "bio": "Rust and Python developer."},
+        headers=author.headers,
+    )
+    assert "/u/layla</loc>" in client.get("/sitemap.xml").text
+    assert "x-robots-tag" not in client.get("/u/layla").headers
+
+
+def test_only_public_content_populates_the_sitemap_and_indexable_listings(client, make_user, make_post, db):
+    author = make_user("layla")
+    series = client.post(f"{API}/series", headers=author.headers, json={"title": "دليل Python"}).json()
+    series_path = f"/series/{series['id']}"
+    assert client.get("/series/99999999999999999999").status_code == 404
+    post = make_post(
+        author,
+        kind="project",
+        tags=["مشروع"],
+        series_id=series["id"],
+        repository_url="https://example.org/repo",
+        demo_url="https://example.org/demo",
+    )
+    article = client.get(f"/posts/{post['id']}").text
+    assert f'href="{series_path}"' in article
+    assert 'href="https://example.org/repo"' in article and 'href="https://example.org/demo"' in article
+    tag_path = f"/tags/{quote('مشروع')}"
+    assert client.get(tag_path).headers["x-robots-tag"] == "noindex"
+    second = make_post(author, "<p>Another entry</p>", tags=["مشروع"])
+    assert f'rel="canonical" href="https://arabdev.site{tag_path}"' in client.get(tag_path).text
+    listings = ["/explore", "/projects", "/u/layla", tag_path, series_path]
+    sitemap = client.get("/sitemap.xml").text
+    for path in listings:
+        assert f"{path}</loc>" in sitemap
+        assert "x-robots-tag" not in client.get(path).headers
+
+    db.execute(update(Post).where(Post.id.in_([post["id"], second["id"]])).values(hidden_at=utcnow()))
+    db.commit()
+    sitemap = client.get("/sitemap.xml").text
+    for path in listings:
+        assert f"{path}</loc>" not in sitemap
+        response = client.get(path)
+        assert response.status_code == 200
+        assert response.headers["x-robots-tag"] == "noindex"
+        assert 'name="robots" content="noindex"' in response.text
+        assert 'rel="canonical"' not in response.text

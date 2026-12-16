@@ -318,11 +318,7 @@
   <p>For human verification, Cloudflare Turnstile processes browser and network signals. Our server submits the challenge token and, when available, the client IP to Cloudflare. It checks the response, action, host and time. A failed or unavailable check prevents the protected action. For some changes, including editing a post or updating a profile, a signed pass tied to the account and session can be reused for up to 30 minutes in memory.</p>
 
   <h3 id="automatic-ads">Ad counts</h3>
-  <p>
-    Each ad keeps two totals: how many times it has been displayed and how many times it has been clicked.
-    These are plain numbers, such as “shown 1,204 times, clicked 37 times”. They do not record who saw or
-    clicked the ad.
-  </p>
+  <p>Google measures activity on AdSense ads. The current website does not send ad impressions or clicks to ArabDev’s own ad counters. See <a href="#ads-sponsors">earlier ads and their counts</a>.</p>
 
   <h3 id="automatic-search">Search terms</h3>
   <p>The app sends your query to the server to suggest and find matching posts, developers and tags. We do not build an account search history for advertising. Search terms can appear in the page address and your browser history.</p>
@@ -392,7 +388,7 @@
       <thead><tr><th scope="col">Legal basis</th><th scope="col">What we use it for</th></tr></thead>
       <tbody>
         <tr><td>Performance of a contract</td><td>Creating your account, signing you in, publishing your posts and comments, showing your profile, building your feed, saving drafts, bookmarks and settings, and sending notifications and password reset emails. Without this processing we could not provide ArabDev to you.</td></tr>
-        <tr><td>Legitimate interests</td><td>Keeping ArabDev secure (rate limiting, server logs, session protection), preventing abuse, counting ad impressions and clicks in aggregate, understanding usage in aggregate, and recommending developers and posts. We have weighed these interests against your rights and kept the processing minimal and expected.</td></tr>
+        <tr><td>Legitimate interests</td><td>Keeping ArabDev secure (rate limiting, server logs, session protection), preventing abuse, keeping aggregate counts for ads served by the older ad system, understanding usage in aggregate, and recommending developers and posts. We have weighed these interests against your rights and kept the processing minimal and expected.</td></tr>
         <tr><td>Consent</td><td>Optional profile details you choose to publish, and optional subscriptions such as the weekly digest. You can withdraw consent at any time by removing the details or switching the feature off.</td></tr>
         <tr><td>Legal obligation</td><td>Keeping records we are legally required to keep and responding to lawful requests from authorities.</td></tr>
       </tbody>
@@ -495,42 +491,26 @@
 <!-- ============================================================ 12 -->
 <section class="policy-section" id="advertising" aria-labelledby="advertising-title">
   <h2 id="advertising-title">Advertising</h2>
-  <p class="in-short">The app labels ads. It requests non-personalised ads from Google and may show direct sponsorships or ArabDev notices.</p>
+  <p class="in-short">The website requests ads only from Google AdSense. If Google returns no ad, ArabDev displays no promotion of its own or from a direct sponsor.</p>
+
   <h3 id="ads-how">How ads are chosen</h3>
-  <p>Loading an AdSense unit connects your browser to Google. The page content and general region, based on IP, can inform ad selection. The non-personalised setting still allows requests needed to deliver ads, limit repeated impressions and check for fraud.</p>
+  <p>ArabDev requests non-personalised ads. Google may use the topic of the page and your general location to choose an ad. Non-personalised ads can still use cookies for measurement, frequency limits and fraud prevention. Depending on your settings and applicable consent choices, Google and its advertising partners may also use cookies to serve ads based on previous visits to this or other websites.</p>
 
   <h3 id="ads-where">Where ads appear</h3>
-  <p>
-    Ads have fixed places: one or two on the homepage, in the feed after the 3rd, 9th and 15th post of a
-    page, one in the sidebar, and one between a post and its comments. Each Google ad is labelled
-    <em>Advertisement</em>. Where Google has no ad, the space shows one of ArabDev's own sponsor cards or
-    nothing at all.
-  </p>
+  <p>ArabDev requests ads on selected public pages with enough content, including articles and lists of posts. The personal dashboard, account settings and text inspection tool have no ad placements. See <a href="https://wiki.arabdev.site/en/#ads">where ads can appear</a>.</p>
 
-  <h3 id="ads-measure">What Google receives, and what it does not</h3>
-  <p>The ad script can process your IP, browser, device, page address and cookies or similar storage. Page addresses may contain a public username or search term. We do not pass private account fields, drafts or bookmark notes to the ad script for targeting. Review <a href="https://policies.google.com/technologies/ads">Google’s advertising policy</a> and <a href="https://myadcenter.google.com/">My Ad Center</a> for Google’s controls.</p>
+  <h3 id="ads-measure">What Google receives</h3>
+  <p>Loading the AdSense script connects your browser to Google even if no ad appears. Google can receive your IP address, page URL and information about your browser and device. A URL may include a public username or search term. The script may read or set cookies or use similar storage to deliver and measure ads and prevent fraud. ArabDev does not send private account fields, drafts or bookmark notes to Google for ad targeting.</p>
+  <p>Read <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner sites</a> and <a href="https://policies.google.com/technologies/ads?hl=en">how advertising cookies work</a>. You can turn off personalised advertising in <a href="https://myadcenter.google.com/">My Ad Center</a> and review <a href="https://optout.aboutads.info/">opt-out options for participating vendors</a>.</p>
 
   <h3 id="ads-advertisers">Who is allowed to sell our ad space</h3>
-  <p>
-    ArabDev publishes an <a href="https://arabdev.site/ads.txt" rel="noopener" target="_blank">ads.txt</a> file
-    naming Google as the only company authorised to sell advertising on arabdev.site. Anyone offering
-    ArabDev ad space from anywhere else is not doing so with our agreement.
-  </p>
+  <p>Our <a href="https://arabdev.site/ads.txt">ads.txt</a> lists Google as the only authorised seller for arabdev.site.</p>
 
-  <h3 id="ads-sponsors">Direct sponsors</h3>
-  <p>
-    Businesses and communities can also sponsor ArabDev directly by writing to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>.
-    A direct sponsor's ad is served by ArabDev itself, with no third-party code at all: we count total
-    impressions and clicks, and the sponsor receives those totals and nothing else, never information
-    about individual readers.
-  </p>
+  <h3 id="ads-sponsors">Earlier ads and their counts</h3>
+  <p>Previous versions could show direct sponsorships or ArabDev notices. The older ad service still counts ads it sends to clients that use it and the clicks they report. It keeps these totals on each ad record without identifying who saw or clicked the ad. A sponsor could receive the totals for its own ad. The current website does not call this service.</p>
 
   <h3 id="ads-after">After you click</h3>
-  <p>
-    Once you are on an advertiser's website, their privacy policy applies, not ours. They may see your IP
-    address and use their own cookies, as any website can. Ad links open in a new tab in a way that
-    prevents the advertiser's page from controlling the ArabDev tab.
-  </p>
+  <p>When you visit an advertiser’s website, its privacy policy applies. The site may see your IP address and use its own cookies.</p>
 
   <h3 id="ads-blocking">If you would rather not see ads</h3>
   <p>You can block ads without losing access to articles. If an extension also blocks human verification, protected forms may stop working. See <a href="#automatic-codes">verification</a>.</p>
@@ -558,6 +538,7 @@
   </div>
   <p>The short-lived API access token stays in page memory. Neither the access token nor the refresh cookie is kept in local storage.</p>
   <h3 id="storage-list">Browser storage</h3>
+  <p>The <a href="https://arabdev.site/tools/bidi">Text direction inspector</a> checks pasted text in browser memory. The tool does not upload the text, save it in browser storage or request ads. If you copy the preview, it goes to your device’s clipboard.</p>
   <p>You can save <a href="#site-width">display preferences</a> to your account. See <a href="#release-14-privacy">personalization</a> for details on what syncs and what stays on this device.</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
@@ -638,7 +619,7 @@
         <tr><td>Reports</td><td>Pending review, then retained for 365 days after resolution before scheduled cleanup.</td></tr>
         <tr><td>A restriction or suspension</td><td>Until it ends or is lifted. The record of the decision stays with the report.</td></tr>
         <tr><td>Server logs</td><td>Up to 30 days.</td></tr>
-        <tr><td>Aggregate ad totals</td><td>For as long as the ad exists. They contain no personal information.</td></tr>
+        <tr><td>Counts for ads served by ArabDev’s older ad system</td><td>For as long as the ad record exists. The counts contain no viewer identifiers.</td></tr>
         <tr><td>Messages you send us</td><td>As long as needed to handle your request, and for privacy requests up to three years as a record that we fulfilled them.</td></tr>
         <tr><td>Backups</td><td>Deleted information may remain in encrypted backups until they are overwritten, within 30 days.</td></tr>
       </tbody>
@@ -935,7 +916,7 @@
     <table class="table table-striped">
       <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Summary</th></tr></thead>
       <tbody>
-        <tr><td>1.8</td><td>16 December 2026</td><td>Clarifies local article summaries, draft recovery, human verification and password checks in ArabDev 1.5. Updates support response times.</td></tr>
+        <tr><td>1.8</td><td>16 December 2026</td><td>Clarifies local article summaries, draft recovery, human verification and password checks in ArabDev 1.5. Updates support response times and explains Google AdSense, older ad counts and local text inspection.</td></tr>
         <tr><td>1.7</td><td>18 October 2026</td><td>Says that the Turnstile check also runs in the background while you are signed in, and describes the new protections against spam accounts.</td></tr>
         <tr><td>1.6</td><td>18 October 2026</td><td>Says that the addresses of new, edited and deleted posts are sent to search engines through IndexNow.</td></tr>
         <tr><td>1.5</td><td>17 October 2026</td><td>Covers the authenticator app and its recovery codes, blocking, the check of new passwords against leaked ones, RSS feeds, and where ads appear.</td></tr>

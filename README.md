@@ -35,6 +35,8 @@ of it is open source, so you can check what it does.
 - **Writing.** A TipTap editor with headings, lists, quotes, tables, links, code blocks, three
   fonts, six sizes and five colours that stay readable in dark mode. Drafts, a preview, an attached
   image and link, and up to five tags per post. Markdown-style shortcuts such as `##` for a heading.
+- **Text direction inspector.** [Check pasted text or code](https://arabdev.site/tools/bidi) for invisible
+  characters and bidirectional controls. The tool works in browser memory without uploading the input.
 - **Feeds.** _For you_ ranks recent posts by who you follow, the interests you picked, who you
   interact with, how much discussion a post starts and how new it is, and spreads authors out.
   _Following_ and _Latest_ are newest first. Every feed has 20 posts a page and numbered pages, never
@@ -83,8 +85,10 @@ of it is open source, so you can check what it does.
 - **Limits and headers.** Sensitive actions are rate limited per network address and per account,
   with counters shared through Redis and local limits if Redis is unavailable. Pages are sent with HSTS, frame and content-type protection
   and a permissions policy; API answers and images with a policy that lets them run nothing.
-- **Ads** come from Google AdSense in non-personalised mode, in fixed and labelled places
-  (`features/ads/placements.tsx`). Google never receives anything about your account.
+- **Ads.** The website uses Google AdSense only. [Placement rules](frontend/src/features/ads/placements.jsx)
+  limit ad requests to selected public lists and articles. Empty slots close without a fallback.
+  The current UI does not call the legacy ad API or update its impression and click counters.
+  See [the AdSense deployment checklist](ADSENSE.md) and [advertising and privacy](https://privacy.arabdev.site/en/#advertising) for browser data and controls.
 - **Search engines.** New and edited posts are announced to Bing, Yandex and the other IndexNow
   engines (`services/indexnow.py`); Google reads the sitemap. Only public addresses are sent, and
   never the profile of an account that asked not to be found.
@@ -132,7 +136,7 @@ serves the documentation sites at `/wiki/`, `/privacy/` and `/patch-notes/`.
 | `pytest`                                  | Run the backend tests, each on a fresh in-memory database        |
 | `ruff check .` / `ruff format .`          | Lint and format the backend                                      |
 | `alembic upgrade head`                    | Apply database migrations                                        |
-| `python -m app.cli seed [--demo]`         | Add the interests and house ads, and optionally demo content     |
+| `python -m app.cli seed [--demo]`         | Seed interests and optionally add demo accounts and posts        |
 | `python -m app.cli make-admin <username>` | Make an account a moderator                                      |
 | `python -m app.cli purge-tokens`          | Delete ended sessions and old password reset links               |
 | `python -m app.cli indexnow`              | Send every page in the sitemap to the IndexNow search engines    |

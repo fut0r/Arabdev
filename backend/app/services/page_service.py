@@ -9,7 +9,7 @@ own title, description, preview card and text into that same shell. The app star
 did before and replaces the text the moment it loads, so readers and crawlers get the same
 content; it is simply there before any script runs.
 
-The text is built from plain text and escaped here, never from stored HTML.
+Rich text passes through the editor's allowlist again before rendering. Other text is escaped.
 """
 
 import ipaddress
@@ -36,7 +36,8 @@ from app.repositories import tags as tags_repo
 from app.repositories import users as users_repo
 from app.services.media_service import media_url
 from app.services.post_service import get_visible_post_or_404
-from app.utils.html import excerpt
+from app.utils.html import excerpt, html_to_text, sanitize_post_html
+from app.utils.validators import normalize_http_url
 
 logger = logging.getLogger("arabdev.pages")
 
@@ -44,7 +45,7 @@ SITE_NAME = "ArabDev"
 LIST_SIZE = 20
 MAX_COMMENTS = 30
 MAX_TAGS = 20
-MAX_POST_ID = 2**31 - 1  # the largest id the database column can hold
+MAX_ID = 2**31 - 1  # the largest id the database column can hold
 
 # Where the text goes inside the shell (see frontend/index.html).
 _OPEN, _CLOSE = "<!--prerender-->", "<!--/prerender-->"
@@ -260,7 +261,7 @@ def render(page: Page, shell: str) -> str:
     if page.author_name:
         html = _set_meta(html, "property", "article:author", page.author_name)
     if page.noindex:
-        html = _set_meta(html, "name", "robots", "noindex, nofollow")
+        html = _set_meta(html, "name", "robots", "noindex, nofollow" if page.status == 404 else "noindex")
     else:
         html = _before_head_end(html, f'<link rel="canonical" href="{escape(url, quote=True)}" />')
     if page.feed:
@@ -292,11 +293,31 @@ def _author_link(user: User) -> str:
 
 
 def _post_title(post: Post) -> str:
-    return post.title or f"بقلم {post.author.display_name}"
+    return post.title or excerpt(post.content_text, 80) or f"بقلم {post.author.display_name}"
 
 
 def _paragraphs(text: str) -> str:
     return "".join(f'<p dir="auto">{escape(line)}</p>' for line in text.splitlines() if line.strip())
+
+
+def _post_content(post: Post) -> str:
+    """Keep headings, code, tables and sources readable when the app cannot run."""
+    clean = sanitize_post_html(post.content_html)
+    # If a legacy post's two representations disagree, stick with the public text.
+    return clean if html_to_text(clean) == post.content_text else _paragraphs(post.content_text)
+
+
+def _post_links(post: Post) -> str:
+    links = []
+    for value in dict.fromkeys((post.repository_url, post.demo_url, post.link_url)):
+        try:
+            url = normalize_http_url(value)
+        except ValueError:
+            continue
+        if url:
+            link = escape(url, quote=True)
+            links.append(f'<p dir="ltr"><a href="{link}" rel="noopener noreferrer nofollow ugc">{link}</a></p>')
+    return "".join(links)
 
 
 def _post_item(post: Post) -> str:
@@ -310,13 +331,17 @@ def _post_item(post: Post) -> str:
 
 
 def _post_list(posts: list[Post]) -> str:
+    if not posts:
+        return "<p>لا توجد منشورات عامة هنا بعد. No public posts yet.</p>"
     return "".join(_post_item(post) for post in posts)
 
 
 def _more_links() -> str:
     return (
         '<nav aria-label="ArabDev"><p>'
+        '<a href="/">الرئيسية · Home</a> · '
         '<a href="/explore">استكشف المنشورات · Explore posts</a> · '
+        '<a href="/tools/bidi">أداة اتجاه النص · Bidi tool</a> · '
         '<a href="/about">عن ArabDev · About</a> · '
         '<a href="/contact">تواصل معنا · Contact</a>'
         "</p></nav>"
@@ -337,7 +362,7 @@ def not_found(path: str, title: str = "هذه الصفحة غير موجودة")
 def post_page(db: Session, post_id: int) -> Page:
     path = f"/posts/{post_id}"
     try:
-        if not 0 < post_id <= MAX_POST_ID:
+        if not 0 < post_id <= MAX_ID:
             raise NotFound("This post doesn't exist or was deleted", "post_not_found")
         # Nobody is signed in here, so a post hidden for review or by a suspended author is "not found".
         post = get_visible_post_or_404(db, post_id, None)
@@ -364,10 +389,12 @@ def post_page(db: Session, post_id: int) -> Page:
     if image:
         alt = escape(post.title or title, quote=True)
         parts.append(f'<p><img src="{escape(image, quote=True)}" alt="{alt}" style="max-width:100%;height:auto" /></p>')
-    parts.append(_paragraphs(post.content_text))
-    if post.link_url:
-        link = escape(post.link_url, quote=True)
-        parts.append(f'<p><a href="{link}" rel="noopener noreferrer nofollow ugc">{escape(post.link_url)}</a></p>')
+    if post.series_id:
+        series = db.get(Series, post.series_id)
+        if series and series.author_id == post.author_id:
+            parts.append(f'<p><a href="/series/{series.id}">{escape(series.title)} · الجزء {post.series_order}</a></p>')
+    parts.append(_post_content(post))
+    parts.append(_post_links(post))
     if post.tags:
         tags = " ".join(f'<a href="/tags/{quote(tag.slug)}">#{escape(tag.slug)}</a>' for tag in post.tags)
         parts.append(f"<p>{tags}</p>")
@@ -398,7 +425,7 @@ def post_page(db: Session, post_id: int) -> Page:
             "headline": post.title or excerpt(post.content_text, 80),
             "articleBody": excerpt(post.content_text, 500),
             "datePublished": post.created_at.isoformat(),
-            "dateModified": (post.edited_at or post.updated_at).isoformat(),
+            "dateModified": (post.edited_at or post.created_at).isoformat(),
             "author": {"@type": "Person", "name": author.display_name, "url": _absolute(f"/u/{author.username}")},
             "url": _absolute(path),
             "keywords": ", ".join(tag.name for tag in post.tags),
@@ -427,6 +454,7 @@ def explore_page(db: Session) -> Page:
         description="اكتشف ما يكتبه المطوّرون العرب: المنشورات الرائجة، الوسوم الشائعة، ومطوّرون تستحق متابعتهم.",
         path="/explore",
         body="".join(parts),
+        noindex=not posts,
     )
 
 
@@ -462,6 +490,7 @@ def profile_page(db: Session, username: str) -> Page | None:
         path=path,
         body="".join(parts),
         og_type="profile",
+        noindex=not (posts or (bio and bio.strip())),
         image=avatar,
         feed=f"/u/{quote(user.username)}/rss.xml",
         json_ld={
@@ -491,6 +520,7 @@ def tag_page(db: Session, slug: str) -> Page:
         description=f"منشورات موسومة بـ #{slug} على ArabDev، بأقلام مطوّرين عرب.",
         path=path,
         body=body,
+        noindex=len(posts) < 2,
         feed=f"/tags/{quote(slug)}/rss.xml",
     )
 
@@ -502,10 +532,13 @@ def projects_page(db: Session) -> Page:
         description="مشاريع المجتمع وروابط تجربتها. Community projects.",
         path="/projects",
         body="<h1>معرض المشاريع · Projects</h1>" + _post_list(posts) + _more_links(),
+        noindex=not posts,
     )
 
 
 def series_page(db: Session, series_id: int) -> Page:
+    if not 0 < series_id <= MAX_ID:
+        return not_found(f"/series/{series_id}")
     row = db.get(Series, series_id)
     if row is None:
         return not_found(f"/series/{series_id}")
@@ -528,4 +561,5 @@ def series_page(db: Session, series_id: int) -> Page:
         body=f'<h1 dir="auto">{escape(row.title)}</h1><p>{escape(row.description or "")}</p>'
         + _post_list(posts)
         + _more_links(),
+        noindex=not posts,
     )

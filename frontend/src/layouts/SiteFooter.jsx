@@ -43,6 +43,7 @@ export function SiteFooter() {
           <Link to="/explore">{t('explore.title')}</Link>
           <Link to="/explore?sort=latest">{t('home.latestTitle')}</Link>
           <Link to="/#topics">{t('search.tags')}</Link>
+          <a href="/tools/bidi">{t('bidi.title')}</a>
           <Link to="/about">{t('nav.about')}</Link>
         </nav>
         <nav aria-label={t('footer.resources')}>

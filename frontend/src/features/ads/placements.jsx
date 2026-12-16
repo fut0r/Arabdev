@@ -1,45 +1,66 @@
-/**
- * Where ads go. Every placement rule lives here, so they are easy to read and to change.
- *
- *   Homepage   one ad after the latest posts, and a 728×90 banner on wide screens (1–2)
- *   Dashboard  in-feed ads after posts 3, 9 and 15, plus one in the sidebar (up to 4)
- *   A post     one ad between the post and its discussion
- *   Elsewhere  the sidebar ad on large screens
- *
- * Ads never outnumber posts: an in-feed ad only appears when more posts follow it. When Google
- * has nothing to show, ArabDev's own labelled ads fill the feed and sidebar slots.
- */
+import { createContext, useContext } from 'react';
+import { createPortal } from 'react-dom';
+
 import { useMediaQuery } from '@/hooks';
-import { AdCard, AdSlot } from './AdCard';
 import { GoogleAd } from './GoogleAd';
-/** In-feed ads go after these post numbers (1-based), and only if another post follows. */
-export const FEED_AD_AFTER = [3, 9, 15];
-/** Which in-feed ad, if any, follows the post at `index` (0-based) in a list of `count` posts. */
-export function feedAdAfter(index, count) {
-  const position = FEED_AD_AFTER.indexOf(index + 1);
-  return position !== -1 && index + 1 < count ? position : null;
-}
-/** An in-feed ad. The two feed units alternate, so neighbouring ads differ. */
-export function FeedAd({ position, houseAds }) {
-  const houseAd = houseAds?.length ? houseAds[position % houseAds.length] : undefined;
+
+// These are ArabDev's editorial thresholds. Count what visitors actually
+// see in the previews, excluding URLs and repeated copies of the same post.
+const MIN_PREVIEW_LENGTH = 120;
+function excerpt(post) {
   return (
-    <GoogleAd
-      unit={position % 2 === 0 ? 'feed' : 'feedAlt'}
-      fallback={houseAd ? <AdCard ad={houseAd} /> : null}
-      className={houseAd ? 'u-border-top-1 u-border-color-border' : 'u-border-top-1 u-border-color-border u-p-12'}
-    />
+    post?.excerpt
+      ?.replace(/https?:\/\/\S+/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim() ?? ''
   );
 }
-export function SidebarAd() {
-  return <GoogleAd unit="display" fallback={<AdSlot placement="sidebar" />} />;
+
+export function hasSubstantialContent(posts) {
+  if (!posts?.length || posts.some((post) => post?.under_review)) return false;
+  const previews = new Set(posts.map(excerpt).filter((text) => text.length >= MIN_PREVIEW_LENGTH));
+  return previews.size >= 3;
 }
-/** Between a post and its discussion. */
-export function ArticleAd() {
-  return <GoogleAd unit="display" className="u-px-16 u-sm-px-24 u-pb-16" />;
+
+const feedUnits = new Map([
+  [3, { start: 0, unit: 'feed' }],
+  [9, { start: 3, unit: 'feedAlt' }],
+]);
+
+export function feedAdAfter(index, posts) {
+  const count = index + 1;
+  const placement = feedUnits.get(count);
+  if (!placement || count >= posts.length || posts.some((post) => post?.under_review)) return null;
+  return hasSubstantialContent(posts.slice(placement.start, count)) ? placement.unit : null;
 }
-/** The homepage's ads: one display unit, and the 728×90 banner where it fits. */
+
+export function FeedAd({ unit }) {
+  return <GoogleAd unit={unit} className="u-border-top-1 u-border-color-border u-px-16" />;
+}
+
+// The public discovery list owns eligibility and lifetime. Its sidebar is
+// rendered by the shared layout, including when no list is available.
+export const DiscoveryAdTarget = createContext(null);
+export function DiscoveryAd() {
+  const target = useContext(DiscoveryAdTarget);
+  return target ? createPortal(<GoogleAd unit="display" />, target) : null;
+}
+
+export function ArticleAd({ post }) {
+  if (
+    post?.kind !== 'article' ||
+    post.under_review ||
+    (post.reading_minutes ?? 0) < 2 ||
+    !post.content_html?.trim() ||
+    excerpt(post).length < MIN_PREVIEW_LENGTH
+  ) {
+    return null;
+  }
+  return <GoogleAd key={post.id} unit="display" className="u-px-16 u-sm-px-24" />;
+}
+
 export function HomepageAd({ kind }) {
   const wide = useMediaQuery('(min-width: 800px)');
   if (kind === 'banner' && !wide) return null;
-  return <GoogleAd unit={kind} />;
+  return <GoogleAd key={kind} unit={kind} />;
 }
