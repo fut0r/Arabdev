@@ -124,13 +124,8 @@ def login(data: LoginIn, db: DbSession, request: Request, response: Response) ->
     issued = auth_service.issue_tokens(
         db, user, remember=data.remember_me, user_agent=request.headers.get("user-agent")
     )
-    auth_service.notify_security(db, user, "new_sign_in", detail=_device_line(request))
+    auth_service.notify_security(db, user, "new_sign_in")
     return AuthResultOut(status="authenticated", tokens=token_response(db, response, issued))
-
-
-def _device_line(request: Request) -> str:
-    agent = (request.headers.get("user-agent") or "").strip()
-    return f"{client_ip(request)} · {agent[:120]}" if agent else client_ip(request)
 
 
 @router.post(
@@ -150,7 +145,7 @@ def verify(data: VerifyCodeIn, db: DbSession, request: Request, response: Respon
         user, remember = auth_service.complete_login(db, data.challenge_id, data.code)
     issued = auth_service.issue_tokens(db, user, remember=remember, user_agent=request.headers.get("user-agent"))
     if purpose in ("login", "login_2fa"):
-        auth_service.notify_security(db, user, "new_sign_in", detail=_device_line(request))
+        auth_service.notify_security(db, user, "new_sign_in")
     return token_response(db, response, issued)
 
 
@@ -223,7 +218,10 @@ def forgot_password(data: ForgotPasswordIn, db: DbSession) -> MessageOut:
     "/reset-password",
     response_model=MessageOut,
     summary="Choose a new password using a reset link",
-    dependencies=[Depends(rate_limit("reset", limit=10, window=900))],
+    dependencies=[
+        Depends(rate_limit("reset", limit=10, window=900)),
+        Depends(turnstile_service.guard("reset_password")),
+    ],
 )
 def reset_password(data: ResetPasswordIn, db: DbSession) -> MessageOut:
     auth_service.reset_password(db, data.token, data.password)

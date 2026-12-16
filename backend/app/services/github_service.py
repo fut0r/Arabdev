@@ -18,7 +18,7 @@ from app.core.errors import BadRequest, Conflict, NotFound, ServiceUnavailable, 
 from app.core.security import hash_password
 from app.models import GitHubIdentity, User
 from app.repositories import users as users_repo
-from app.services import spam_guard
+from app.services import email_service, spam_guard
 from app.utils.time import utcnow
 
 COOKIE = "arabdev_github"
@@ -144,4 +144,6 @@ def complete(db: Session, cookie: str | None, state: str, code: str, viewer: Use
     except IntegrityError:
         db.rollback()
         raise Conflict("This account already has a GitHub identity", "github_already_linked") from None
+    if identity is None and not linking:
+        email_service.send_welcome(user.email, user.profile.display_name or user.username, user.settings.language)
     return user, bool(linking)

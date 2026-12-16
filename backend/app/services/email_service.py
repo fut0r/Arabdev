@@ -1,24 +1,19 @@
-"""Outgoing email.
+"""SMTP delivery and localized transactional messages for ArabDev."""
 
-Messages are sent over SMTP when SMTP_HOST is configured, and logged otherwise, so local
-development and the test suite need no mail provider. Everything is written in both
-Arabic and English, in the reader's own language first.
-
-Sending happens on the request thread with a short timeout: a code the visitor is waiting
-for is worth the delay, and a failure has to be reported rather than silently dropped.
-"""
-
-import html
 import logging
-import re
 import smtplib
 import ssl
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from email.message import EmailMessage
-from email.utils import formataddr, parseaddr
+from email.utils import formataddr, formatdate, make_msgid, parseaddr
+from typing import TypedDict
+from urllib.parse import quote
 
 from app.core.config import settings
 from app.core.errors import ServiceUnavailable
+from app.services import mail_template
+from app.utils.time import utcnow
 
 logger = logging.getLogger("arabdev.email")
 
@@ -35,8 +30,7 @@ class OutgoingEmail:
     reply_to: str = field(default_factory=lambda: settings.support_email)
 
 
-# Recent messages, kept outside production so tests (and a developer reading the log) can
-# see exactly what would have been sent.
+# Inspect recent messages in development and tests without putting them in logs.
 outbox: list[OutgoingEmail] = []
 
 
@@ -50,6 +44,8 @@ def _build(message: OutgoingEmail) -> EmailMessage:
     mail["From"] = formataddr((name, address)) if name else address
     mail["To"] = message.to
     mail["Subject"] = message.subject
+    mail["Date"] = formatdate(usegmt=True)
+    mail["Message-ID"] = make_msgid(domain=address.rpartition("@")[2] or "localhost")
     mail["Reply-To"] = message.reply_to
     mail["Auto-Submitted"] = "auto-generated"
     mail.set_content(message.body)
@@ -59,6 +55,8 @@ def _build(message: OutgoingEmail) -> EmailMessage:
 
 
 def _deliver(message: OutgoingEmail) -> None:
+    if settings.environment == "production" and not (settings.smtp_ssl or settings.smtp_starttls):
+        raise smtplib.SMTPNotSupportedError("SMTP delivery requires TLS in production")
     host, port = settings.smtp_host or "", settings.smtp_port
     context = ssl.create_default_context()
     if settings.smtp_ssl:
@@ -76,153 +74,97 @@ def _deliver(message: OutgoingEmail) -> None:
 
 
 def send(message: OutgoingEmail, *, required: bool = False) -> bool:
-    """Send one message. Returns whether it left the building.
-
-    With `required`, a failure raises: the caller is about to tell someone to check their
-    inbox, and that would be a lie.
-    """
+    """Return SMTP acceptance. Verification flows surface delivery failures to the caller."""
     if settings.environment != "production":
         outbox.append(message)
         del outbox[:-50]
     if not settings.smtp_configured:
-        logger.warning("EMAIL (not sent: no SMTP host) to=%s", message.to)
+        logger.warning("Email delivery skipped because SMTP is not configured")
         if required and settings.environment == "production":
             raise MailNotSent("We can't send email right now. Please try again later.", "mail_unavailable")
         return False
     try:
         _deliver(message)
-    except (smtplib.SMTPException, OSError, ssl.SSLError):
-        logger.exception("Sending mail to %s failed", message.to)
+    except (smtplib.SMTPException, OSError, ValueError) as exc:
+        logger.error("Email delivery failed (%s)", type(exc).__name__)
         if required:
             raise MailNotSent("We couldn't send that email. Please try again in a moment.", "mail_failed") from None
         return False
-    logger.info("Sent %r to %s", message.subject, message.to)
+    logger.info("Email sent")
     return True
 
 
-# --------------------------------------------------------------------------- templates
-
-_BRAND = "#c8102e"
-
-# The site's own typefaces: Anton for the wordmark, Alexandria for headings, Tajawal for text.
-# Mail apps that understand web fonts (Apple Mail, iOS, Outlook for Mac, Thunderbird) load them
-# from arabdev.site itself, so no third party learns when an email is opened. Gmail and Outlook
-# on Windows ignore web fonts; they fall back to the next font in each list, and the wordmark is
-# an image so it looks the same everywhere.
-_HEADING_FONT = "'Alexandria','Tajawal','Segoe UI',Tahoma,Arial,sans-serif"
-_TEXT_FONT = "'Tajawal','Segoe UI',Tahoma,Arial,sans-serif"
-_LOGO_WIDTH, _LOGO_HEIGHT = 102, 30
-
-
-def _asset(path: str) -> str:
-    return f"{settings.frontend_url.rstrip('/')}{path}"
-
-
-def _font_faces() -> str:
-    faces = [
-        ("Anton", 400, "/fonts/anton/anton-400.woff2"),
-        ("Alexandria", 700, "/fonts/alexandria/alexandria-700.woff2"),
-        ("Tajawal", 400, "/fonts/tajawal/tajawal-400.woff2"),
-        ("Tajawal", 700, "/fonts/tajawal/tajawal-700.woff2"),
-    ]
-    return "".join(
-        f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
-        f"src:url('{_asset(path)}') format('woff2');}}"
-        for family, weight, path in faces
-    )
-
-
-def _layout(
+def _send_notice(
+    to: str,
     language: Language,
+    subject: str,
     title: str,
-    lines: list[str],
+    lines: Sequence[mail_template.Line],
+    button: mail_template.Link | None = None,
     *,
     code: str | None = None,
-    footer: str,
-    button: tuple[str, str] | None = None,
-) -> str:
-    """One small HTML shell for every email: the wordmark, a heading, text, an optional code
-    or button, and the footer. No tracking pixels and no third-party resources."""
-    rtl = language == "ar"
-    direction = "rtl" if rtl else "ltr"
-    align = "right" if rtl else "left"
-    paragraphs = "".join(
-        f'<p style="margin:0 0 14px;font-family:{_TEXT_FONT};font-size:15px;line-height:1.8;color:#3f3f46">{line}</p>'
-        for line in lines
-    )
-    code_block = (
-        f'<p style="margin:24px 0;text-align:center">'
-        f'<span style="display:inline-block;padding:14px 28px;border-radius:12px;background:#f5f4f2;'
-        f"border:1px solid #e7e5e1;font-family:Consolas,Menlo,monospace;font-size:30px;letter-spacing:10px;"
-        f'font-weight:700;color:#141414;direction:ltr">{code}</span></p>'
-        if code
-        else ""
-    )
-    button_block = (
-        f'<p style="margin:22px 0 6px;text-align:{align}">'
-        f'<a href="{button[1]}" style="display:inline-block;padding:11px 22px;border-radius:10px;'
-        f"background:{_BRAND};color:#ffffff;text-decoration:none;font-family:{_HEADING_FONT};"
-        f'font-size:14px;font-weight:700">{button[0]}</a></p>'
-        if button
-        else ""
-    )
-    logo = (
-        f'<img src="{_asset("/email/logo.png")}" width="{_LOGO_WIDTH}" height="{_LOGO_HEIGHT}" alt="ArabDev" '
-        f'style="display:block;border:0;outline:none;width:{_LOGO_WIDTH}px;height:{_LOGO_HEIGHT}px;'
-        f"font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:24px;color:{_BRAND}\">"
-    )
-    return (
-        f'<!doctype html><html lang="{language}" dir="{direction}"><head><meta charset="utf-8">'
-        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-        f"<title>{title}</title><style>{_font_faces()}</style></head>"
-        f'<body style="margin:0;padding:24px;background:#f5f4f2;font-family:{_TEXT_FONT}">'
-        f'<div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e7e5e1;'
-        f'border-radius:16px;padding:28px;text-align:{align}">'
-        f'<div dir="ltr" style="margin:0 0 22px;text-align:{align}">'
-        f'<span style="display:inline-block">{logo}</span></div>'
-        f'<h1 style="margin:0 0 16px;font-family:{_HEADING_FONT};font-size:20px;font-weight:700;line-height:1.5;'
-        f'color:#141414">{title}</h1>'
-        f"{paragraphs}{code_block}{button_block}"
-        f'<hr style="border:0;border-top:1px solid #e7e5e1;margin:24px 0">'
-        f'<p style="margin:0;font-family:{_TEXT_FONT};font-size:13px;line-height:1.7;color:#86847f">{footer}</p>'
-        f"</div></body></html>"
-    )
+    required: bool = False,
+) -> bool:
+    body, markup = mail_template.render(language, title, lines, button=button, code=code)
+    return send(OutgoingEmail(to=to, subject=subject, body=body, html=markup), required=required)
 
 
-def _plain(title: str, lines: list[str], footer: str, code: str | None = None, link: str | None = None) -> str:
-    parts = [title, ""]
-    parts.extend(re.sub(r"<[^>]+>", "", line) for line in lines)
-    if code:
-        parts.extend(["", code, ""])
-    if link:
-        parts.extend(["", link])
-    parts.extend(["", footer])
-    return "\n".join(parts)
-
-
-def _footer(language: Language) -> str:
-    site = settings.frontend_url.rstrip("/")
+def send_welcome(email: str, name: str, language: Language) -> None:
+    """Called only after committing a newly created account, never on sign-in."""
     if language == "ar":
-        return (
-            f"أرسلت هذه الرسالة تلقائيًا من {site}. لن يطلب منك فريق ArabDev كلمة المرور أو رمز التحقق أبدًا. "
-            f"للمساعدة راسلنا على {settings.support_email}."
-        )
-    return (
-        f"This message was sent automatically from {site}. ArabDev will never ask you for your password "
-        f"or a verification code. Need help? Write to {settings.support_email}."
+        subject = "شكرًا لانضمامك إلى ArabDev"
+        greeting = f"مرحبًا {name}،"
+        lines = [
+            "شكرًا لانضمامك إلى ArabDev.",
+            "يمكنك نشر مقالاتك التقنية، ومتابعة المطورين، والمشاركة في النقاشات بالعربية أو الإنجليزية.",
+            f"إذا احتجت إلى مساعدة بشأن حسابك، راسلنا على {settings.support_email}.",
+            "فريق ArabDev",
+        ]
+        action = "افتح ArabDev"
+    else:
+        subject = "Thank you for signing up for ArabDev"
+        greeting = f"Hi {name},"
+        lines = [
+            "Thanks for signing up for ArabDev.",
+            "You can now publish technical articles, follow other developers, and join discussions in Arabic or English.",
+            f"If you need help with your account, contact us at {settings.support_email}.",
+            "The ArabDev Team",
+        ]
+        action = "Open ArabDev"
+    _send_notice(email, language, subject, greeting, lines, (action, settings.frontend_url.rstrip("/") + "/"))
+
+
+def send_digest(email: str, language: Language, articles: list[mail_template.Link], unsubscribe_url: str) -> bool:
+    ar = language == "ar"
+    title = "قراءتك الأسبوعية من ArabDev" if ar else "Your weekly ArabDev reading list"
+    unsubscribe = "إلغاء الاشتراك في الملخص الأسبوعي" if ar else "Unsubscribe from the weekly digest"
+    explore = "تصفّح المنشورات" if ar else "Explore more posts"
+    return _send_notice(
+        email,
+        language,
+        title,
+        title,
+        [*articles, (unsubscribe, unsubscribe_url)],
+        (explore, settings.frontend_url.rstrip("/") + "/explore"),
     )
 
 
 # --------------------------------------------------------------------------- six-digit codes
 
-_CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
+
+class CodeCopy(TypedDict):
+    subject: str
+    title: str
+    lines: list[str]
+
+
+_CODE_COPY: dict[str, dict[Language, CodeCopy]] = {
     "register": {
         "ar": {
             "subject": "رمز تأكيد حسابك في ArabDev",
             "title": "أكّد بريدك الإلكتروني",
             "lines": [
-                "أهلًا بك في ArabDev. استخدم هذا الرمز لإكمال إنشاء حسابك:",
+                "أدخل الرمز التالي في ArabDev لإكمال إنشاء حسابك.",
                 "الرمز صالح لمدة {minutes} دقائق ويُستخدم مرة واحدة.",
                 "إن لم تكن أنت من طلب إنشاء الحساب، تجاهل هذه الرسالة ولن يُنشأ أي حساب.",
             ],
@@ -231,7 +173,7 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "Your ArabDev sign-up code",
             "title": "Confirm your email address",
             "lines": [
-                "Welcome to ArabDev. Use this code to finish creating your account:",
+                "Enter this code on ArabDev to finish creating your account.",
                 "The code is valid for {minutes} minutes and can be used once.",
                 "If you didn't ask to create an account, ignore this email and no account will be created.",
             ],
@@ -242,18 +184,18 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "رمز تسجيل الدخول إلى ArabDev",
             "title": "رمز تسجيل الدخول",
             "lines": [
-                "استخدم هذا الرمز لإكمال تسجيل الدخول إلى حسابك:",
+                "أدخل هذا الرمز لإكمال تسجيل الدخول إلى حسابك.",
                 "الرمز صالح لمدة {minutes} دقائق ويُستخدم مرة واحدة.",
-                "إن لم تحاول تسجيل الدخول، غيّر كلمة المرور فورًا؛ شخص ما يعرفها.",
+                "إذا لم تحاول تسجيل الدخول، غيّر كلمة المرور وراجع جلساتك النشطة.",
             ],
         },
         "en": {
             "subject": "Your ArabDev sign-in code",
             "title": "Sign-in code",
             "lines": [
-                "Use this code to finish signing in to your account:",
+                "Use this code to finish signing in to your account.",
                 "The code is valid for {minutes} minutes and can be used once.",
-                "If you weren't signing in, change your password now: somebody else knows it.",
+                "If you did not try to sign in, change your password and review your active sessions.",
             ],
         },
     },
@@ -262,7 +204,7 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "رمز تغيير بريدك في ArabDev",
             "title": "أكّد بريدك الجديد",
             "lines": [
-                "طُلب ربط هذا البريد بحسابك في ArabDev. استخدم هذا الرمز لتأكيده:",
+                "أدخل هذا الرمز لتأكيد عنوان بريدك الجديد في ArabDev.",
                 "الرمز صالح لمدة {minutes} دقائق ويُستخدم مرة واحدة.",
                 "لن يتغيّر بريد الحساب قبل إدخال الرمز.",
             ],
@@ -271,7 +213,7 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "Your ArabDev email change code",
             "title": "Confirm your new email address",
             "lines": [
-                "Someone asked to move an ArabDev account to this address. Use this code to confirm it:",
+                "Enter this code to confirm your new email address on ArabDev.",
                 "The code is valid for {minutes} minutes and can be used once.",
                 "The account's email will not change until the code is entered.",
             ],
@@ -282,7 +224,7 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "رمز تغيير كلمة المرور في ArabDev",
             "title": "أكّد تغيير كلمة المرور",
             "lines": [
-                "طُلب تغيير كلمة مرور حسابك. استخدم هذا الرمز لتأكيد التغيير:",
+                "أدخل هذا الرمز لتأكيد تغيير كلمة المرور.",
                 "الرمز صالح لمدة {minutes} دقائق ويُستخدم مرة واحدة.",
                 "إن لم تطلب ذلك، تجاهل الرسالة ولن تتغيّر كلمة المرور.",
             ],
@@ -291,7 +233,7 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
             "subject": "Your ArabDev password change code",
             "title": "Confirm your new password",
             "lines": [
-                "Someone asked to change the password on your account. Use this code to confirm it:",
+                "Enter this code to confirm your password change.",
                 "The code is valid for {minutes} minutes and can be used once.",
                 "If this wasn't you, ignore this email and your password stays as it is.",
             ],
@@ -303,56 +245,35 @@ _CODE_COPY: dict[str, dict[Language, dict[str, object]]] = {
 def send_verification_code(email: str, code: str, purpose: str, language: Language = "ar") -> None:
     copy = _CODE_COPY[purpose].get(language) or _CODE_COPY[purpose]["en"]
     minutes = settings.verification_code_ttl_minutes
-    lines = [str(line).format(minutes=minutes) for line in copy["lines"]]  # type: ignore[union-attr]
-    title, subject = str(copy["title"]), str(copy["subject"])
-    footer = _footer(language)
-    send(
-        OutgoingEmail(
-            to=email,
-            subject=f"{code} — {subject}",
-            body=_plain(title, lines, footer, code),
-            html=_layout(language, title, lines, code=code, footer=footer),
-        ),
-        required=True,
-    )
+    lines = [line.format(minutes=minutes) for line in copy["lines"]]
+    _send_notice(email, language, copy["subject"], copy["title"], lines, code=code, required=True)
 
 
 # --------------------------------------------------------------------------- notices
 
 
 def send_password_reset(email: str, token: str, language: Language = "ar") -> None:
-    link = f"{settings.frontend_url.rstrip('/')}/reset-password?token={token}"
+    link = f"{settings.frontend_url.rstrip('/')}/reset-password?token={quote(token, safe='')}"
     minutes = settings.password_reset_expire_minutes
     if language == "ar":
+        subject = "إعادة تعيين كلمة مرور ArabDev"
         title = "إعادة تعيين كلمة المرور"
         lines = [
-            "طلب أحدهم إعادة تعيين كلمة مرور حسابك في ArabDev.",
-            f'افتح هذا الرابط خلال {minutes} دقيقة لاختيار كلمة مرور جديدة:<br><a href="{link}" '
-            f'style="color:{_BRAND}">{link}</a>',
-            "إن لم تطلب ذلك، تجاهل الرسالة؛ كلمة مرورك لم تتغيّر.",
+            "تلقّينا طلبًا لإعادة تعيين كلمة مرور حسابك في ArabDev.",
+            f"اختر كلمة مرور جديدة خلال {minutes} دقيقة. يمكنك استخدام الرابط مرة واحدة.",
+            "إذا لم تطلب ذلك، تجاهل الرسالة. لن تتغيّر كلمة مرورك.",
         ]
-        subject = "إعادة تعيين كلمة مرور ArabDev"
+        action = "اختر كلمة مرور جديدة"
     else:
+        subject = "Reset your ArabDev password"
         title = "Reset your password"
         lines = [
-            "Someone asked to reset the password for your ArabDev account.",
-            f"Open this link within {minutes} minutes to choose a new one:<br>"
-            f'<a href="{link}" style="color:{_BRAND}">{link}</a>',
-            "If this wasn't you, ignore this email; your password has not changed.",
+            "We received a request to reset the password for your ArabDev account.",
+            f"Choose a new password within {minutes} minutes. The link works once.",
+            "If you didn't request this, ignore this email. Your password will stay the same.",
         ]
-        subject = "Reset your ArabDev password"
-    footer = _footer(language)
-    plain_lines = [
-        line.replace(f'<br><a href="{link}" style="color:{_BRAND}">{link}</a>', f"\n{link}") for line in lines
-    ]
-    send(
-        OutgoingEmail(
-            to=email,
-            subject=subject,
-            body=_plain(title, plain_lines, footer),
-            html=_layout(language, title, lines, footer=footer),
-        )
-    )
+        action = "Choose a new password"
+    _send_notice(email, language, subject, title, lines, (action, link))
 
 
 _ALERT_COPY: dict[str, dict[Language, dict[str, str]]] = {
@@ -372,19 +293,19 @@ _ALERT_COPY: dict[str, dict[Language, dict[str, str]]] = {
         "ar": {
             "subject": "تم تغيير بريد حسابك",
             "title": "تم تغيير البريد الإلكتروني",
-            "line": "لم يعد هذا العنوان مرتبطًا بحسابك في ArabDev؛ صار الدخول عبر العنوان الجديد.",
+            "line": "تغيّر عنوان البريد المرتبط بحسابك في ArabDev. استخدم العنوان الجديد لتسجيل الدخول.",
         },
         "en": {
             "subject": "Your ArabDev email was changed",
             "title": "Email address changed",
-            "line": "This address is no longer attached to your ArabDev account; sign in with the new one.",
+            "line": "The email address on your ArabDev account changed. Use the new address to sign in.",
         },
     },
     "two_factor_enabled": {
         "ar": {
             "subject": "فُعّل التحقق بخطوتين في حسابك",
             "title": "التحقق بخطوتين مفعّل",
-            "line": "صار تسجيل الدخول إلى حسابك يطلب رمزًا من تطبيق المصادقة. احفظ رموز الاسترداد في مكان آمن.",
+            "line": "ستحتاج إلى رمز من تطبيق المصادقة عند تسجيل الدخول. احفظ رموز الاسترداد في مكان آمن.",
         },
         "en": {
             "subject": "Two-step sign-in is on for your ArabDev account",
@@ -396,7 +317,7 @@ _ALERT_COPY: dict[str, dict[Language, dict[str, str]]] = {
         "ar": {
             "subject": "أُوقف التحقق بخطوتين في حسابك",
             "title": "التحقق بخطوتين متوقف",
-            "line": "لم يعد تسجيل الدخول إلى حسابك يطلب رمزًا من تطبيق المصادقة، وأُلغيت رموز الاسترداد.",
+            "line": "يمكنك الآن تسجيل الدخول دون تطبيق المصادقة. أُلغيت رموز الاسترداد السابقة.",
         },
         "en": {
             "subject": "Two-step sign-in is off for your ArabDev account",
@@ -428,6 +349,18 @@ _ALERT_COPY: dict[str, dict[Language, dict[str, str]]] = {
             "line": "New recovery codes were made for your account, and the old ones no longer work.",
         },
     },
+    "suspicious_sign_in": {
+        "ar": {
+            "subject": "راجع نشاط حسابك في ArabDev",
+            "title": "أُغلقت جلسة غير معتادة",
+            "line": "تلقّينا محاولة لإعادة استخدام جلسة قديمة، فأنهينا الجلسة المرتبطة بها. راجع أجهزتك المتصلة.",
+        },
+        "en": {
+            "subject": "Review your ArabDev account activity",
+            "title": "We ended an unusual session",
+            "line": "An old session was used again. We signed out the affected session. Please review your devices.",
+        },
+    },
     "new_sign_in": {
         "ar": {
             "subject": "تسجيل دخول جديد إلى حسابك",
@@ -437,7 +370,7 @@ _ALERT_COPY: dict[str, dict[Language, dict[str, str]]] = {
         "en": {
             "subject": "New sign-in to your ArabDev account",
             "title": "New sign-in",
-            "line": "Your account was just signed in to.",
+            "line": "There was a new sign-in to your ArabDev account.",
         },
     },
 }
@@ -447,23 +380,27 @@ def send_security_alert(email: str, kind: str, language: Language = "ar", detail
     """Tell someone their account changed. Best effort: never blocks the change itself."""
     copy = _ALERT_COPY[kind].get(language) or _ALERT_COPY[kind]["en"]
     closing = (
-        f"إن لم تكن أنت، راسلنا فورًا على {settings.support_email}."
+        f"إذا لم تتعرّف على هذا النشاط، راسلنا فورًا على {settings.support_email}."
         if language == "ar"
-        else f"If this wasn't you, write to {settings.support_email} straight away."
+        else f"If you did not make this change or sign in, contact {settings.support_email} immediately."
     )
-    # Some alerts put the detail inside their sentence; the rest list it on its own line.
-    if "{detail}" in copy["line"]:
-        lines = [copy["line"].format(detail=detail or ""), closing]
-    else:
-        lines = [copy["line"]] + ([detail] if detail else []) + [closing]
-    footer = _footer(language)
-    send(
-        OutgoingEmail(
-            to=email,
-            subject=copy["subject"],
-            body=_plain(copy["title"], lines, footer),
-            html=_layout(language, copy["title"], lines, footer=footer),
-        )
+    lines = [copy["line"].format(detail=detail or "")]
+    if kind == "new_sign_in":
+        # Avoid forwarding raw request headers or IP addresses in email.
+        lines.append(utcnow().strftime("%Y-%m-%d %H:%M UTC"))
+        if detail == "GitHub linked":
+            lines.append("رُبط حساب GitHub." if language == "ar" else "GitHub account linked.")
+        elif detail == "GitHub":
+            lines.append("GitHub")
+    lines.append(closing)
+    action = "راجع إعدادات الأمان" if language == "ar" else "Review security settings"
+    _send_notice(
+        email,
+        language,
+        copy["subject"],
+        copy["title"],
+        lines,
+        (action, settings.frontend_url.rstrip("/") + "/settings/security"),
     )
 
 
@@ -488,35 +425,11 @@ def reason_label(reason: str, language: Language) -> str:
 
 
 def _quoted(text: str | None, fallback: str) -> str:
-    """User-written text, escaped so it can never turn into markup or a link in the email."""
-    return f"«{html.escape(text)}»" if text else fallback
-
-
-def _post_url(post_id: int | None) -> str | None:
-    return f"{settings.frontend_url.rstrip('/')}/posts/{post_id}" if post_id else None
+    return f"«{text}»" if text else fallback
 
 
 def _guidelines_url(language: Language) -> str:
     return f"https://wiki.arabdev.site/{'ar' if language == 'ar' else 'en'}/#community-guidelines"
-
-
-def _send_notice(
-    to: str,
-    language: Language,
-    subject: str,
-    title: str,
-    lines: list[str],
-    button: tuple[str, str] | None = None,
-) -> None:
-    footer = _footer(language)
-    send(
-        OutgoingEmail(
-            to=to,
-            subject=subject,
-            body=_plain(title, lines, footer, link=button[1] if button else None),
-            html=_layout(language, title, lines, footer=footer, button=button),
-        )
-    )
 
 
 def send_report_received(to: str, language: Language, post_title: str | None, reason: str, *, hidden: bool) -> None:
@@ -527,9 +440,9 @@ def send_report_received(to: str, language: Language, post_title: str | None, re
     if ar:
         title = "أُبلغ عن أحد منشوراتك"
         lines = [
-            f"أبلغ أحد أعضاء المجتمع عن {name} بسبب: <strong>{label}</strong>.",
-            "سيراجع فريق ArabDev المنشور خلال أيام قليلة ويخبرك بالنتيجة بالبريد. لا تحتاج إلى فعل أي شيء الآن.",
-            "لا نخبر أحدًا أبدًا بهوية من أبلغ، ولا يعرف المبلِّغ عن حسابك شيئًا سوى النتيجة.",
+            f"تلقّينا بلاغًا عن {name} بسبب {label}.",
+            "سيراجع فريق ArabDev المنشور ويخبرك بالنتيجة بالبريد. لا تحتاج إلى فعل أي شيء الآن.",
+            "نحجب عنك هوية المبلّغ، ونبلغه بنتيجة المراجعة فقط.",
         ]
         if hidden:
             lines.insert(
@@ -540,9 +453,9 @@ def send_report_received(to: str, language: Language, post_title: str | None, re
     else:
         title = "One of your posts was reported"
         lines = [
-            f"A member of the community reported {name} for: <strong>{label}</strong>.",
-            "The ArabDev team will review it within a few days and email you the outcome. You don't need to do anything now.",
-            "We never tell anyone who made a report, and the person who reported only hears the outcome.",
+            f"A member reported {name}. The reason given was “{label}”.",
+            "The ArabDev team will review it and email you the outcome. You don't need to do anything now.",
+            "The moderation team keeps the reporter’s identity private and shares only the outcome with them.",
         ]
         if hidden:
             lines.insert(
@@ -572,7 +485,8 @@ def send_post_hidden(to: str, language: Language, post_title: str | None) -> Non
             "We'll email you the decision. If nothing is wrong with it, everyone will see it again.",
         ]
         subject = "One of your ArabDev posts is hidden for now"
-    _send_notice(to, language, subject, title, lines)
+    action = "إرشادات المجتمع" if ar else "Community guidelines"
+    _send_notice(to, language, subject, title, lines, (action, _guidelines_url(language)))
 
 
 def send_report_to_moderators(
@@ -593,20 +507,19 @@ def send_report_to_moderators(
     review = f"{settings.frontend_url.rstrip('/')}/admin/reports?report={report_id}"
     status_en = "hidden until reviewed" if hidden else "still visible"
     status_ar = "مخفي حتى المراجعة" if hidden else "ما زال ظاهرًا"
-    post_url = _post_url(post_id)
+    post_url = f"{settings.frontend_url.rstrip('/')}/posts/{post_id}"
     lines = [
-        f"<strong>Reason / السبب:</strong> {reason_label(reason, 'en')} — {reason_label(reason, 'ar')}",
-        f"<strong>Details / التفاصيل:</strong> {_quoted(details, '—')}",
-        f"<strong>Post / المنشور:</strong> {_quoted(post_title, '(untitled / بلا عنوان)')} — {html.escape(post_excerpt)}",
-        f"<strong>Author / الكاتب:</strong> @{html.escape(author)} · "
-        f"<strong>Reported by / المبلِّغ:</strong> @{html.escape(reporter)}",
-        f"<strong>Open reports on this post / البلاغات المفتوحة:</strong> {open_reports} ({status_en} / {status_ar})",
-        f'<a href="{post_url}">{post_url}</a>',
+        f"Reason / السبب: {reason_label(reason, 'en')} — {reason_label(reason, 'ar')}",
+        f"Details / التفاصيل: {_quoted(details, '—')}",
+        f"Post / المنشور: {_quoted(post_title, '(untitled / بلا عنوان)')} — {post_excerpt}",
+        f"Author / الكاتب: @{author} · Reported by / المبلِّغ: @{reporter}",
+        f"Open reports on this post / البلاغات المفتوحة: {open_reports} ({status_en} / {status_ar})",
+        ("View post / عرض المنشور", post_url),
     ]
     _send_notice(
         to,
         "en",
-        f"[Report #{report_id}] {reason_label(reason, 'en')} — @{author}",
+        f"[Report #{report_id}] {reason_label(reason, 'en')}",
         "New report / بلاغ جديد",
         lines,
         ("Review the report / راجع البلاغ", review),
@@ -639,12 +552,12 @@ def send_decision_to_author(
                 lines.append(f"بعد المراجعة حذف فريق ArabDev {name} لأنه يخالف إرشادات المجتمع.")
             if restricted_until:
                 lines.append(
-                    f"لن يتمكن حسابك من النشر أو التعليق أو إعادة النشر حتى <strong>{restricted_until}</strong>. وما زلت تستطيع القراءة وتسجيل الدخول."
+                    f"لن يتمكن حسابك من النشر أو التعليق أو إعادة النشر حتى {restricted_until}. وما زلت تستطيع القراءة وتسجيل الدخول."
                 )
             if suspended:
                 lines.append("أُوقف حسابك، فلم يعد بإمكانك تسجيل الدخول، ولم تعد منشوراتك ظاهرة.")
         if note:
-            lines.append(f"<strong>ملاحظة الفريق:</strong> {html.escape(note)}")
+            lines.append(f"ملاحظة الفريق: {note}")
         lines.append(f"إن رأيت أن القرار خاطئ فراسلنا على {settings.support_email} وسنراجعه مجددًا.")
         subject = "نتيجة مراجعة البلاغ في ArabDev"
         button = ("إرشادات المجتمع", _guidelines_url(language))
@@ -662,14 +575,12 @@ def send_decision_to_author(
                 )
             if restricted_until:
                 lines.append(
-                    f"Your account can't post, comment or repost until <strong>{restricted_until}</strong>. You can still read and sign in."
+                    f"Your account can't post, comment or repost until {restricted_until}. You can still read and sign in."
                 )
             if suspended:
-                lines.append(
-                    "Your account has been suspended: you can no longer sign in, and your posts are no longer shown."
-                )
+                lines.append("Your account has been suspended. You can no longer sign in, and your posts are hidden.")
         if note:
-            lines.append(f"<strong>Note from the team:</strong> {html.escape(note)}")
+            lines.append(f"Note from the team: {note}")
         lines.append(f"If you think this is a mistake, write to {settings.support_email} and we will look at it again.")
         subject = "The outcome of the report on ArabDev"
         button = ("Community guidelines", _guidelines_url(language))
@@ -700,4 +611,5 @@ def send_decision_to_reporter(to: str, language: Language, post_title: str | Non
             "The author was not told who you are. Reports like yours keep the community safe.",
         ]
         subject = "We reviewed your report on ArabDev"
-    _send_notice(to, language, subject, title, lines)
+    action = "إرشادات المجتمع" if ar else "Community guidelines"
+    _send_notice(to, language, subject, title, lines, (action, _guidelines_url(language)))

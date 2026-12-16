@@ -71,8 +71,9 @@ Pagination = Annotated[PageParams, Depends(page_params)]
         Depends(turnstile_service.guard("human_check")),
     ],
 )
-def human_check(user: CurrentUser) -> HumanPassOut:
-    token, expires_in = human_check_service.issue(user)
+def human_check(user: CurrentUser, family: SessionFamily, response: Response) -> HumanPassOut:
+    response.headers["Cache-Control"] = "no-store"
+    token, expires_in = human_check_service.issue(user, family)
     return HumanPassOut(token=token, expires_in=expires_in)
 
 
@@ -161,7 +162,7 @@ def verify_password(
 
 # ------------------------------------------------------------ two-factor sign-in
 
-_two_factor_limit = [Depends(rate_limit("two_factor", limit=10, window=900))]
+_two_factor_limit = [RequireHuman, Depends(rate_limit("two_factor", limit=10, window=900))]
 
 
 @router.post(
@@ -255,13 +256,19 @@ def sessions(db: DbSession, user: CurrentUser, family: SessionFamily) -> list[Se
     "/me/sessions/{session_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Sign one browser out",
+    dependencies=[RequireHuman],
 )
 def end_session(session_id: int, db: DbSession, user: CurrentUser) -> Response:
     auth_service.revoke_session(db, user, session_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@router.post("/me/sessions/revoke-others", response_model=MessageOut, summary="Sign out everywhere else")
+@router.post(
+    "/me/sessions/revoke-others",
+    response_model=MessageOut,
+    summary="Sign out everywhere else",
+    dependencies=[RequireHuman],
+)
 def end_other_sessions(db: DbSession, user: CurrentUser, family: SessionFamily) -> MessageOut:
     ended = auth_service.revoke_other_sessions(db, user, family)
     return MessageOut(detail=f"Signed out of {ended} other session(s).")
@@ -270,7 +277,7 @@ def end_other_sessions(db: DbSession, user: CurrentUser, family: SessionFamily) 
 @router.get(
     "/me/export",
     summary="Download everything this account holds, as JSON",
-    dependencies=[Depends(rate_limit("export", limit=5, window=3600))],
+    dependencies=[RequireHuman, Depends(rate_limit("export", limit=5, window=3600))],
 )
 def export_account(db: DbSession, user: CurrentUser) -> Response:
     data = user_service.export_account(db, user)
@@ -295,12 +302,19 @@ def get_settings(db: DbSession, user: CurrentUser) -> SettingsOut:
     return presenters.me_out(db, user).settings
 
 
-@router.patch("/me/settings", response_model=SettingsOut, summary="Update settings (partial)")
+@router.patch(
+    "/me/settings", response_model=SettingsOut, summary="Update settings (partial)", dependencies=[RequireHuman]
+)
 def update_settings(data: SettingsUpdate, db: DbSession, user: CurrentUser) -> SettingsOut:
     return presenters.me_out(db, user_service.update_settings(db, user, data)).settings
 
 
-@router.post("/me/onboarding/complete", response_model=MeOut, summary="Mark first-run onboarding as done")
+@router.post(
+    "/me/onboarding/complete",
+    response_model=MeOut,
+    summary="Mark first-run onboarding as done",
+    dependencies=[RequireHuman],
+)
 def complete_onboarding(db: DbSession, user: CurrentUser) -> MeOut:
     return presenters.me_out(db, user_service.complete_onboarding(db, user))
 
@@ -325,7 +339,7 @@ def remove_avatar(db: DbSession, user: CurrentUser) -> MeOut:
     "/me",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Permanently delete the account",
-    dependencies=[Depends(rate_limit("password_check", limit=10, window=900))],
+    dependencies=[RequireHuman, Depends(rate_limit("password_check", limit=10, window=900))],
 )
 def delete_account(data: AccountDelete, db: DbSession, user: CurrentUser) -> Response:
     user_service.delete_account(db, user, data.password)

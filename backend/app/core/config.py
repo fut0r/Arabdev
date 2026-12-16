@@ -82,7 +82,7 @@ class Settings(BaseSettings):
     # Sender of outgoing mail. Replies go to support, since nobody reads noreply@.
     mail_from: str = "ArabDev <noreply@arabdev.site>"
 
-    # SMTP. Without a host, mail is logged instead of sent (see services/email_service.py).
+    # SMTP delivery status is logged without addresses or message contents.
     smtp_host: str | None = None
     smtp_port: int = 587
     smtp_username: str | None = None
@@ -95,12 +95,11 @@ class Settings(BaseSettings):
     verification_code_ttl_minutes: int = 10
     verification_max_attempts: int = 5
     verification_resend_seconds: int = 60
-    # Leave unset to follow the mail setup: on in development, and in production only once
-    # SMTP is configured, so a missing mail provider cannot lock everyone out.
+    # Local/test override only. A production outage cannot silently remove verification.
     email_codes_enabled: bool | None = None
 
     # Refuse new passwords found in public breaches (services/password_check.py). Only five
-    # characters of the password's hash leave the server.
+    # characters of the password's hash leave the server. Always on in production.
     pwned_passwords_enabled: bool = True
 
     # Tell Bing, Yandex and the other IndexNow engines when a post is published, edited or
@@ -110,12 +109,9 @@ class Settings(BaseSettings):
     # Cloudflare Turnstile. Both keys must be present for the checks to run.
     turnstile_site_key: str | None = None
     turnstile_secret_key: str | None = None
-    # Explicit acknowledgement that bot checks are off; silences the production warning below.
-    # Never set it just to quiet the log on the live site.
-    turnstile_disabled: bool = False
     turnstile_verify_url: str = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
     turnstile_timeout_seconds: float = 8.0
-    # Refuse a token whose Turnstile hostname is not one of these (empty: accept any).
+    # Exact hostnames. In production the fallback is the public frontend hostname.
     turnstile_hostnames: Annotated[list[str], NoDecode] = []
 
     # Moderation. These usernames can review reports, on top of accounts marked admin in the
@@ -242,7 +238,13 @@ class Settings(BaseSettings):
 
     @property
     def turnstile_configured(self) -> bool:
-        return bool(self.turnstile_site_key and self.turnstile_secret_key)
+        keys = (self.turnstile_site_key, self.turnstile_secret_key)
+        if not all(key and key.strip() for key in keys):
+            return False
+        # Cloudflare's public dummy keys are for local testing only.
+        return self.environment != "production" or not any(
+            key and key.startswith(("1x00000000", "2x00000000", "3x00000000")) for key in keys
+        )
 
     @property
     def indexnow_active(self) -> bool:
@@ -253,9 +255,11 @@ class Settings(BaseSettings):
     @property
     def email_codes_required(self) -> bool:
         """Whether sign-in, sign-up and account changes ask for an emailed code."""
+        if self.environment == "production":
+            return True
         if self.email_codes_enabled is not None:
             return self.email_codes_enabled
-        return self.smtp_configured or self.environment == "development"
+        return self.smtp_configured
 
     @property
     def migration_url(self) -> str:

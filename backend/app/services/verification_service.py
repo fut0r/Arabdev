@@ -126,7 +126,13 @@ def start(
 
 
 def load(db: Session, challenge_id: str) -> VerificationCode:
-    record = db.scalar(select(VerificationCode).where(VerificationCode.challenge_id == challenge_id))
+    # Serialize resends and consumption of a single challenge on PostgreSQL.
+    record = db.scalar(
+        select(VerificationCode)
+        .where(VerificationCode.challenge_id == challenge_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     if record is None:
         raise UnprocessableEntity(
             "This confirmation is no longer valid. Please start again.", "code_challenge_invalid", field="code"

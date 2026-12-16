@@ -10,7 +10,7 @@ from app.core.errors import Unauthorized
 from app.core.rate_limit import client_ip, rate_limit
 from app.core.security import verify_password
 from app.schemas.auth import AuthResultOut
-from app.services import auth_service, github_service, two_factor_service
+from app.services import auth_service, github_service, turnstile_service, two_factor_service
 
 router = APIRouter(
     prefix="/auth/github",
@@ -30,7 +30,7 @@ class Complete(BaseModel):
     state: str = Field(min_length=20, max_length=200)
 
 
-@router.post("/start")
+@router.post("/start", dependencies=[Depends(turnstile_service.guard("github_start"))])
 def start(data: Start, viewer: OptionalUser, response: Response):
     if data.link and (not viewer or not data.password or not verify_password(data.password, viewer.hashed_password)):
         raise Unauthorized("Confirm your password to link GitHub", "credentials_invalid")

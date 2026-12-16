@@ -1,7 +1,6 @@
 """Opt-in weekly reading list. Claim before sending; never duplicate an uncertain delivery."""
 
 from datetime import timedelta
-from html import escape
 from time import monotonic
 from urllib.parse import quote
 
@@ -82,21 +81,11 @@ def deliver_weekly(db: Session, *, limit: int = 5, time_budget: float = 10) -> d
             db.commit()
             continue
         language = db.get(UserSettings, user.id).language
-        title = "قراءتك الأسبوعية من ArabDev" if language == "ar" else "Your weekly ArabDev reading list"
         url = settings.frontend_url.rstrip("/")
         unsubscribe_url = f"{url}{settings.api_v1_prefix}/digest/unsubscribe?token={quote(unsubscribe_token(user))}"
-        lines = [f"{post.title or post.excerpt[:80]}\n{url}/posts/{post.id}" for post in posts]
-        body = title + "\n\n" + "\n\n".join(lines) + "\n\nUnsubscribe / إلغاء الاشتراك: " + unsubscribe_url
-        links = "".join(f'<li><a href="{url}/posts/{p.id}">{escape(p.title or p.excerpt[:80])}</a></li>' for p in posts)
-        direction = "rtl" if language == "ar" else "ltr"
-        html = (
-            f'<html lang="{language}" dir="{direction}"><body><h1>{title}</h1><ul>{links}</ul>'
-            f'<a href="{escape(unsubscribe_url)}">Unsubscribe / إلغاء الاشتراك</a></body></html>'
-        )
+        articles = [(post.title or post.excerpt[:80], f"{url}/posts/{post.id}") for post in posts]
         try:
-            delivered = email_service.send(
-                email_service.OutgoingEmail(to=user.email, subject=title, body=body, html=html)
-            )
+            delivered = email_service.send_digest(user.email, language, articles, unsubscribe_url)
         except Exception:  # delivery may have succeeded remotely; do not retry automatically
             delivered = False
         delivery.status = "sent" if delivered else "failed"

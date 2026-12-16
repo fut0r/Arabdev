@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from urllib.parse import quote, urlencode
 
 import segno
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core import crypto
@@ -182,18 +182,26 @@ def enable(db: Session, user: User, code: str) -> list[str]:
 
 
 def check_code(db: Session, user: User, code: str) -> str | None:
-    """Which kind of code matched: "app", "recovery", or None. Commits what it uses up."""
+    """Claim a code in the same transaction as the challenge or settings update."""
     if not is_enabled(user):
         return None
     secret = _secret_of(user)
     if secret is not None:
         step = _matching_step(secret, code)
-        if step is not None and (user.totp_last_step is None or step > user.totp_last_step):
-            user.totp_last_step = step
-            db.commit()
-            return "app"
+        if step is not None:
+            claimed = db.execute(
+                update(User)
+                .where(
+                    User.id == user.id,
+                    User.totp_secret == user.totp_secret,
+                    User.totp_enabled_at.is_not(None),
+                    or_(User.totp_last_step.is_(None), User.totp_last_step < step),
+                )
+                .values(totp_last_step=step)
+            )
+            if claimed.rowcount:
+                return "app"
     if any(character.isalpha() for character in code) and _use_recovery_code(db, user, code):
-        db.commit()
         return "recovery"
     return None
 

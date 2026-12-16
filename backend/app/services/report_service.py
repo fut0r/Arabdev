@@ -69,7 +69,7 @@ def _safely(action: str, send) -> None:
     try:
         send()
     except Exception:  # pragma: no cover - depends on the mail provider
-        logger.warning("Could not send the %s email", action, exc_info=True)
+        logger.warning("Could not send the %s email", action)
 
 
 # ---------------------------------------------------------------- reporting

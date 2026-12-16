@@ -204,12 +204,14 @@ def test_digest_is_opt_in_idempotent_and_unsubscribe_requires_post(client, make_
     monkeypatch.setattr(settings, "weekly_digest_enabled", True)
     monkeypatch.setattr(settings, "smtp_host", "test.invalid")
     delivered = []
-    monkeypatch.setattr(email_service, "send", lambda message: delivered.append(message) or True)
+    monkeypatch.setattr(email_service, "_deliver", delivered.append)
     assert digest_service.deliver_weekly(db, time_budget=0)["processed"] == 0
     assert digest_service.deliver_weekly(db)["sent"] == 1
     assert digest_service.deliver_weekly(db)["sent"] == 0
     assert delivered[0].to == reader.email
-    token = digest_service.unsubscribe_token(db.get(User, reader.id))
+    assert "Useful article" in delivered[0].body
+    token = delivered[0].body.split("/digest/unsubscribe?token=")[1].split()[0]
+    assert f"/digest/unsubscribe?token={token}" in delivered[0].html
     assert client.get(f"{API}/digest/unsubscribe", params={"token": token}).status_code == 200
     db.expire_all()
     assert db.get(UserSettings, reader.id).email_weekly_digest is True
