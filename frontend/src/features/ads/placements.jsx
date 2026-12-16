@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
 import { createPortal } from 'react-dom';
 
-import { useMediaQuery } from '@/hooks';
 import { GoogleAd } from './GoogleAd';
 
 // These are ArabDev's editorial thresholds. Count what visitors actually
@@ -57,10 +56,4 @@ export function ArticleAd({ post }) {
     return null;
   }
   return <GoogleAd key={post.id} unit="display" className="u-px-16 u-sm-px-24" />;
-}
-
-export function HomepageAd({ kind }) {
-  const wide = useMediaQuery('(min-width: 800px)');
-  if (kind === 'banner' && !wide) return null;
-  return <GoogleAd key={kind} unit={kind} />;
 }

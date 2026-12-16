@@ -19,12 +19,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { SITE_URL, SOURCE_URL, HELLO_EMAIL, SUPPORT_EMAIL } from '../src/siteLinks.js';
+import { team } from '../src/features/home/team.js';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
-const SITE_URL = 'https://arabdev.site';
 const SITE_NAME = 'ArabDev';
-const SUPPORT_EMAIL = 'support@arabdev.site';
-const HELLO_EMAIL = 'hi@arabdev.site';
 const OPEN = '<!--prerender-->';
 const CLOSE = '<!--/prerender-->';
 
@@ -60,20 +60,27 @@ function home(t) {
       link('/about', t.nav.about),
       link('/contact', t.nav.contact),
     ].join(' · ')}</p>`,
-    h2(h.latestTitle),
-    `<p>${link('/explore?sort=latest', h.latestAll)}</p>`,
-    h2(t.bidi.title),
-    p(t.bidi.summary),
-    `<p>${link('/tools/bidi', t.bidi.open)}</p>`,
-    h2(h.featuresTitle),
-    p(h.featuresSub),
-    list([1, 2, 3, 4, 5, 6].map((n) => pair(h[`f${n}Title`], h[`f${n}Body`]))),
-    h2(h.openTitle),
-    p(h.openBody),
-    h2(h.privacyTitle),
-    p(h.privacyBody),
-    h2(h.finalTitle),
-    p(h.finalBody),
+    h2(h.aboutTitle),
+    ...h.aboutText.map(p),
+    h2(h.teamTitle),
+    ...team.map((member) => {
+      const { name, role, description } = h.team[member.id];
+      const contacts = [
+        member.profile && link(member.profile, h.profile),
+        member.website && link(member.website, h.website),
+        member.github && link(member.github, h.github),
+        mail(member.email),
+      ].filter(Boolean);
+      return `<section><h3>${esc(name)} <bdi dir="ltr">(${esc(member.alias)})</bdi></h3>${p(role)}${p(description)}<p>${contacts.join(' · ')}</p></section>`;
+    }),
+    h2(h.sourceTitle),
+    p(h.sourceBody),
+    `<p>${[
+      link(SOURCE_URL, h.sourceLink),
+      link(SOURCE_URL + '/issues', t.footer.report),
+      link(SOURCE_URL + '/blob/main/CONTRIBUTING.md', t.footer.contribute),
+      link(SOURCE_URL + '/blob/main/LICENSE', h.license),
+    ].join(' · ')}</p>`,
     `<p>${esc(t.contact.supportTitle)}: ${mail(SUPPORT_EMAIL)} · ${esc(t.contact.helloTitle)}: ${mail(HELLO_EMAIL)}</p>`,
   ].join('');
 }

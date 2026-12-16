@@ -107,7 +107,7 @@
     font-size: 1.025rem;
   }
 }
-:is(.landing-posts, .home-feed) [role='feed'] {
+.home-feed [role='feed'] {
   display: grid;
   gap: 12px;
   grid-template-columns: minmax(0, 1fr);
@@ -116,7 +116,7 @@
 .home-feed [role='feed'] + .ad-divider {
   display: none;
 }
-:is(.landing-posts, .home-feed) .post-card,
+.home-feed .post-card,
 .home-feed > [role='status'],
 .home-feed > [role='alert'] {
   background: var(--ad-paper);

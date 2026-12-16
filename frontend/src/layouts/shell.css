@@ -362,27 +362,22 @@
 }
 
 /* Dashboard and contextual columns */
-.workspace,
-.landing-columns {
+.workspace {
   display: grid;
   grid-template-columns: var(--shell-side) minmax(0, 1fr) var(--shell-context);
   gap: var(--shell-gap);
   align-items: start;
-}
-.workspace {
   min-height: calc(100svh - var(--shell-header));
   padding-block: var(--shell-gap) 36px;
 }
 .workspace-wide {
   grid-template-columns: var(--shell-side) minmax(0, 1fr);
 }
-.workspace > *,
-.landing-columns > * {
+.workspace > * {
   min-width: 0;
 }
 .shell-sidebar,
-.shell-context,
-.landing-side {
+.shell-context {
   display: grid;
   gap: 14px;
   position: sticky;
@@ -393,15 +388,12 @@
   padding-bottom: 3px;
 }
 .shell-sidebar > *,
-.shell-context > *,
-.landing-side > * {
+.shell-context > * {
   min-width: 0;
 }
 .sidebar-panel,
 .feed-composer,
 .feed-tabs,
-.site-guide,
-.landing-posts > .panel-heading,
 .auth-form {
   border: 1px solid var(--ad-border);
   border-radius: 5px;
@@ -420,10 +412,7 @@
   gap: 4px 8px;
   border-bottom: 1px solid var(--ad-border);
 }
-.panel-heading h2,
-.site-guide h2,
-.publish-invitation h2,
-.topic-directory h2 {
+.panel-heading h2 {
   font-family: var(--ad-font-heading);
   color: var(--ad-text);
   font-size: 1rem;
@@ -519,7 +508,7 @@
   margin-bottom: 10px;
 }
 
-/* Public introduction, topic directory and editorial feed */
+/* Public introduction and shared topic links */
 .guest-welcome {
   background: var(--ad-paper);
   border-bottom: 1px solid var(--ad-border);
@@ -543,10 +532,7 @@
   line-height: 1.8;
   max-width: 57ch;
 }
-.welcome-intro small,
-.topic-directory p,
-.site-guide p,
-.publish-invitation p {
+.welcome-intro small {
   color: var(--ad-muted);
 }
 .welcome-intro small {
@@ -555,8 +541,7 @@
   margin-top: 12px;
 }
 .welcome-actions,
-.topic-list,
-.discover-links {
+.topic-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -583,29 +568,6 @@
   background: var(--ad-paper);
   border-radius: 1.6% 1.6% 0 0;
 }
-.topic-directory {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  padding-block: 0 var(--shell-gap);
-  border-bottom: 1px solid var(--ad-border);
-  scroll-margin-top: calc(var(--shell-header) + 12px);
-}
-.topic-directory h2 {
-  margin: 0;
-}
-.topic-directory .topic-list,
-.topic-directory > [role='status'] {
-  flex-basis: 100%;
-  min-height: 36px;
-  margin-block: 0;
-}
-.topic-directory .discover-links {
-  margin-inline-start: auto;
-}
-
 .topic-list {
   list-style: none;
   margin: 0;
@@ -639,65 +601,12 @@
   font-size: 0.8125rem;
   font-weight: 500;
 }
-.discover-links {
-  column-gap: 20px;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.discover-links a {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-}
-.landing-body {
-  display: grid;
-  gap: var(--shell-gap);
-  padding-block: var(--shell-gap);
-  grid-template-columns: minmax(0, 1fr);
-}
-.landing-columns {
-  grid-template-columns: minmax(0, 1fr) minmax(310px, 30%);
-}
-.landing-posts > .panel-heading {
-  margin-bottom: 10px;
-}
-.site-guide {
-  padding: 20px;
-}
-.site-guide p {
-  font-size: 0.9375rem;
-  margin: 4px 0 12px;
-}
-.guide-sections {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 24px;
-}
-.guide-sections details {
-  border-top: 1px solid var(--ad-border);
-}
-.guide-sections summary {
-  cursor: pointer;
-  font-weight: 700;
-  padding-block: 10px;
-}
-.guide-sections summary:hover {
-  color: var(--ad-link);
-}
-.publish-invitation,
 .auth-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-}
-.publish-invitation {
-  padding-block: 10px;
-}
-.publish-invitation p {
-  margin: 4px 0 0;
-  font-size: 0.9375rem;
 }
 .shell-footer {
   margin-top: auto;
@@ -784,7 +693,6 @@
     padding: 0;
   }
   .workspace,
-  .landing-columns,
   .guest-welcome .shell-width {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -799,15 +707,8 @@
   .platform-preview {
     max-width: 500px;
   }
-  .topic-directory .discover-links {
-    margin-inline-start: 0;
-  }
   .topic-list {
     gap: 6px;
-  }
-  .landing-side {
-    position: static;
-    max-height: none;
   }
   .mobile-navigation {
     display: flex;
@@ -863,8 +764,7 @@
     justify-content: center;
     text-align: center;
   }
-  .workspace,
-  .landing-body {
+  .workspace {
     padding-block: 10px;
   }
   .feed-composer {
@@ -873,15 +773,6 @@
   }
   .feed-composer > :last-child {
     display: none;
-  }
-  .guide-sections {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .site-guide {
-    padding: 14px;
-  }
-  .discover-links {
-    column-gap: 12px;
   }
   .topic-list a {
     padding: 4px 7px;

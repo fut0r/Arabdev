@@ -119,7 +119,6 @@
   },
   "home": {
     "metaTitle": "Technical posts by Arabic-speaking developers",
-    "eyebrow": "For Arabic-speaking developers",
     "title": "A place for developers who write in Arabic.",
     "lead": "Share a project, write about a problem you solved and follow developers working on topics you care about.",
     "note": "Anyone can read. You only need an account to post, comment or follow.",
@@ -127,30 +126,43 @@
     "openApp": "Go to your feed",
     "browse": "Browse posts",
     "latestTitle": "Latest posts",
-    "latestAll": "See all",
-    "featuresTitle": "Writing and reading on ArabDev",
-    "featuresSub": "Find out how the editor, feeds and account settings work.",
-    "f1Title": "Writing a technical article",
-    "f1Body": "Include code, tables and quotes. Preview the article before publishing or save it as a draft.",
-    "f2Title": "Three feeds",
-    "f2Body": "For you mixes the people you follow with the topics you picked. Following and Latest are newest first.",
-    "f3Title": "Tags",
-    "f3Body": "Tags group posts by topic. Every tag has its own page, and an RSS feed if you prefer a reader.",
-    "f4Title": "Comments and mentions",
-    "f4Body": "Reply to a comment, mention someone with @, and turn off the notifications you don't want.",
-    "f5Title": "Account security",
-    "f5Body": "Sign in with an authenticator app, get an email when something changes on your account, and block people.",
-    "f6Title": "Light and dark",
-    "f6Body": "It follows your device by default. You can pick one yourself in settings.",
-    "openTitle": "Open source",
-    "openBody": "All the code is on GitHub under the GPL v3. You can read it, run your own copy or send a pull request.",
-    "openLink": "View the code on GitHub",
-    "privacyTitle": "Data and privacy",
-    "privacyBody": "Find out how we use account data, what other readers see and how to request a copy of your data.",
-    "privacyLink": "Read the privacy policy",
-    "finalTitle": "What are you working on?",
-    "finalBody": "Create an account to share a project or ask a question.",
-    "footerAbout": "Open source under the GNU GPL v3"
+    "aboutTitle": "What is ArabDev?",
+    "aboutText": [
+      "ArabDev is an open-source community for Arabic-speaking developers. We write about programming, share our projects and discuss the technical problems we run into.",
+      "You can publish articles, ask questions and follow developers and topics that interest you. Write in Arabic or English and include code samples, tables and images in your posts.",
+      "We built ArabDev to make it easier to find technical writing in Arabic and share what you’ve learned."
+    ],
+    "more": "More about ArabDev",
+    "statsTitle": "The ArabDev community",
+    "developers": "Developers",
+    "posts": "Public posts",
+    "questions": "Questions",
+    "teamTitle": "Meet the team",
+    "team": {
+      "zyad": {
+        "name": "Zyad Mohamed",
+        "role": "Founder & Lead Developer",
+        "description": "Founded ArabDev, develops and maintains the platform, and sets its technical direction."
+      },
+      "malek": {
+        "name": "Malek",
+        "role": "Designer",
+        "description": "Designs the interface and visual identity of ArabDev and helps improve the experience of using it."
+      },
+      "sobihi": {
+        "name": "Sobihi",
+        "role": "Application Security",
+        "description": "Reviews security measures, helps identify vulnerabilities and works to make the application more secure."
+      }
+    },
+    "website": "Personal website",
+    "profile": "ArabDev profile",
+    "email": "Email",
+    "github": "GitHub",
+    "sourceTitle": "ArabDev is open source",
+    "sourceBody": "ArabDev’s source code is available on GitHub under the GNU GPL version 3 or later. You can explore how the platform works, suggest improvements, report bugs and contribute changes.",
+    "sourceLink": "Source code on GitHub",
+    "license": "License"
   },
   "about": {
     "metaTitle": "About",

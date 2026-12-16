@@ -1,56 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { communityApi } from '@/api/community';
-import { errorMessage } from '@/api/errors';
-import { TagLinks, usePopularTags } from '@/features/discovery/PopularTags';
-import { postsApi } from '@/api/posts';
-import { queryKeys } from '@/api/queryKeys';
-import { docUrls, newTab } from '@/components/DocLinks';
-import { EmptyState } from '@/components/EmptyState';
-import { PostListSkeleton } from '@/components/LoadingState';
-import { SiteFooter } from '@/layouts/SiteFooter';
-import { ErrorState } from '@/components/common';
-import { hasSubstantialContent, HomepageAd } from '@/features/ads/placements';
+import { newTab } from '@/components/DocLinks';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { PostCard } from '@/features/posts/PostCard';
+import { CommunityStats } from '@/features/home/CommunityStats';
+import { team } from '@/features/home/team';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
+import { useMediaQuery } from '@/hooks';
 import { MobileNavigation } from '@/layouts/MobileNavigation';
 import { Navbar } from '@/layouts/Navbar';
-import { DeveloperSuggestions } from '@/layouts/RightSidebar';
-import { HOME_PATH, SOURCE_URL } from '@/site';
-import { Button } from '@/ui';
-import { Icon } from '@/ui/Icon';
+import { SiteFooter } from '@/layouts/SiteFooter';
+import { HOME_PATH, SITE_URL, SOURCE_URL } from '@/site';
+import { Avatar, Button, Icon } from '@/ui';
 import { useSeo } from '@/utils/seo';
-
-function TopicDirectory() {
-  const { t } = useTranslation();
-  const { data, isPending, isError, error, refetch } = usePopularTags();
-  const topics = data?.filter((tag) => tag.posts_count > 0).slice(0, 10);
-  return (
-    <section id="topics" className="topic-directory" aria-labelledby="topic-heading">
-      <h2 id="topic-heading">{t(topics?.length || isPending || isError ? 'sidebar.popularTags' : 'nav.quickLinks')}</h2>
-      <nav aria-label={t('nav.quickLinks')} className="discover-links">
-        <Link to="/explore?sort=trending&days=7">
-          <Icon name="line-chart" />
-          {t('explore.trending')}
-        </Link>
-        <Link to="/explore?kind=question&unanswered=true">
-          <Icon name="question-circle-o" />
-          {t('community.unanswered')}
-        </Link>
-      </nav>
-      {topics?.length ? (
-        <TagLinks topics={topics} />
-      ) : isError ? (
-        <ErrorState message={errorMessage(error, t)} onRetry={() => void refetch()} />
-      ) : (
-        isPending && <p role="status">{t('common.loading')}</p>
-      )}
-    </section>
-  );
-}
+import './landing.css';
 
 function PlatformPreview() {
   const { language, mode, systemMode } = usePreferences();
@@ -96,88 +59,127 @@ function Welcome() {
   );
 }
 
-function useLandingPosts() {
-  const featured = useQuery({
-    queryKey: ['browse', { sort: 'featured', page: 1 }],
-    queryFn: () => communityApi.browse({ sort: 'featured', page: 1 }),
-    staleTime: 60_000,
-  });
-  const latest = useQuery({
-    queryKey: queryKeys.feed('latest', 1),
-    queryFn: () => postsApi.feed({ tab: 'latest', page: 1 }),
-    staleTime: 60_000,
-    enabled: !featured.data?.items.length,
-  });
-  const hasPicks = Boolean(featured.data?.items.length);
-  const source = hasPicks ? featured : latest;
-  const posts = source.data?.items.slice(0, 6) ?? [];
-  return { hasPicks, posts, latest, featured, eligible: source.isSuccess && hasSubstantialContent(posts) };
-}
-
-function LatestPosts({ hasPicks, posts, latest, featured }) {
-  const { t } = useTranslation();
-  const { user } = useAuth();
-
+function AboutArabDev({ still }) {
+  const { t, i18n } = useTranslation();
   return (
-    <section className="landing-posts" aria-labelledby="latest-title">
-      <div className="panel-heading">
-        <h2 id="latest-title">{t(hasPicks ? 'community.featured' : 'home.latestTitle')}</h2>
-        <Link to={hasPicks ? '/explore?sort=featured' : '/explore'}>{t('home.latestAll')}</Link>
+    <section className="shell-width home-about" aria-labelledby="home-about-heading">
+      <div>
+        <h2 id="home-about-heading">{t('home.aboutTitle')}</h2>
+        {t('home.aboutText', { returnObjects: true }).map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        <Link className="about-more" to="/about">
+          {t('home.more')}
+          <Icon name={i18n.dir() === 'rtl' ? 'chevron-left' : 'chevron-right'} />
+        </Link>
       </div>
-      {posts.length ? (
-        <div role="feed" aria-labelledby="latest-title" aria-busy="false">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
-      ) : latest.isPending || featured.isPending ? (
-        <PostListSkeleton count={2} />
-      ) : latest.isError ? (
-        <ErrorState message={errorMessage(latest.error, t)} onRetry={() => void latest.refetch()} />
-      ) : (
-        <EmptyState
-          title={t('feed.emptyTitle')}
-          icon={<Icon name="file-text-o" />}
-          description={t('feed.emptyBody')}
-          action={{ to: user ? '/create' : '/register', label: t('feed.emptyAction') }}
-        />
-      )}
+      <img
+        src={still ? '/illustrations/developer-still.svg' : '/illustrations/developer.svg'}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
+        width="1920"
+        height="1080"
+      />
     </section>
   );
 }
 
-function SiteGuide() {
+function TeamSection() {
   const { t } = useTranslation();
-  const { language } = usePreferences();
   return (
-    <section className="site-guide" aria-labelledby="guide-heading">
-      <h2 id="guide-heading">{t('home.featuresTitle')}</h2>
-      <p>{t('home.featuresSub')}</p>
-      <div className="guide-sections">
-        {['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].map((key) => (
-          <details key={key}>
-            <summary>{t('home.' + key + 'Title')}</summary>
-            <p>{t('home.' + key + 'Body')}</p>
-          </details>
-        ))}
-        <details>
-          <summary>{t('home.openTitle')}</summary>
-          <p>
-            {t('home.openBody')}{' '}
-            <a href={SOURCE_URL} {...newTab}>
-              {t('home.openLink')}
-            </a>
-          </p>
-        </details>
-        <details>
-          <summary>{t('home.privacyTitle')}</summary>
-          <p>
-            {t('home.privacyBody')}{' '}
-            <a href={docUrls(language).privacy} {...newTab}>
-              {t('home.privacyLink')}
-            </a>
-          </p>
-        </details>
+    <section className="shell-width home-team" aria-labelledby="home-team-heading">
+      <h2 id="home-team-heading">{t('home.teamTitle')}</h2>
+      <ul>
+        {team.map((member) => {
+          const { name, role, description } = t('home.team.' + member.id, { returnObjects: true });
+          return (
+            <li key={member.id}>
+              <Avatar
+                src={window.location.origin === SITE_URL ? member.avatar : undefined}
+                alt=""
+                size={90}
+                aria-hidden="true"
+              >
+                {name
+                  .split(' ')
+                  .map((part) => part[0])
+                  .join('')}
+              </Avatar>
+              <h3>
+                {name} <bdi dir="ltr">({member.alias})</bdi>
+              </h3>
+              <strong>{role}</strong>
+              <p>{description}</p>
+              <div className="team-links">
+                {member.website && (
+                  <a
+                    href={member.website}
+                    {...newTab}
+                    aria-label={name + ' · ' + t('home.website')}
+                    title={t('home.website')}
+                  >
+                    <Icon name="globe" />
+                  </a>
+                )}
+                {member.profile && (
+                  <Link to={member.profile} aria-label={name + ' · ' + t('home.profile')} title={t('home.profile')}>
+                    <Icon name="user" />
+                  </Link>
+                )}
+                {member.github && (
+                  <a
+                    href={member.github}
+                    {...newTab}
+                    aria-label={name + ' · ' + t('home.github')}
+                    title={t('home.github')}
+                  >
+                    <Icon name="github" />
+                  </a>
+                )}
+                <a href={'mailto:' + member.email} aria-label={name + ' · ' + t('home.email')} title={member.email}>
+                  <Icon name="envelope-o" />
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function OpenSourceSection({ still }) {
+  const { t } = useTranslation();
+  return (
+    <section className="home-source" aria-labelledby="home-source-heading">
+      <div className="shell-width">
+        <h2 id="home-source-heading">{t('home.sourceTitle')}</h2>
+        <p>{t('home.sourceBody')}</p>
+        <div className="source-links">
+          <Button variant="outlined" color="inherit" startIcon={<Icon name="github" />} href={SOURCE_URL} {...newTab}>
+            {t('home.sourceLink')}
+          </Button>
+          <a href={SOURCE_URL + '/issues'} {...newTab}>
+            {t('footer.report')}
+          </a>
+          <a href={SOURCE_URL + '/blob/main/CONTRIBUTING.md'} {...newTab}>
+            {t('footer.contribute')}
+          </a>
+          <a href={SOURCE_URL + '/blob/main/LICENSE'} {...newTab}>
+            {t('home.license')}
+          </a>
+        </div>
+        <img
+          src={still ? '/illustrations/stakeholder-still.svg' : '/illustrations/stakeholder.svg'}
+          alt=""
+          width="2048"
+          height="2048"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
       </div>
     </section>
   );
@@ -185,8 +187,9 @@ function SiteGuide() {
 
 export default function LandingPage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
-  const feed = useLandingPosts();
+  const { user, status } = useAuth();
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const still = prefersReducedMotion || status === 'loading' || user?.settings.reduce_motion;
   useSeo({ title: t('home.metaTitle'), description: t('home.lead'), canonical: '/' });
   return (
     <div className="site-shell">
@@ -196,32 +199,10 @@ export default function LandingPage() {
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Welcome />
-        <div className="shell-width landing-body">
-          <TopicDirectory />
-          <div className="landing-columns">
-            <LatestPosts {...feed} />
-            <aside className="landing-side">
-              <section className="site-guide" aria-labelledby="tool-title">
-                <h2 id="tool-title">{t('bidi.title')}</h2>
-                <p>{t('bidi.summary')}</p>
-                <a href="/tools/bidi">{t('bidi.open')}</a>
-              </section>
-              <DeveloperSuggestions />
-              {feed.eligible && <HomepageAd kind="display" />}
-            </aside>
-          </div>
-          <SiteGuide />
-          {feed.eligible && hasSubstantialContent(feed.posts.slice(3)) && <HomepageAd kind="banner" />}
-          <section className="publish-invitation">
-            <div>
-              <h2>{t('home.finalTitle')}</h2>
-              {!user && <p>{t('home.finalBody')}</p>}
-            </div>
-            <Button component={Link} variant="contained" to={user ? '/create' : '/register'}>
-              {t(user ? 'nav.createPost' : 'common.signUp')}
-            </Button>
-          </section>
-        </div>
+        <AboutArabDev still={still} />
+        <CommunityStats />
+        <TeamSection />
+        <OpenSourceSection still={still} />
       </main>
       <SiteFooter />
       <MobileNavigation />
