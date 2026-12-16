@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
 
 test('guest appearance persists, RTL fits mobile, and discovery is public', async ({ page }) => {
   await page.goto('/appearance');
@@ -18,7 +18,7 @@ test('guest appearance persists, RTL fits mobile, and discovery is public', asyn
   await expect(page).toHaveURL('/');
 });
 
-test('draft autosave survives reload and publishes a question with private notes', async ({ page, request }) => {
+async function signIn(page: Page, request: APIRequestContext) {
   const username = `dev${Date.now().toString(36)}`;
   const result = await request.post('http://127.0.0.1:8014/api/v1/auth/register', {
     data: {
@@ -49,6 +49,10 @@ test('draft autosave survives reload and publishes a question with private notes
   await page.waitForURL('**/dashboard');
   const skip = page.getByRole('button', { name: /skip/i });
   if (await skip.count()) await skip.first().click();
+}
+
+test('draft autosave survives reload and publishes a question with private notes', async ({ page, request }) => {
+  await signIn(page, request);
   await page.goto('/create');
   await page.getByRole('combobox', { name: 'All types', exact: true }).click();
   await page.getByRole('option', { name: 'Question', exact: true }).click();
@@ -66,4 +70,28 @@ test('draft autosave survives reload and publishes a question with private notes
   await page.getByLabel('Private note').fill('Only I should see this.');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('rich editor and preview keep table markup and Arabic tags', async ({ page, request }) => {
+  await signIn(page, request);
+  await page.goto('/create');
+  const editor = page.locator('[contenteditable="true"]');
+  await editor.fill('API documentation');
+  await editor.press('End');
+  await editor.press('Enter');
+  await page.getByRole('button', { name: 'Table', exact: true }).click();
+  await page.getByRole('button', { name: 'Insert table', exact: true }).click();
+  await expect(editor.locator('table')).toBeVisible();
+  await expect(editor.locator('th').first()).toBeVisible();
+  const tags = page.getByRole('combobox', { name: 'Tags', exact: true });
+  await tags.fill('واجهات');
+  await tags.press('Enter');
+  await tags.press('Escape');
+  await expect(page.getByRole('button', { name: 'Remove واجهات' })).toBeVisible();
+  const previewTab = page.getByRole('tab', { name: 'Preview', exact: true });
+  if (await previewTab.isVisible()) await previewTab.click();
+  const preview = page.getByRole('article', { name: 'Preview' });
+  await expect(preview.locator('table')).toBeVisible();
+  await expect(preview).toContainText('واجهات');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

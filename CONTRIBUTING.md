@@ -56,8 +56,10 @@ Setup takes about five minutes; the [README](README.md#run-it-locally) has the s
 - `features/<name>/` holds the components and hooks for one feature; `pages/` only puts them
   together for a route.
 - Server data goes through TanStack Query; keys live in `api/queryKeys.ts`.
-- MUI with the project theme (`theme/`). Prefer theme tokens (`text.secondary`, `surface.sunken`)
-  over raw colours so dark mode keeps working.
+- Write views in JSX. Reuse the controls in `ui/` and the CSS properties in `theme/` such as
+  `--ad-muted` and `--ad-sunken`. Check both text directions and colour schemes.
+- Keep Bootstrap and jQuery in the standalone documentation sites. Use the shared `Icon` component
+  for Font Awesome 4.7 and Glyphicons in the app.
 
 ## Checks
 

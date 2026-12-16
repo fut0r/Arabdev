@@ -32,11 +32,11 @@
 
   function setCurrent(id) {
     if (id === current) return;
-    if (current && links[current]) links[current].classList.remove('active');
+    if (current && links[current]) links[current].removeAttribute('aria-current');
     current = id;
     var link = id && links[id];
     if (link) {
-      link.classList.add('active');
+      link.setAttribute('aria-current', 'location');
       // Keep the highlighted entry in view when the list is taller than the window. The nav is
       // sticky (or fixed on phones), so it is the link's offset parent.
       var top = link.offsetTop;

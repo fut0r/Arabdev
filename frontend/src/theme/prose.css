@@ -1,0 +1,113 @@
+.ad-prose {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  min-width: 0;
+}
+.ad-prose :where(p, blockquote, ol, ul, pre, table, hr) {
+  margin-block: 0 1em;
+}
+.ad-prose :where(h2, h3) {
+  margin: 1.5em 0 0.6em;
+  scroll-margin-top: 1rem;
+}
+.ad-prose :where(ol, ul) {
+  padding-inline-start: 1.6em;
+}
+.ad-prose :where(li, td, th) > p:last-child,
+.ad-prose > :last-child {
+  margin-bottom: 0;
+}
+.ad-prose blockquote {
+  border-inline-start: 3px solid var(--ad-accent);
+  padding: 10px 16px;
+  background: var(--ad-sunken);
+}
+.ad-prose hr {
+  border: 0;
+  border-top: 1px solid var(--ad-strong);
+}
+.ad-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ad-prose code,
+.ad-prose pre {
+  font-family: var(--ad-font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.ad-prose :not(pre) > code {
+  background: var(--ad-sunken);
+  font-size: 0.88em;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.ad-prose pre {
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+  padding: 16px;
+  text-align: left;
+  background: #151619;
+  color: #eee;
+  border-radius: 3px;
+}
+.ad-prose [data-copy-code] {
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  background: var(--ad-sunken);
+  border: 1px solid var(--ad-strong);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.ad-prose [data-copy-code]:hover {
+  color: var(--ad-link);
+}
+.ad-prose table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.ad-prose td,
+.ad-prose th {
+  border: 1px solid var(--ad-strong);
+  padding: 7px 12px;
+  min-width: 70px;
+  vertical-align: top;
+  text-align: start;
+}
+.ad-prose th {
+  background: var(--ad-sunken);
+}
+.ad-prose .selectedCell {
+  background: var(--ad-subtle);
+  outline: 1px solid var(--ad-link);
+  outline-offset: -1px;
+}
+.ad-prose .tiptap {
+  min-height: 300px;
+  outline: none;
+}
+.ad-prose .tiptap:focus-visible {
+  box-shadow: 0 2px var(--ad-link);
+}
+.ad-prose .is-editor-empty:first-child::before {
+  color: var(--ad-muted);
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+}
+[role='toolbar'] > * {
+  flex-shrink: 0;
+}
+[role='toolbar'] [aria-pressed='true'] {
+  background: var(--ad-subtle);
+  color: var(--ad-link);
+}

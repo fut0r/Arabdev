@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { getContrastRatio } from '@mui/material/styles';
+import { accentColors, getContrastRatio } from '@/theme/theme';
 import {
   DEFAULT_APPEARANCE,
   normalizeAppearance,
@@ -9,7 +9,7 @@ import {
   APPEARANCE_KEY,
 } from '@/features/preferences/appearance';
 import { PreferencesProvider, usePreferences } from '@/features/preferences/PreferencesProvider';
-import { createAppTheme } from '@/theme/theme';
+import { neutralLight, neutralDark } from '@/theme/colors';
 import { prepareArticle } from '@/features/posts/ArticleReader';
 import '@/i18n';
 vi.mock('@/components/Notifier', () => ({ useNotify: () => vi.fn() }));
@@ -60,11 +60,11 @@ describe('reader preferences', () => {
   it.each(['#FFFFFF', '#000000', '#808080', '#D0152B', '#00FF00', '#FFFF00'])(
     'keeps readable labels for %s',
     (color) => {
-      const theme = createAppTheme('rtl', { ...DEFAULT_APPEARANCE, accent_color: color });
       for (const scheme of ['light', 'dark'] as const) {
-        const palette = theme.colorSchemes[scheme]!.palette;
-        expect(getContrastRatio(palette.primary.main, palette.primary.contrastText)).toBeGreaterThanOrEqual(4.5);
-        expect(getContrastRatio(palette.accent.text, palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+        const { contrast, link } = accentColors(color, scheme === 'dark');
+        const background = scheme === 'dark' ? neutralDark : neutralLight;
+        expect(getContrastRatio(color, contrast)).toBeGreaterThanOrEqual(4.5);
+        expect(getContrastRatio(link, background.paper)).toBeGreaterThanOrEqual(4.5);
       }
     },
   );

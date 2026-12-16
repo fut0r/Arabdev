@@ -79,6 +79,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': { target: apiTarget, changeOrigin: true },
+      '^/(?:(?:u|tags)/[^/]+/)?rss[.]xml(?:[?].*)?$': { target: apiTarget, changeOrigin: true },
       '/media': { target: apiTarget, changeOrigin: true },
     },
   },
@@ -95,7 +96,6 @@ export default defineConfig({
               test: /node_modules[\\/](react|react-dom|scheduler|use-sync-external-store)[\\/]/,
               priority: 3,
             },
-            { name: 'mui', test: /node_modules[\\/]@(mui|emotion)[\\/]/, priority: 2 },
             { name: 'editor', test: /node_modules[\\/](@tiptap|prosemirror-[a-z]+)[\\/]/, priority: 1 },
           ],
         },

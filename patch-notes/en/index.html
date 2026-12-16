@@ -16,50 +16,53 @@
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="../assets/vendor/bootstrap-3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/font-awesome-4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/patch-notes.css">
 </head>
 <body>
 <a class="skip" href="#notes">Skip to the notes</a>
 
-<header class="appbar">
-  <div class="appbar-inner">
+<header class="navbar navbar-default appbar">
+  <div class="container appbar-inner">
     <div class="appbar-start">
-      <button class="icon-button menu-button" type="button" data-menu aria-label="Open the list of releases" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></svg></button>
+      <button class="btn icon-button menu-button" type="button" data-menu data-toggle="collapse" data-target="#doc-navigation" aria-controls="doc-navigation" aria-label="Open the list of releases" aria-expanded="false"><span class="fa fa-bars" aria-hidden="true"></span></button>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <a class="site-name" href="#notes">Patch notes</a>
     </div>
     <div class="search" role="search">
-      <label class="search-field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg><input type="search" data-search placeholder="Filter changes" aria-label="Filter changes" autocomplete="off"></label>
+      <label class="search-field input-group"><span class="input-group-addon"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></span><input class="form-control" type="search" dir="auto" data-search placeholder="Filter changes" aria-label="Filter changes" autocomplete="off"></label>
     </div>
     <div class="appbar-actions">
-      <a class="button" href="../ar/" data-lang-switch lang="ar" hreflang="ar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg><span class="lang-label">العربية</span></a>
-      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark"><svg class="icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"/></svg></button>
-      <a class="button button-contained open-app" href="https://arabdev.site/dashboard">Open ArabDev</a>
+      <a class="btn language" href="../ar/" data-lang-switch lang="ar" hreflang="ar"><span class="fa fa-globe" aria-hidden="true"></span><span class="lang-label">العربية</span></a>
+      <button class="btn icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark"><span class="fa fa-moon-o theme-icon-light" aria-hidden="true"></span><span class="fa fa-sun-o theme-icon-dark" aria-hidden="true"></span></button>
+      <a class="btn btn-primary open-app" href="https://arabdev.site/dashboard">Open ArabDev</a>
     </div>
   </div>
 </header>
 
-<div class="page">
-<nav class="nav" aria-label="Releases">
+<div class="container page">
+<nav class="nav collapse" id="doc-navigation" aria-label="Releases">
   <h2 class="nav-heading">Releases</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 November 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-3-2"><span>1.3.2</span><span class="count">18 October 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-3-1"><span>1.3.1</span><span class="count">18 October 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-3-0"><span>1.3.0</span><span class="count">17 October 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-2-1"><span>1.2.1</span><span class="count">5 October 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-2-0"><span>1.2.0</span><span class="count">29 September 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-1-1"><span>1.1.1</span><span class="count">28 September 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-1-0"><span>1.1.0</span><span class="count">21 September 2026</span></a></li>
-    <li><a class="nav-link" href="#v1-0-0"><span>1.0.0</span><span class="count">19 September 2026</span></a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#unreleased">Unreleased</a></li>
+    <li><a class="list-group-item nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 November 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-3-2"><span>1.3.2</span><span class="count">18 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-3-1"><span>1.3.1</span><span class="count">18 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-3-0"><span>1.3.0</span><span class="count">17 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-2-1"><span>1.2.1</span><span class="count">5 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-2-0"><span>1.2.0</span><span class="count">29 September 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-1-1"><span>1.1.1</span><span class="count">28 September 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-1-0"><span>1.1.0</span><span class="count">21 September 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-0-0"><span>1.0.0</span><span class="count">19 September 2026</span></a></li>
   </ul>
 </nav>
 
 <main class="main" id="notes" tabindex="-1">
-<section class="surface notes-header">
-<header class="page-header">
+<section class="panel panel-default surface notes-header">
+<header class="panel-heading page-header">
 <h1 class="page-title">Patch notes</h1>
 <p class="page-lead">What changed in each ArabDev release. Pick a type of change, or type a word to filter.</p>
 </header>
@@ -73,24 +76,40 @@
 </div>
 </section>
 
-<p class="filter-status" data-filter-status hidden></p>
-<div class="no-results" data-no-results hidden>No changes match your filters. Try another word, or show all changes.</div>
+<p class="filter-status" data-filter-status role="status" hidden></p>
+<div class="no-results alert alert-info" data-no-results hidden>No changes match your filters. Try another word, or show all changes.</div>
 
-<article class="release surface" id="v1-4-1" aria-labelledby="v141-title">
-  <header class="release-header"><h2 id="v141-title">ArabDev 1.4.1</h2><span class="chip primary">Latest</span><time datetime="2026-11-23">23 November 2026</time></header>
-  <div class="prose"><section class="area"><h3>Sorting and filtering bookmarks<span class="area-count"></span></h3>
+<article class="panel panel-default release surface" id="unreleased" aria-labelledby="unreleased-title">
+  <header class="panel-heading release-header"><h2 id="unreleased-title">Unreleased</h2></header>
+  <div class="panel-body prose">
+    <section class="area" id="interface-update" aria-labelledby="interface-update-title">
+      <h3 id="interface-update-title">ArabDev interface<span class="area-count"></span></h3>
+      <ul class="changes">
+      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">On wider screens the feed sits between account shortcuts and suggested content. On phones, posts appear in one column.</span></li>
+      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Sign-in and registration now use a centered form with account and help links together.</span></li>
+      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">The wiki now opens on its main page. Use the article index to jump to a section, or search the patch notes and filter changes by type.</span></li>
+      <li data-type="improved"><span class="tag improved">Improved</span><span class="text">On smaller screens, press <kbd>Esc</kbd> to close the documentation menu and return keyboard focus to the menu button.</span></li>
+      <li data-type="developer"><span class="tag developer">Developer</span><span class="text">The app replaces Material UI with Base UI, React Suite and ArabDev styles. Icons come from Font Awesome 4.7 and Glyphicons.</span></li>
+      <li data-type="developer"><span class="tag developer">Developer</span><span class="text">The wiki, patch notes and privacy policy load local copies of Bootstrap 3.4.1 and jQuery 3.8.0 separately from the React app.</span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+<article class="panel panel-default release surface" id="v1-4-1" aria-labelledby="v141-title">
+  <header class="panel-heading release-header"><h2 id="v141-title">ArabDev 1.4.1</h2><span class="label chip primary">Latest</span><time datetime="2026-11-23">23 November 2026</time></header>
+  <div class="panel-body prose"><section class="area"><h3>Sorting and filtering bookmarks<span class="area-count"></span></h3>
     <ul class="changes"><li data-type="new"><span class="tag new">New</span><span class="text">Open Bookmarks and choose a collection or keep all saved posts in view. Select “With a private note” to revisit posts you annotated. Select “Oldest saves first” to start where your reading list began. You can use both options together.</span></li>
     <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Previous and next page buttons have larger touch targets and accessible names on mobile.</span></li><li data-type="improved"><span class="tag improved">Improved</span><span class="text">The homepage, navigation bar and feed now use more of the screen. Choose standard, wide or full site width from the palette or Appearance page. Article reading width has its own setting. Wide is the default layout.</span></li></ul>
   </section></div>
 </article>
-<article class="release surface" id="v1-4-0" aria-labelledby="v1-4-0-title"><header class="release-header"><h2 id="v1-4-0-title">ArabDev 1.4.0</h2><time datetime="2026-10-28">28 October 2026</time></header><div class="prose"><section class="area" id="v140-experience" aria-labelledby="v140-experience-title"><h3 id="v140-experience-title">What is new in 1.4<span class="area-count"></span></h3><ul class="changes"><li data-type="new"><span class="tag new">new</span><span class="text">Open Make it yours from the palette icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or gradient background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</span></li><li data-type="improved"><span class="tag improved">improved</span><span class="text">Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</span></li><li data-type="security"><span class="tag security">security</span><span class="text">The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</span></li></ul></section></div></article>
-<article class="release surface" id="v1-3-2" aria-labelledby="v1-3-2-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-4-0" aria-labelledby="v1-4-0-title"><header class="panel-heading release-header"><h2 id="v1-4-0-title">ArabDev 1.4.0</h2><time datetime="2026-10-28">28 October 2026</time></header><div class="panel-body prose"><section class="area" id="v140-experience" aria-labelledby="v140-experience-title"><h3 id="v140-experience-title">What is new in 1.4<span class="area-count"></span></h3><ul class="changes"><li data-type="new"><span class="tag new">new</span><span class="text">Open Make it yours from the palette icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or gradient background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</span></li><li data-type="improved"><span class="tag improved">improved</span><span class="text">Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</span></li><li data-type="new"><span class="tag new">new</span><span class="text">GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</span></li><li data-type="security"><span class="tag security">security</span><span class="text">The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</span></li></ul></section></div></article>
+<article class="panel panel-default release surface" id="v1-3-2" aria-labelledby="v1-3-2-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-3-2-title">ArabDev 1.3.2</h2>
 
     <time datetime="2026-10-18">18 October 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Until now a bot needed a real browser only to sign in, post and comment. Now it needs one for everything an account can change, and new accounts get limits that make spam slow and easy to spot. Nothing changes for people: the extra check runs in the background.
   </p>
@@ -131,12 +150,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-3-1" aria-labelledby="v1-3-1-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-3-1" aria-labelledby="v1-3-1-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-3-1-title">ArabDev 1.3.1</h2>
     <time datetime="2026-10-18">18 October 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Google was the only search engine that knew ArabDev's pages. Bing, and with it DuckDuckGo, Yahoo and Ecosia, had found just one address, and a sign-in screen at that. ArabDev now tells those engines about posts as they are published, and stops them from listing pages that only make sense once you're signed in.
   </p>
@@ -160,12 +179,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-3-0" aria-labelledby="v1-3-0-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-3-0" aria-labelledby="v1-3-0-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-3-0-title">ArabDev 1.3.0</h2>
     <time datetime="2026-10-17">17 October 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     You can now sign in with an authenticator app and block people, passwords that have leaked in other sites' breaches are refused, and every profile and tag has an RSS feed. The homepage and the three documentation sites were rebuilt to look like the rest of the app, and the code got the checks contributors expect.
   </p>
@@ -249,12 +268,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-2-1" aria-labelledby="v1-2-1-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-2-1" aria-labelledby="v1-2-1-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-2-1-title">ArabDev 1.2.1</h2>
     <time datetime="2026-10-05">5 October 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Public pages can now be read without JavaScript, the homepage shows the latest posts, and there are new About and Contact pages.
   </p>
@@ -301,12 +320,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-2-0" aria-labelledby="v1-2-0-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-2-0" aria-labelledby="v1-2-0-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-2-0-title">ArabDev 1.2.0</h2>
     <time datetime="2026-09-29">29 September 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Anyone can now report a post, and moderators can keep it, remove it, or restrict or suspend its author, with each step emailed to the people involved. The For you feed and the Trending list are ranked differently, and the emails were redesigned.
   </p>
@@ -370,12 +389,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-1-1" aria-labelledby="v1-1-1-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-1-1" aria-labelledby="v1-1-1-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-1-1-title">ArabDev 1.1.1</h2>
     <time datetime="2026-09-28">28 September 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Rate limits now hold across every server and can't be dodged, every page sends security headers, image uploads are checked more strictly, search engines can index the pages, and the editor's code no longer loads on pages that don't use it.
   </p>
@@ -425,12 +444,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-1-0" aria-labelledby="v1-1-0-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-1-0" aria-labelledby="v1-1-0-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-1-0-title">ArabDev 1.1.0</h2>
     <time datetime="2026-09-21">21 September 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     Signing in, and changing your email or password, are now confirmed with a six-digit code sent by email. Public forms have a Cloudflare bot check, Google ads appear, pages show up properly in search results, and Settings has a new Security section.
   </p>
@@ -522,12 +541,12 @@
 </div>
 </article>
 
-<article class="release surface" id="v1-0-0" aria-labelledby="v1-0-0-title">
-  <header class="release-header">
+<article class="panel panel-default release surface" id="v1-0-0" aria-labelledby="v1-0-0-title">
+  <header class="panel-heading release-header">
     <h2 id="v1-0-0-title">ArabDev 1.0.0</h2>
     <time datetime="2026-09-19">19 September 2026</time>
   </header>
-<div class="prose">
+<div class="panel-body prose">
   <p class="release-summary" data-hide-when-filtered>
     The first public release of ArabDev: a community for Arabic-speaking developers to write technical posts,
     follow each other and discover new topics, fully in Arabic and English. Entries marked <em>New</em> describe
@@ -1398,24 +1417,24 @@ npm run dev                 # http://localhost:5173</code></pre>
 </main>
 
 <aside class="aside" aria-label="This release">
-  <section class="surface" data-areas-card hidden>
-    <h2 class="surface-heading" data-areas-title>In this release</h2>
+  <section class="panel panel-default surface" data-areas-card hidden>
+    <h2 class="panel-heading surface-heading" data-areas-title>In this release</h2>
     <ul class="link-list" data-areas></ul>
   </section>
-  <section class="surface">
-    <h2 class="surface-heading">Other documents</h2>
+  <section class="panel panel-default surface">
+    <h2 class="panel-heading surface-heading">Other documents</h2>
     <ul class="link-list">
     <li><a href="https://wiki.arabdev.site/en/">Wiki</a></li>
     <li><a href="https://privacy.arabdev.site/en/">Privacy policy</a></li>
     <li><a href="https://github.com/fut0r/Arabdev">Source code</a></li>
     </ul>
-    <div class="surface-body"><p class="caption">Questions about a change? Write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>.</p></div>
+    <div class="panel-body surface-body"><p class="caption">Questions about a change? Write to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a>.</p></div>
   </section>
 </aside>
 </div>
 
 <footer class="footer">
-  <div class="footer-inner">
+  <div class="container footer-inner">
     <div>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <p>© 2026 ArabDev · Open source under the GNU GPL v3</p>
@@ -1429,6 +1448,9 @@ npm run dev                 # http://localhost:5173</code></pre>
     </nav>
   </div>
 </footer>
+<script src="../assets/vendor/jquery-3.8.0/jquery.min.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/transition.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/collapse.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/patch-notes.js"></script>
 </body>

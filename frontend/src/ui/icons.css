@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'Glyphicons Halflings';
+  src: url('./glyphicons-halflings-regular.woff2') format('woff2');
+  font-display: block;
+}
+.glyphicon {
+  font: normal 1em/1 'Glyphicons Halflings';
+}
+.glyphicon-ok::before {
+  content: '\e013';
+}
+.glyphicon-chevron-left::before {
+  content: '\e079';
+}
+.glyphicon-chevron-right::before {
+  content: '\e080';
+}
+.glyphicon-menu-down::before {
+  content: '\e259';
+}
+.ad-icon {
+  display: inline-block;
+  flex: none;
+  text-align: center;
+  min-width: 1em;
+  line-height: 1;
+  vertical-align: middle;
+}
+.ad-icon[data-size='small'] {
+  font-size: 1em;
+}
+.ad-icon[data-size='large'] {
+  font-size: 1.5em;
+}
+.ad-icon[data-color='action'] {
+  color: var(--ad-muted);
+}
+.ad-icon[data-color='success'] {
+  color: var(--ad-success);
+}
+.ad-icon[data-color='error'] {
+  color: var(--ad-error);
+}
+.ad-icon[data-color='primary'] {
+  color: var(--ad-link);
+}

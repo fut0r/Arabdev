@@ -38,27 +38,42 @@
     });
   });
 
-  /* The navigation column becomes a drawer on phones. */
-  var menuButton = document.querySelector('[data-menu]');
-  var nav = document.querySelector('.nav');
-  function setMenu(open) {
-    document.body.classList.toggle('nav-open', open);
-    if (menuButton) menuButton.setAttribute('aria-expanded', String(open));
-  }
-  if (menuButton && nav) {
-    menuButton.addEventListener('click', function () {
-      setMenu(!document.body.classList.contains('nav-open'));
-    });
-    nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setMenu(false);
+  // Bootstrap handles expansion and aria-expanded. Restore focus on keyboard dismissal.
+  var trigger = document.querySelector('[data-menu]');
+  var navigation = document.getElementById('doc-navigation');
+  var compact = window.matchMedia('(max-width: 991px)');
+  if (trigger && navigation && window.jQuery && jQuery.fn.collapse) {
+    var menu = jQuery(navigation);
+    menu.on('shown.bs.collapse', function () {
+      var link = navigation.querySelector('[aria-current], .active') || navigation.querySelector('a');
+      if (link) link.focus();
     });
     document.addEventListener('click', function (event) {
-      if (document.body.classList.contains('nav-open') && !event.target.closest('.nav, [data-menu]')) setMenu(false);
+      if (!compact.matches || !menu.hasClass('in') || trigger.contains(event.target)) return;
+      if (!navigation.contains(event.target) || event.target.closest('a')) menu.collapse('hide');
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') setMenu(false);
+      if (event.key === 'Escape' && compact.matches && menu.hasClass('in')) {
+        menu.collapse('hide');
+        trigger.focus();
+      }
+    });
+    menu.on('hidden.bs.collapse', function () {
+      navigation.style.removeProperty('height');
+    });
+    compact.addEventListener('change', function () {
+      if (!compact.matches) {
+        menu.collapse('hide');
+        navigation.removeAttribute('aria-expanded');
+      }
     });
   }
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  system.addEventListener('change', function () {
+    var mode;
+    try { mode = localStorage.getItem('arabdev.mode'); } catch (error) { return; }
+    if (!mode || mode === 'system') root.setAttribute('data-theme', system.matches ? 'dark' : 'light');
+  });
 
   /* "/" jumps to the search box, as in the app. */
   var search = document.querySelector('[data-search]');
