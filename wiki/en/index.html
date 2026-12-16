@@ -15,105 +15,105 @@
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="../assets/vendor/bootstrap-3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/font-awesome-4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/wiki.css">
 </head>
 <body data-site-name="ArabDev Wiki">
 <a class="skip" href="#content">Skip to the article</a>
 
-<header class="appbar">
-  <div class="appbar-inner">
+<header class="navbar navbar-default appbar">
+  <div class="container appbar-inner">
     <div class="appbar-start">
-      <button class="icon-button menu-button" type="button" data-menu aria-label="Open the list of articles" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></svg></button>
+      <button class="btn icon-button menu-button" type="button" data-menu data-toggle="collapse" data-target="#doc-navigation" aria-controls="doc-navigation" aria-label="Open the list of articles" aria-expanded="false"><span class="fa fa-bars" aria-hidden="true"></span></button>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <a class="site-name" href="#main-page">Wiki</a>
     </div>
     <div class="search" role="search">
-      <label class="search-field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg><input type="search" data-search placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"></label>
+      <label class="search-field input-group"><span class="input-group-addon"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></span><input class="form-control" type="search" dir="auto" data-search placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"></label>
       <div class="popup" id="search-results" role="listbox" data-search-results hidden></div>
     </div>
     <div class="appbar-actions">
-      <a class="button" href="../ar/" data-lang-switch lang="ar" hreflang="ar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg><span class="lang-label">العربية</span></a>
-      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark"><svg class="icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"/></svg></button>
-      <a class="button button-contained open-app" href="https://arabdev.site/dashboard">Open ArabDev</a>
+      <a class="btn language" href="../ar/" data-lang-switch lang="ar" hreflang="ar"><span class="fa fa-globe" aria-hidden="true"></span><span class="lang-label">العربية</span></a>
+      <button class="btn icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark"><span class="fa fa-moon-o theme-icon-light" aria-hidden="true"></span><span class="fa fa-sun-o theme-icon-dark" aria-hidden="true"></span></button>
+      <a class="btn btn-primary open-app" href="https://arabdev.site/dashboard">Open ArabDev</a>
     </div>
   </div>
 </header>
 
-<div class="page">
-<nav class="nav" aria-label="Wiki articles">
+<div class="container page">
+<nav class="nav collapse" id="doc-navigation" aria-label="Wiki articles">
   <h2 class="nav-heading">Start here</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#release-141">Sorting and filtering bookmarks (1.4.1)</a></li>
-    <li><a class="nav-link" href="#release-14">What is new in 1.4</a></li>
-    <li><a class="nav-link" href="#main-page">Main page</a></li>
-    <li><a class="nav-link" href="#getting-started">Getting started</a></li>
-    <li><a class="nav-link" href="#faq">Frequently asked questions</a></li>
-    <li><a class="nav-link" href="#glossary">Glossary</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#main-page">Main page</a></li>
+    <li><a class="list-group-item nav-link" href="#getting-started">Getting started</a></li>
+    <li><a class="list-group-item nav-link" href="#faq">Frequently asked questions</a></li>
+    <li><a class="list-group-item nav-link" href="#glossary">Glossary</a></li>
+    <li><a class="list-group-item nav-link" href="#release-141">Sorting and filtering bookmarks (1.4.1)</a></li>
+    <li><a class="list-group-item nav-link" href="#release-14">What is new in 1.4</a></li>
   </ul>
   <h2 class="nav-heading">Using ArabDev</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#profiles">Profiles</a></li>
-    <li><a class="nav-link" href="#home-feed">The home feed</a></li>
-    <li><a class="nav-link" href="#writing-posts">Writing posts</a></li>
-    <li><a class="nav-link" href="#formatting-reference">Formatting reference</a></li>
-    <li><a class="nav-link" href="#tags-and-interests">Tags and interests</a></li>
-    <li><a class="nav-link" href="#comments-and-interactions">Comments and interactions</a></li>
-    <li><a class="nav-link" href="#following-and-discovery">Following and discovery</a></li>
-    <li><a class="nav-link" href="#search">Search</a></li>
-    <li><a class="nav-link" href="#notifications">Notifications</a></li>
-    <li><a class="nav-link" href="#settings">Settings</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#profiles">Profiles</a></li>
+    <li><a class="list-group-item nav-link" href="#home-feed">The home feed</a></li>
+    <li><a class="list-group-item nav-link" href="#writing-posts">Writing posts</a></li>
+    <li><a class="list-group-item nav-link" href="#formatting-reference">Formatting reference</a></li>
+    <li><a class="list-group-item nav-link" href="#tags-and-interests">Tags and interests</a></li>
+    <li><a class="list-group-item nav-link" href="#comments-and-interactions">Comments and interactions</a></li>
+    <li><a class="list-group-item nav-link" href="#following-and-discovery">Following and discovery</a></li>
+    <li><a class="list-group-item nav-link" href="#search">Search</a></li>
+    <li><a class="list-group-item nav-link" href="#notifications">Notifications</a></li>
+    <li><a class="list-group-item nav-link" href="#settings">Settings</a></li>
   </ul>
   <h2 class="nav-heading">Trust and safety</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#privacy-and-safety">Privacy and safety</a></li>
-    <li><a class="nav-link" href="#account-security">Account security</a></li>
-    <li><a class="nav-link" href="#ads">Ads on ArabDev</a></li>
-    <li><a class="nav-link" href="#community-guidelines">Community guidelines</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#privacy-and-safety">Privacy and safety</a></li>
+    <li><a class="list-group-item nav-link" href="#account-security">Account security</a></li>
+    <li><a class="list-group-item nav-link" href="#ads">Ads on ArabDev</a></li>
+    <li><a class="list-group-item nav-link" href="#community-guidelines">Community guidelines</a></li>
   </ul>
   <h2 class="nav-heading">Help</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#accessibility-and-languages">Accessibility and languages</a></li>
-    <li><a class="nav-link" href="#troubleshooting">Troubleshooting</a></li>
-    <li><a class="nav-link" href="#contact">Contact and support</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#accessibility-and-languages">Accessibility and languages</a></li>
+    <li><a class="list-group-item nav-link" href="#troubleshooting">Troubleshooting</a></li>
+    <li><a class="list-group-item nav-link" href="#contact">Contact and support</a></li>
   </ul>
   <h2 class="nav-heading">For developers</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#developers-overview">Architecture overview</a></li>
-    <li><a class="nav-link" href="#self-hosting">Running and self-hosting</a></li>
-    <li><a class="nav-link" href="#api-reference">API reference</a></li>
-    <li><a class="nav-link" href="#contributing-and-license">Contributing and license</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#developers-overview">Architecture overview</a></li>
+    <li><a class="list-group-item nav-link" href="#self-hosting">Running and self-hosting</a></li>
+    <li><a class="list-group-item nav-link" href="#api-reference">API reference</a></li>
+    <li><a class="list-group-item nav-link" href="#contributing-and-license">Contributing and license</a></li>
   </ul>
   <h2 class="nav-heading">Elsewhere</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link nav-external" href="https://privacy.arabdev.site/en/" target="_blank" rel="noopener">Privacy Policy</a></li>
-    <li><a class="nav-link nav-external" href="https://patch.arabdev.site/en/" target="_blank" rel="noopener">Patch notes</a></li>
-    <li><a class="nav-link nav-external" href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">GNU GPL v3 license</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link nav-external" href="https://privacy.arabdev.site/en/" target="_blank" rel="noopener">Privacy Policy</a></li>
+    <li><a class="list-group-item nav-link nav-external" href="https://patch.arabdev.site/en/" target="_blank" rel="noopener">Patch notes</a></li>
+    <li><a class="list-group-item nav-link nav-external" href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">GNU GPL v3 license</a></li>
   </ul>
 </nav>
 
 <main class="main" id="content" tabindex="-1">
 
 <!-- ================================================================== MAIN PAGE -->
-<article class="wiki-article surface" id="release-141" data-title="Sorting and filtering bookmarks"><h1>Sorting and filtering bookmarks (1.4.1)</h1><div class="prose"><p>Open Bookmarks and choose a collection or keep all saved posts in view. Select “With a private note” to revisit posts you annotated. Select “Oldest saves first” to start where your reading list began. You can use both options together. Open “Manage collections” to create a collection or rename or delete the selected one.</p><h2 id="site-width">Site width in version 1.4.1</h2><p>The homepage, navigation bar and feed now use more of the screen. Choose standard, wide or full site width from the palette or Appearance page. Article reading width has its own setting. Wide is the default layout.</p></div></article>
-<article class="wiki-article surface" id="release-14" data-title="What is new in 1.4"><h1>What is new in 1.4</h1><div class="prose"><p>Open Make it yours from the palette icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or gradient background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</p><p>Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</p><p>Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</p><p>Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</p><p>GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</p><p>The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</p></div></article>
-<article class="wiki-article surface" id="main-page" data-title="Main page">
-<header class="page-header">
+<article class="panel panel-default wiki-article surface" id="main-page" data-title="Main page">
+<header class="panel-heading page-header">
 <h1 class="page-title">ArabDev Wiki</h1>
 <p class="page-lead">How ArabDev works, for the people who use it and the people who build it.</p>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p><strong>ArabDev</strong> is a social site where developers post technical writing, follow each other and talk about code in the comments. It was made for Arabic speakers first: the interface runs right to left in Arabic and left to right in English, and one post can mix both, because each paragraph takes its own direction.</p>
 <p>Pick an article from the list, or search with the box at the top (press <kbd>/</kbd>). The wiki opens in its own tab, so you can keep it next to ArabDev.</p>
 
 <h2 id="main-page-start">If you're new</h2>
-<ul class="row-list">
-  <li><a href="#getting-started"><strong>Getting started</strong><span>Make an account, go through the setup on your first visit, and find people to follow.</span></a></li>
-  <li><a href="#writing-posts"><strong>Writing posts</strong><span>Titles, code, tables, links, images, tags, drafts and the preview.</span></a></li>
-  <li><a href="#home-feed"><strong>The home feed</strong><span>What For you, Following and Latest show, and in what order.</span></a></li>
-  <li><a href="#account-security"><strong>Account security</strong><span>Sign-in codes, the authenticator app, recovery codes and sessions.</span></a></li>
-  <li><a href="#privacy-and-safety"><strong>Privacy and safety</strong><span>What is public, what is private, and blocking people.</span></a></li>
-  <li><a href="#faq"><strong>Frequently asked questions</strong><span>Short answers to the questions people ask most.</span></a></li>
+<ul class="row-list list-group">
+  <li><a class="list-group-item" href="#getting-started"><strong>Getting started</strong><span>Make an account, go through the setup on your first visit, and find people to follow.</span></a></li>
+  <li><a class="list-group-item" href="#writing-posts"><strong>Writing posts</strong><span>Titles, code, tables, links, images, tags, drafts and the preview.</span></a></li>
+  <li><a class="list-group-item" href="#home-feed"><strong>The home feed</strong><span>What For you, Following and Latest show, and in what order.</span></a></li>
+  <li><a class="list-group-item" href="#account-security"><strong>Account security</strong><span>Sign-in codes, the authenticator app, recovery codes and sessions.</span></a></li>
+  <li><a class="list-group-item" href="#privacy-and-safety"><strong>Privacy and safety</strong><span>What is public, what is private, and blocking people.</span></a></li>
+  <li><a class="list-group-item" href="#faq"><strong>Frequently asked questions</strong><span>Short answers to the questions people ask most.</span></a></li>
 </ul>
 
 <h2 id="main-page-featured">Writing in two languages</h2>
@@ -132,8 +132,8 @@
 </ul>
 
 <h2 id="main-page-sections">All articles</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Section</th><th scope="col">Articles</th></tr></thead>
   <tbody>
     <tr><td>Start here</td><td><a href="#getting-started">Getting started</a> · <a href="#faq">FAQ</a> · <a href="#glossary">Glossary</a></td></tr>
@@ -146,19 +146,18 @@
 </div>
 
 <h2 id="main-page-about">About this wiki</h2>
-<p>This wiki describes ArabDev 1.3.2. When a release changes how something works, the article is updated and the change is listed in the <a href="https://patch.arabdev.site/en/" target="_blank" rel="noopener">patch notes</a>.</p>
+<p>See the details of previous releases in the <a href="https://patch.arabdev.site/en/" target="_blank" rel="noopener">patch notes</a>.</p>
 <p>The wiki is a set of plain HTML pages, with no accounts, comments, analytics or tracking. It remembers two things in your browser: light or dark mode, and your language.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
 </article>
 
 <!-- ================================================================== GETTING STARTED -->
-<article class="wiki-article surface" id="getting-started" data-title="Getting started">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Start here</div>
+<article class="panel panel-default wiki-article surface" id="getting-started" data-title="Getting started">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
 <h1 class="page-title">Getting started</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>This article walks you through your first ten minutes on ArabDev: creating an account, signing in, the four-step setup that runs on your first visit, and what to do next.</p>
 
 <h2 id="getting-started-account">Creating an account</h2>
@@ -189,7 +188,7 @@
   <li>Must not be too repetitive (a password made of three or fewer distinct characters is refused).</li>
 </ul>
 <p>A strength bar under the password field rates your choice as weak, fair, good or strong while you type. It gives the best rating to longer passwords that mix upper- and lower-case letters, numbers and symbols. The server applies the rules above no matter what the bar shows.</p>
-<div class="callout tip"><span class="callout-title">Tip</span><p>A long passphrase of four or five unrelated words plus a number is both strong and easy to remember. A password manager is even better.</p></div>
+<div class="alert callout tip"><span class="callout-title">Tip</span><p>A long passphrase of four or five unrelated words plus a number is both strong and easy to remember. A password manager is even better.</p></div>
 
 <h2 id="getting-started-sign-in">Signing in</h2>
 <p>Sign in with your email address and password, then enter the six-digit code ArabDev emails you. Confirming a new account signs you in automatically, so you only need this page when you come back.</p>
@@ -223,8 +222,8 @@
 </ol>
 
 <h2 id="getting-started-navigation">Finding your way around</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Screen size</th><th scope="col">Navigation</th></tr></thead>
   <tbody>
     <tr><td>Large screens (1200 px and wider)</td><td>A navigation column with labels (Home, Explore, Notifications, Bookmarks, Profile, Settings and a Create post button), the main column, and a side column with suggested developers, one ad and popular tags.</td></tr>
@@ -239,12 +238,12 @@
 </article>
 
 <!-- ================================================================== PROFILES -->
-<article class="wiki-article surface" id="profiles" data-title="Profiles">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="profiles" data-title="Profiles">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Profiles</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Every member has a public profile at <code>/u/username</code>, for example <code>/u/layla_dev</code>. A profile shows who someone is, what they work on and what they have written.</p>
 
 <h2 id="profiles-anatomy">What a profile shows</h2>
@@ -260,8 +259,8 @@
 </ul>
 
 <h2 id="profiles-tabs">Profile tabs</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Tab</th><th scope="col">Contents</th><th scope="col">Who can see it</th></tr></thead>
   <tbody>
     <tr><td>Posts</td><td>Posts the person wrote and posts they reposted, newest activity first. Reposts carry a "reposted" label.</td><td>Everyone</td></tr>
@@ -277,8 +276,8 @@
 
 <h2 id="profiles-editing">Editing your profile</h2>
 <p>Open <strong>Edit profile</strong> from your profile or the account menu. The same editor is also under <a href="#settings-profile">Settings → Profile</a>.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Field</th><th scope="col">Limits</th><th scope="col">Notes</th></tr></thead>
   <tbody>
     <tr><td>Display name</td><td>1–50 characters</td><td>Any language. Leading and trailing spaces are removed.</td></tr>
@@ -291,7 +290,7 @@
 </table>
 </div>
 <p>The <strong>Save</strong> button stays disabled until you change something. If a field has a problem, such as a taken username, the message appears under that field.</p>
-<div class="callout warning"><span class="callout-title">Changing your username</span><p>Your old profile link stops working and the old name becomes available to others. Links other people shared and @mentions in old posts still use the old name.</p></div>
+<div class="alert callout warning"><span class="callout-title">Changing your username</span><p>Your old profile link stops working and the old name becomes available to others. Links other people shared and @mentions in old posts still use the old name.</p></div>
 
 <h2 id="profiles-picture">Profile pictures</h2>
 <ul>
@@ -310,12 +309,13 @@
 </article>
 
 <!-- ================================================================== HOME FEED -->
-<article class="wiki-article surface" id="home-feed" data-title="The home feed">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="home-feed" data-title="The home feed">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">The home feed</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
+<p>On a wide screen, your feed appears between account shortcuts and suggestions. On a phone, posts fill the main column. You can <a href="#site-width">change the site width</a> in Appearance.</p>
 <p>The home feed is the first page you see after signing in. It has three tabs, a quick way to start a post, and numbered pages rather than an endless scroll.</p>
 
 <h2 id="home-feed-tabs">The three tabs</h2>
@@ -340,13 +340,13 @@
   <li>Numbered page links such as 1 2 3 … 20 on larger screens, or "Page 2 of 5" on phones.</li>
 </ul>
 <p>The page number is part of the address (<code>?page=2</code>), so you can come back to exactly where you were. When you change page, the view returns to the top, and the previous page stays visible, slightly faded, until the next one arrives, so the screen never flashes blank.</p>
-<div class="callout note"><span class="callout-title">Why pages?</span><p>Pages give the feed a natural end, make it easy to find a post again, and keep the app light: the server only ever sends 20 posts at a time.</p></div>
+<div class="alert callout note"><span class="callout-title">Why pages?</span><p>Pages give the feed a natural end, make it easy to find a post again, and keep the app light: the server only ever sends 20 posts at a time.</p></div>
 
 <h2 id="home-feed-post-cards">What a post looks like in the feed</h2>
 <ul>
   <li>The author's picture, display name, @username and how long ago the post was published (hover to see the exact date and time). An "edited" note appears if the author changed it.</li>
   <li>The title, or "by" and the author's name if the post has no title.</li>
-  <li>The beginning of the post. Long posts are cut at about 300 pixels with a gentle fade and a <strong>Read more</strong> link.</li>
+  <li>The beginning of the post. Long posts include a <strong>Read more</strong> link.</li>
   <li>The attached image and link, if any, and the post's tags.</li>
   <li>The action row: comment, repost, like, save and share, each with its count when it is above zero.</li>
   <li>The <strong>⋯</strong> menu: copy the link, edit or delete your own post, or <a href="#community-guidelines-reporting">report</a> someone else's.</li>
@@ -366,16 +366,15 @@
   <li>If the Following tab is empty, you see "Nothing from people you follow" and a button that takes you to Explore to find developers.</li>
 </ul>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
 </article>
 
 <!-- ================================================================== WRITING POSTS -->
-<article class="wiki-article surface" id="writing-posts" data-title="Writing posts">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="writing-posts" data-title="Writing posts">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Writing posts</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Posts are the heart of ArabDev: tutorials, questions, project announcements, tips and write-ups. The editor gives you everything a technical post needs, such as headings, code, tables and links, without turning into a word processor.</p>
 <p class="see-also">For every button and shortcut, see <a href="#formatting-reference">Formatting reference</a>.</p>
 
@@ -413,7 +412,7 @@
   <li><strong>Colors:</strong> Red, Dark red, Ink, Graphite and Muted, plus the default text color.</li>
 </ul>
 <p>Colors are not fixed values: each one has a light and a dark version, so a red phrase written in light mode is still easy to read for someone using dark mode.</p>
-<div class="callout note"><span class="callout-title">Only these choices are kept</span><p>If you paste formatted text from another website, fonts, sizes and colors outside this set are removed when you publish. The words themselves are kept.</p></div>
+<div class="alert callout note"><span class="callout-title">Only these choices are kept</span><p>If you paste formatted text from another website, fonts, sizes and colors outside this set are removed when you publish. The words themselves are kept.</p></div>
 
 <h2 id="writing-posts-directions">Writing in Arabic and English together</h2>
 <p>Each paragraph, heading, list item and table cell decides its own direction from its first letters. An Arabic paragraph flows right-to-left and an English one left-to-right in the same post. Code blocks are always left-to-right. "Start" and "end" alignment follow each paragraph's own direction, so "start" means right for Arabic and left for English.</p>
@@ -470,17 +469,17 @@
 </article>
 
 <!-- ================================================================== FORMATTING REFERENCE -->
-<article class="wiki-article surface" id="formatting-reference" data-title="Formatting reference">
-<header class="page-header">
+<article class="panel panel-default wiki-article surface" id="formatting-reference" data-title="Formatting reference">
+<header class="panel-heading page-header">
 <div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev › <a href="#writing-posts">Writing posts</a></div>
 <h1 class="page-title">Formatting reference</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>A complete list of the editor's toolbar buttons, keyboard shortcuts and Markdown-style shortcuts. On Mac, use <kbd>⌘</kbd> wherever this page says <kbd>Ctrl</kbd>.</p>
 
 <h2 id="formatting-reference-toolbar">Toolbar, from start to end</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead>
   <tbody>
     <tr><td>Undo / Redo</td><td>Step backward or forward through your changes. Greyed out when there is nothing to undo or redo.</td></tr>
@@ -506,8 +505,8 @@
 <p>Buttons for formatting that is active where your cursor is are highlighted, so you can always see which styles apply. On narrow screens the toolbar scrolls sideways instead of wrapping onto several lines.</p>
 
 <h2 id="formatting-reference-keyboard">Keyboard shortcuts</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
   <tbody>
     <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Bold</td></tr>
@@ -532,8 +531,8 @@
 
 <h2 id="formatting-reference-markdown">Markdown-style shortcuts</h2>
 <p>Type these at the start of an empty line (for blocks) or around text (for inline styles). They turn into formatting as you type.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Type</th><th scope="col">Result</th></tr></thead>
   <tbody>
     <tr><td><code>##</code> then space</td><td>Heading</td></tr>
@@ -569,8 +568,8 @@
 </ul>
 
 <h2 id="formatting-reference-colors">Color meanings</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Color</th><th scope="col">Suggested use</th></tr></thead>
   <tbody>
     <tr><td>Red</td><td>The ArabDev red: warnings, key terms, emphasis.</td></tr>
@@ -587,12 +586,12 @@
 </article>
 
 <!-- ================================================================== TAGS AND INTERESTS -->
-<article class="wiki-article surface" id="tags-and-interests" data-title="Tags and interests">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="tags-and-interests" data-title="Tags and interests">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Tags and interests</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p><strong>Tags</strong> describe what a post is about. <strong>Interests</strong> describe what a person works with. ArabDev connects the two: when a post's tag matches one of the 25 interests, the post counts as being about that interest, which shapes the <a href="#home-feed-for-you">For you</a> feed and developer suggestions.</p>
 
 <h2 id="tags-and-interests-tag-rules">How tags are written</h2>
@@ -608,8 +607,8 @@
 </ul>
 
 <h2 id="tags-and-interests-aliases">Spellings that are merged</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">You type</th><th scope="col">Tag</th></tr></thead>
   <tbody>
     <tr><td><code>js</code></td><td><code>javascript</code></td></tr>
@@ -633,8 +632,8 @@
 </div>
 
 <h2 id="tags-and-interests-list">The 25 interests</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Interest</th><th scope="col">Tag</th><th scope="col">Arabic name</th></tr></thead>
   <tbody>
     <tr><td>JavaScript</td><td><code>javascript</code></td><td>JavaScript</td></tr>
@@ -686,12 +685,12 @@
 </article>
 
 <!-- ================================================================== COMMENTS AND INTERACTIONS -->
-<article class="wiki-article surface" id="comments-and-interactions" data-title="Comments and interactions">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="comments-and-interactions" data-title="Comments and interactions">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Comments and interactions</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Under every post is an action row with five buttons: comment, repost, like, save and share. This article covers each of them.</p>
 
 <h2 id="comments-and-interactions-likes">Likes</h2>
@@ -737,12 +736,12 @@
 </article>
 
 <!-- ================================================================== FOLLOWING AND DISCOVERY -->
-<article class="wiki-article surface" id="following-and-discovery" data-title="Following and discovery">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="following-and-discovery" data-title="Following and discovery">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Following and discovery</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Following someone puts their posts and reposts in your Following feed and ranks them higher in For you. This article explains following, how ArabDev suggests people, and the Explore page.</p>
 
 <h2 id="following-and-discovery-following">Following and unfollowing</h2>
@@ -774,12 +773,12 @@
 </article>
 
 <!-- ================================================================== SEARCH -->
-<article class="wiki-article surface" id="search" data-title="Search">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="search" data-title="Search">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Search</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev searches posts, developers and tags from one box: in the top bar on large screens, behind the magnifying glass on phones, and on the Explore and Search pages.</p>
 
 <h2 id="search-live">Live suggestions</h2>
@@ -792,8 +791,8 @@
 </ul>
 
 <h2 id="search-what">What is searched</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Group</th><th scope="col">Matches</th><th scope="col">Order</th></tr></thead>
   <tbody>
     <tr><td>Posts</td><td>The title and the text of the body</td><td>Newest first</td></tr>
@@ -819,17 +818,17 @@
 </article>
 
 <!-- ================================================================== NOTIFICATIONS -->
-<article class="wiki-article surface" id="notifications" data-title="Notifications">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="notifications" data-title="Notifications">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Notifications</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Notifications tell you when people interact with you. They appear on the Notifications page, and a red badge with the number of unread notifications appears on the Notifications item in the navigation.</p>
 
 <h2 id="notifications-types">Kinds of notifications</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Kind</th><th scope="col">You are notified when…</th></tr></thead>
   <tbody>
     <tr><td>Like</td><td>someone likes your post.</td></tr>
@@ -855,18 +854,18 @@
 
 <h2 id="notifications-controls">Choosing what you are notified about</h2>
 <p>Go to <a href="#settings-notifications">Settings → Notifications</a> to turn each kind on or off. Turning a kind off stops new notifications of that kind; ones you already have stay. To control who can notify you with a mention, see <a href="#settings-privacy">Settings → Privacy</a>.</p>
-<div class="callout note"><span class="callout-title">No email notifications</span><p>ArabDev does not send notifications by email. The only emails it sends are password reset links you ask for.</p></div>
+<div class="alert callout note"><span class="callout-title">No email notifications</span><p>ArabDev does not send notifications by email. The only emails it sends are password reset links you ask for.</p></div>
 </div>
 <p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
 </article>
 
 <!-- ================================================================== SETTINGS -->
-<article class="wiki-article surface" id="settings" data-title="Settings">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Using ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="settings" data-title="Settings">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Using ArabDev</li></ol>
 <h1 class="page-title">Settings</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Settings are grouped into six sections: Account, Profile, Security, Appearance, Privacy and Notifications. On large screens the sections are listed on the side; on phones they are tabs across the top. Switches save as soon as you change them and show "Settings saved"; if saving fails, the switch returns to its previous position and an error explains why.</p>
 
 <h2 id="settings-account">Account</h2>
@@ -890,8 +889,8 @@
 
 <h2 id="settings-security">Security</h2>
 <h3 id="settings-security-signin">Signing in</h3>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Setting</th><th scope="col">When on (default)</th><th scope="col">When off</th></tr></thead>
   <tbody>
     <tr><td>Email me a code when signing in</td><td>Every sign-in is confirmed with a six-digit code sent to your email, so a stolen password alone is not enough.</td><td>Your password is enough to sign in. Creating an account and changing your email or password still need a code.</td></tr>
@@ -899,7 +898,7 @@
   </tbody>
 </table>
 </div>
-<div class="callout tip"><span class="callout-title">Tip</span><p>Keep both switched on. They are the two things most likely to stop someone who has learned your password.</p></div>
+<div class="alert callout tip"><span class="callout-title">Tip</span><p>Keep both switched on. They are the two things most likely to stop someone who has learned your password.</p></div>
 <h3 id="settings-security-two-factor">Authenticator app</h3>
 <p>Shows whether an authenticator app is on and, when it is, how many recovery codes you have left. <strong>Set up</strong> walks you through adding one; <strong>New recovery codes</strong> and <strong>Turn off</strong> appear once it is on. See <a href="#account-security-two-factor">Authenticator app</a>.</p>
 <h3 id="settings-security-devices">Where you are signed in</h3>
@@ -916,6 +915,7 @@
 
 <h2 id="settings-appearance">Appearance</h2>
 <ul>
+  <li>From the customization menu or Appearance, choose <a href="#site-width">Site width</a>. Standard fits up to 1,128 pixels, Wide up to 1,320, and Full width uses all the available space. Adjust Reading width separately for articles.</li>
   <li><strong>Theme:</strong> Light, Dark or System. System follows your device and switches automatically when your device does.</li>
   <li><strong>Language:</strong> العربية or English. The whole layout changes direction with the language: right-to-left for Arabic, left-to-right for English.</li>
   <li><strong>Feed to open first:</strong> For you (default), Following or Latest. The home page opens on this tab; the other tabs are one tap away.</li>
@@ -924,8 +924,8 @@
 <p>When you are signed in, these choices are saved to your account and applied when you sign in on another device. The theme and language switches are also in the account menu.</p>
 
 <h2 id="settings-privacy">Privacy</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Setting</th><th scope="col">When on (default)</th><th scope="col">When off</th></tr></thead>
   <tbody>
     <tr><td>Show me in search and suggestions</td><td>You can appear in developer search, "Developers to follow" and the list of profiles offered to search engines.</td><td>You are left out of all three. People can still open your profile from a direct link, your posts, or by typing your exact username.</td></tr>
@@ -951,18 +951,18 @@
 </article>
 
 <!-- ================================================================== PRIVACY AND SAFETY -->
-<article class="wiki-article surface" id="privacy-and-safety" data-title="Privacy and safety">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Trust and safety</div>
+<article class="panel panel-default wiki-article surface" id="privacy-and-safety" data-title="Privacy and safety">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Trust and safety</li></ol>
 <h1 class="page-title">Privacy and safety</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>This article is a practical summary. The full, binding text is the <a href="https://privacy.arabdev.site/en/" target="_blank" rel="noopener">ArabDev Privacy Policy</a>.</p>
-<div class="callout important"><span class="callout-title">Our promise</span><p>ArabDev does not sell, rent or trade your personal information, and it does not use it to target ads. ArabDev runs no analytics or tracking scripts of its own; the only outside code is Google’s ad script, which is asked for non-personalised ads, and Cloudflare’s security check. See <a href="#ads">Ads on ArabDev</a> and <a href="#account-security-bots">The security check</a>.</p></div>
+<div class="alert callout important"><span class="callout-title">Our promise</span><p>ArabDev does not sell, rent or trade your personal information, and it does not use it to target ads. ArabDev runs no analytics or tracking scripts of its own; the only outside code is Google’s ad script, which is asked for non-personalised ads, and Cloudflare’s security check. See <a href="#ads">Ads on ArabDev</a> and <a href="#account-security-bots">The security check</a>.</p></div>
 
 <h2 id="privacy-and-safety-public">What is public and what is private</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Information</th><th scope="col">Who can see it</th></tr></thead>
   <tbody>
     <tr><td>Username, display name, picture, bio, location, website, interests, join date</td><td>Everyone, including people without an account</td></tr>
@@ -980,15 +980,17 @@
 </div>
 
 <h2 id="privacy-and-safety-browser">What ArabDev keeps in your browser</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Purpose</th></tr></thead>
   <tbody>
     <tr><td><code>arabdev_refresh</code></td><td>Cookie (HttpOnly)</td><td>Keeps you signed in. Scripts cannot read it, and it is only sent to the sign-in endpoints.</td></tr>
     <tr><td><code>arabdev.lang</code></td><td>Local storage</td><td>Your interface language.</td></tr>
     <tr><td><code>arabdev.mode</code></td><td>Local storage</td><td>Light, dark or system theme.</td></tr>
     <tr><td><code>arabdev.session</code></td><td>Local storage</td><td>A yes/no hint that this browser has signed in, so visitors are not sent an unnecessary sign-in check.</td></tr>
-    <tr><td><code>mui-color-scheme-light</code>, <code>mui-color-scheme-dark</code></td><td>Local storage</td><td>Written by the interface library to remember which palette belongs to light and dark mode.</td></tr>
+    <tr><td><code>arabdev.appearance.v1</code></td><td>Local storage</td><td>Display preferences, including site and reading widths. These sync with your account when signed in.</td></tr>
+    <tr><td><code>arabdev.editor.v1.*</code></td><td>Local storage</td><td>A recovery copy for the current account and document. It can remain on the device after sign-out.</td></tr>
+    <tr><td><code>mui-color-scheme-light</code>, <code>mui-color-scheme-dark</code></td><td>Local storage</td><td>Older versions stored theme choices here. These entries may still appear in your browser. The current interface uses <code>arabdev.mode</code>.</td></tr>
     <tr><td><code>react-router-scroll-positions</code></td><td>Session storage</td><td>Remembers your scroll position when you go back. Cleared when the tab closes.</td></tr>
   </tbody>
 </table>
@@ -1030,12 +1032,12 @@
 </article>
 
 <!-- ================================================================== ACCOUNT SECURITY -->
-<article class="wiki-article surface" id="account-security" data-title="Account security">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Trust and safety</div>
+<article class="panel panel-default wiki-article surface" id="account-security" data-title="Account security">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Trust and safety</li></ol>
 <h1 class="page-title">Account security</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>How ArabDev protects your account, and what you can do to help.</p>
 
 <h2 id="account-security-passwords">How passwords are stored</h2>
@@ -1057,7 +1059,7 @@
   <li>can be sent again after 60 seconds, up to four times. Only the newest code works.</li>
 </ul>
 <p>Typing the sixth digit submits the code; you do not need to press a button. ArabDev stores only a keyed hash of each code, never the code itself.</p>
-<div class="callout warning"><span class="callout-title">Never share a code</span><p>ArabDev will never ask you for a code or your password, by email, message or anywhere else. If someone asks, it is an attempt to take over your account.</p></div>
+<div class="alert callout warning"><span class="callout-title">Never share a code</span><p>ArabDev will never ask you for a code or your password, by email, message or anywhere else. If someone asks, it is an attempt to take over your account.</p></div>
 <h3 id="account-security-alerts">Security alerts</h3>
 <p>ArabDev emails you when your password changes and when a new browser signs in, with the browser and network address it used, so you can tell whether it was you. When your email address changes, the <em>old</em> address is always told. You can switch the other alerts off under <a href="#settings-security-signin">Settings → Security</a>.</p>
 
@@ -1112,8 +1114,8 @@
 
 <h2 id="account-security-limits">Protection against guessing and abuse</h2>
 <p>ArabDev limits how often sensitive actions can be repeated. When a limit is reached you see "Too many attempts. Wait a moment and try again." The limits are shared by all of ArabDev's servers, and the network address they count is the one ArabDev's own hosting recorded, which a visitor cannot fake.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Action</th><th scope="col">Limit per network</th></tr></thead>
   <tbody>
     <tr><td>Sign in</td><td>10 per minute</td></tr>
@@ -1139,8 +1141,8 @@
 </table>
 </div>
 <p>Some limits also apply to each account, however many networks the attempts come from:</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Action</th><th scope="col">Limit per account</th></tr></thead>
   <tbody>
     <tr><td>Sign in</td><td>8 attempts per 15 minutes</td></tr>
@@ -1173,12 +1175,12 @@
 </article>
 
 <!-- ================================================================== ADS -->
-<article class="wiki-article surface" id="ads" data-title="Ads on ArabDev">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Trust and safety</div>
+<article class="panel panel-default wiki-article surface" id="ads" data-title="Ads on ArabDev">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Trust and safety</li></ol>
 <h1 class="page-title">Ads on ArabDev</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev shows ads to pay for its servers. Most come from Google AdSense; sponsors who deal with us directly and ArabDev's own notices fill the rest. They have fixed places, are always labelled, and are never put inside posts or comments.</p>
 
 <h2 id="ads-placement">Where ads appear</h2>
@@ -1217,12 +1219,12 @@
 </article>
 
 <!-- ================================================================== COMMUNITY GUIDELINES -->
-<article class="wiki-article surface" id="community-guidelines" data-title="Community guidelines">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Trust and safety</div>
+<article class="panel panel-default wiki-article surface" id="community-guidelines" data-title="Community guidelines">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Trust and safety</li></ol>
 <h1 class="page-title">Community guidelines</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev works best when it stays technical, generous and respectful. These guidelines describe what that means in practice.</p>
 
 <h2 id="community-guidelines-do">Do</h2>
@@ -1283,12 +1285,12 @@
 </article>
 
 <!-- ================================================================== ACCESSIBILITY AND LANGUAGES -->
-<article class="wiki-article surface" id="accessibility-and-languages" data-title="Accessibility and languages">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Help</div>
+<article class="panel panel-default wiki-article surface" id="accessibility-and-languages" data-title="Accessibility and languages">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Help</li></ol>
 <h1 class="page-title">Accessibility and languages</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev aims to be usable by everyone, with any input method and in either of its languages.</p>
 
 <h2 id="accessibility-and-languages-languages">Arabic and English</h2>
@@ -1329,12 +1331,12 @@
 </article>
 
 <!-- ================================================================== FAQ -->
-<article class="wiki-article surface" id="faq" data-title="Frequently asked questions">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Start here</div>
+<article class="panel panel-default wiki-article surface" id="faq" data-title="Frequently asked questions">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
 <h1 class="page-title">Frequently asked questions</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="faq-account">Account</h2>
 <h3 id="faq-free">Is ArabDev free?</h3>
@@ -1402,17 +1404,17 @@
 </article>
 
 <!-- ================================================================== TROUBLESHOOTING -->
-<article class="wiki-article surface" id="troubleshooting" data-title="Troubleshooting">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Help</div>
+<article class="panel panel-default wiki-article surface" id="troubleshooting" data-title="Troubleshooting">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Help</li></ol>
 <h1 class="page-title">Troubleshooting</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Common problems and how to fix them. Messages are quoted as they appear in the English interface.</p>
 
 <h2 id="troubleshooting-signin">Signing in</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Message or symptom</th><th scope="col">What to do</th></tr></thead>
   <tbody>
     <tr><td>"Email or password is incorrect."</td><td>Check the email for typos and make sure Caps Lock is off. If you are unsure of your password, use Forgot password?</td></tr>
@@ -1431,8 +1433,8 @@
 </div>
 
 <h2 id="troubleshooting-signup">Creating an account</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Message</th><th scope="col">Meaning</th></tr></thead>
   <tbody>
     <tr><td>"This username is already taken."</td><td>Someone else has it. Try adding numbers or an underscore.</td></tr>
@@ -1446,8 +1448,8 @@
 </div>
 
 <h2 id="troubleshooting-uploads">Uploading images</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
   <tbody>
     <tr><td>"Images must be 5 MB or smaller."</td><td>Export the image at a smaller size or lower quality.</td></tr>
@@ -1481,17 +1483,17 @@
 </article>
 
 <!-- ================================================================== CONTACT -->
-<article class="wiki-article surface" id="contact" data-title="Contact and support">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Help</div>
+<article class="panel panel-default wiki-article surface" id="contact" data-title="Contact and support">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Help</li></ol>
 <h1 class="page-title">Contact and support</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev has two email addresses, one for getting help and one for everything else. Write in Arabic or English; a person reads every message. The same information is on the app's own <a href="https://arabdev.site/contact" dir="ltr">Contact page</a>, and <a href="https://arabdev.site/about" dir="ltr">About ArabDev</a> explains who runs the platform.</p>
 
 <h2 id="contact-addresses">Which address to use</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Address</th><th scope="col">Write to it about</th></tr></thead>
   <tbody>
     <tr><td><a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a></td><td>Problems with your account, signing in or password resets; bugs and anything that does not work as described in this wiki; reporting posts, comments or profiles that break the <a href="#community-guidelines">community guidelines</a>; security problems; privacy requests such as a copy of your data.</td></tr>
@@ -1499,7 +1501,7 @@
   </tbody>
 </table>
 </div>
-<div class="callout tip"><span class="callout-title">Not sure?</span><p>If something is broken or blocking you, use support. For anything you would like to discuss, say hi.</p></div>
+<div class="alert callout tip"><span class="callout-title">Not sure?</span><p>If something is broken or blocking you, use support. For anything you would like to discuss, say hi.</p></div>
 
 <h2 id="contact-support">Getting support</h2>
 <p>To help us answer quickly:</p>
@@ -1531,8 +1533,8 @@
 </ul>
 
 <h2 id="contact-sites">ArabDev addresses</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Address</th><th scope="col">What it is</th></tr></thead>
   <tbody>
     <tr><td><a href="https://arabdev.site/" dir="ltr">arabdev.site</a></td><td>The homepage: what ArabDev is, and the latest posts from the community. Open to everyone.</td></tr>
@@ -1551,12 +1553,12 @@
 </article>
 
 <!-- ================================================================== GLOSSARY -->
-<article class="wiki-article surface" id="glossary" data-title="Glossary">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › Start here</div>
+<article class="panel panel-default wiki-article surface" id="glossary" data-title="Glossary">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
 <h1 class="page-title">Glossary</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <dl>
   <dt><strong>Authenticator app</strong></dt><dd>A phone app, such as Google Authenticator, that makes a new six-digit sign-in code every 30 seconds. Optional; see <a href="#account-security-two-factor">Authenticator app</a>.</dd>
   <dt><strong>Bookmark</strong></dt><dd>A private save of a post, listed on your Bookmarks page and the Saved tab of your profile.</dd>
@@ -1587,21 +1589,34 @@
 <p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
 </article>
 
+<article class="panel panel-default wiki-article surface" id="release-141" data-title="Sorting and filtering bookmarks">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
+<h1 class="page-title">Sorting and filtering bookmarks (1.4.1)</h1>
+</header>
+<div class="panel-body prose"><p>Open Bookmarks and choose a collection or keep all saved posts in view. Select “With a private note” to revisit posts you annotated. Select “Oldest saves first” to start where your reading list began. You can use both options together. Open “Manage collections” to create a collection or rename or delete the selected one.</p><h2 id="site-width">Site width in version 1.4.1</h2><p>The homepage, navigation bar and feed now use more of the screen. Choose standard, wide or full site width from the customization control or Appearance page. Article reading width has its own setting. Wide is the default layout.</p></div></article>
+<article class="panel panel-default wiki-article surface" id="release-14" data-title="What is new in 1.4">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
+<h1 class="page-title">What is new in 1.4</h1>
+</header>
+<div class="panel-body prose"><p>Open Make it yours from the sliders icon, including as a guest. Choose an accent, Tajawal, Alexandria or your device font, text size 14–20, and a plain, dotted, grid or tinted background. Choose compact cards and a wider reader too. Choices persist locally and sync with your account.</p><p>Explore separates latest posts, trending and editorial picks. Trending has explicit week, month or all-time ranges. Filter by type, language and unanswered questions. Projects and Developers have their own pages. Followed topics improve For you.</p><p>Publish an article, question, project or note. Projects can include repository and demo URLs; organize posts into numbered series from My series. Drafts autosave after a pause, with a local recovery per account and document. A conflict between tabs stops saving: copy your edits or keep recovery and reload to compare. Editing a published post never publishes automatically.</p><p>Use the table of contents, copy highlighted code, and open full images. Question authors can accept an answer. Organize bookmarks into collections with private notes; deleting a collection keeps saved posts. Account exports include this data.</p><p>GitHub sign-in appears when configured by the operator. Matching email addresses never link accounts automatically: sign in normally, then link GitHub in Security settings after confirming your password. Two-factor verification still applies. New GitHub accounts receive a generated username and can set a password through email password reset.</p><p>The weekly digest is opt-in and disabled by default for operators. When enabled, subscribe in Notifications; each message includes an unsubscribe confirmation link. Auto-hide counts reports from verified accounts at least seven days old that are not restricted, excluding accounts with three dismissed reports in 90 days. Every report remains available for review.</p></div></article>
+
 <!-- ================================================================== DEVELOPERS OVERVIEW -->
-<article class="wiki-article surface" id="developers-overview" data-title="Architecture overview">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › For developers</div>
+<article class="panel panel-default wiki-article surface" id="developers-overview" data-title="Architecture overview">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>For developers</li></ol>
 <h1 class="page-title">Architecture overview</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev is a single-page web application backed by a REST API. This article describes how the pieces fit together.</p>
 
 <h2 id="developers-overview-stack">Technology</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th></tr></thead>
   <tbody>
-    <tr><td>User interface</td><td>React 19, TypeScript, Material UI 9, Emotion (with a right-to-left style plugin)</td></tr>
+    <tr><td>User interface</td><td>React 19, JavaScript and JSX, Base UI, React Suite and CSS</td></tr>
     <tr><td>Routing and data</td><td>React Router 8, TanStack Query 5, Axios</td></tr>
     <tr><td>Editor</td><td>TipTap 3 (ProseMirror)</td></tr>
     <tr><td>Languages</td><td>i18next with <code>ar.json</code> and <code>en.json</code></td></tr>
@@ -1657,12 +1672,12 @@
   <li><code>src/layouts/</code>: AppLayout, Navbar, Sidebar, RightSidebar and MobileNavigation.</li>
   <li><code>src/pages/</code>: route components, loaded on demand.</li>
   <li><code>scripts/prerender.mjs</code>: runs after the build and writes the homepage, About and Contact text into their HTML, taken from the same translation files the app uses, so those pages can be read without JavaScript.</li>
-  <li><code>src/theme/</code>: colors, typography, tokens and the Material UI theme.</li>
+  <li><code>src/theme/</code>: ArabDev colors, typography and shared light and dark styles.</li>
 </ul>
 
 <h2 id="developers-overview-database">Database tables</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Table</th><th scope="col">Holds</th></tr></thead>
   <tbody>
     <tr><td><code>users</code></td><td>Accounts: username, email, password hash, flags, token version, authenticator app key (encrypted)</td></tr>
@@ -1700,16 +1715,15 @@ npm run format:check
 npm run build</code></pre>
 <p><a href="https://github.com/fut0r/Arabdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> explains how the code is organised and what a pull request needs.</p>
 </div>
-<p class="article-footer">Describes ArabDev 1.3.2 · Last updated 18 October 2026</p>
 </article>
 
 <!-- ================================================================== SELF-HOSTING -->
-<article class="wiki-article surface" id="self-hosting" data-title="Running and self-hosting">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › For developers</div>
+<article class="panel panel-default wiki-article surface" id="self-hosting" data-title="Running and self-hosting">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>For developers</li></ol>
 <h1 class="page-title">Running and self-hosting</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="self-hosting-local">Running locally</h2>
 <pre><code># Backend
@@ -1729,8 +1743,8 @@ npm run dev                   # http://localhost:5173</code></pre>
 <p>The development server forwards <code>/api</code> and <code>/media</code> to the API on port 8000 and serves this wiki, the privacy policy and the patch notes at <code>/wiki/</code>, <code>/privacy/</code> and <code>/patch-notes/</code>.</p>
 
 <h2 id="self-hosting-config">Configuration</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
   <tbody>
     <tr><td><code>SECRET_KEY</code></td><td>development value</td><td>Signs access tokens. Required in production.</td></tr>
@@ -1797,12 +1811,12 @@ npm run dev                   # http://localhost:5173</code></pre>
 </article>
 
 <!-- ================================================================== API REFERENCE -->
-<article class="wiki-article surface" id="api-reference" data-title="API reference">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › For developers</div>
+<article class="panel panel-default wiki-article surface" id="api-reference" data-title="API reference">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>For developers</li></ol>
 <h1 class="page-title">API reference</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>Everything the app does goes through a versioned REST API under <code>/api/v1</code>. Interactive documentation is served at <code>/api/docs</code> (Swagger UI) and <code>/api/redoc</code>, and the machine-readable description at <code>/api/v1/openapi.json</code>.</p>
 
 <h2 id="api-reference-auth">Authentication</h2>
@@ -1824,8 +1838,8 @@ npm run dev                   # http://localhost:5173</code></pre>
 <p>Common codes include <code>invalid_credentials</code>, <code>token_invalid</code>, <code>session_expired</code>, <code>rate_limited</code>, <code>username_taken</code>, <code>email_taken</code>, <code>password_too_weak</code>, <code>post_empty</code>, <code>not_post_author</code>, <code>cannot_repost_own</code>, <code>cannot_follow_self</code>, <code>follow_lists_private</code>, <code>file_too_large</code>, <code>file_not_image</code>, <code>media_not_owned</code>, <code>code_invalid</code>, <code>code_expired</code>, <code>code_used</code>, <code>code_attempts_exhausted</code>, <code>code_resend_too_soon</code>, <code>turnstile_missing</code>, <code>turnstile_expired</code>, <code>turnstile_failed</code>, <code>human_check_required</code>, <code>too_many_links</code>, <code>risky_link</code>, <code>duplicate_post</code>, <code>duplicate_comment</code> and <code>email_disposable</code>.</p>
 
 <h2 id="api-reference-endpoints">Endpoints</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">Group</th><th scope="col">Endpoints</th></tr></thead>
   <tbody>
     <tr><td>Authentication</td><td><code>GET /auth/config</code>, <code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>POST /auth/verify</code>, <code>POST /auth/resend</code>, <code>POST /auth/refresh</code>, <code>POST /auth/logout</code>, <code>GET /auth/availability</code>, <code>POST /auth/forgot-password</code>, <code>POST /auth/reset-password</code></td></tr>
@@ -1869,12 +1883,12 @@ Content-Type: application/json
 </article>
 
 <!-- ================================================================== CONTRIBUTING AND LICENSE -->
-<article class="wiki-article surface" id="contributing-and-license" data-title="Contributing and license">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">Main page</a> › For developers</div>
+<article class="panel panel-default wiki-article surface" id="contributing-and-license" data-title="Contributing and license">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>For developers</li></ol>
 <h1 class="page-title">Contributing and license</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="contributing-and-license-license">The license</h2>
 <p>ArabDev is free software released under the <a href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">GNU General Public License, version 3 or later</a> (GPL-3.0-or-later). In short:</p>
@@ -1908,34 +1922,36 @@ Content-Type: application/json
 </article>
 
 <nav class="prev-next" data-prev-next aria-label="Previous and next article">
-  <a class="prev" href="#main-page" hidden></a>
-  <a class="next" href="#getting-started" hidden></a>
+  <ul class="pagination">
+    <li><a class="prev" href="#main-page" hidden></a></li>
+    <li><a class="next" href="#getting-started" hidden></a></li>
+  </ul>
 </nav>
 </main>
 
 <aside class="aside" aria-label="About this article">
-  <section class="surface" data-toc-card hidden>
-    <h2 class="surface-heading">On this page</h2>
+  <section class="panel panel-default surface" data-toc-card hidden>
+    <h2 class="panel-heading surface-heading">On this page</h2>
     <ol class="link-list" data-toc></ol>
   </section>
-  <section class="surface">
-    <h2 class="surface-heading">ArabDev</h2>
+  <section class="panel panel-default surface">
+    <h2 class="panel-heading surface-heading">ArabDev</h2>
     <dl class="facts">
-    <div><dt>Latest release</dt><dd>1.3.2, 18 Oct 2026</dd></div>
+    <div><dt>Latest release</dt><dd>1.4.1, 23 Nov 2026</dd></div>
     <div><dt>First release</dt><dd>1.0.0, 19 Sep 2026</dd></div>
     <div><dt>Languages</dt><dd>Arabic, English</dd></div>
     <div><dt>License</dt><dd>GNU GPL v3</dd></div>
     </dl>
   </section>
-  <section class="surface">
-    <h2 class="surface-heading">Need help?</h2>
-    <div class="surface-body"><p>Write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> about your account, a bug or a report, and to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> about anything else.</p></div>
+  <section class="panel panel-default surface">
+    <h2 class="panel-heading surface-heading">Need help?</h2>
+    <div class="panel-body surface-body"><p>Write to <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> about your account, a bug or a report, and to <a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> about anything else.</p></div>
   </section>
 </aside>
 </div>
 
 <footer class="footer">
-  <div class="footer-inner">
+  <div class="container footer-inner">
     <div>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <p>© 2026 ArabDev · Open source under the GNU GPL v3</p>
@@ -1949,6 +1965,9 @@ Content-Type: application/json
     </nav>
   </div>
 </footer>
+<script src="../assets/vendor/jquery-3.8.0/jquery.min.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/transition.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/collapse.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/wiki.js"></script>
 </body>

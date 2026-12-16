@@ -15,105 +15,105 @@
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="../assets/vendor/bootstrap-3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/font-awesome-4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/wiki.css">
 </head>
 <body data-site-name="ويكي ArabDev">
 <a class="skip" href="#content">انتقل إلى المقالة</a>
 
-<header class="appbar">
-  <div class="appbar-inner">
+<header class="navbar navbar-default appbar">
+  <div class="container appbar-inner">
     <div class="appbar-start">
-      <button class="icon-button menu-button" type="button" data-menu aria-label="افتح قائمة المقالات" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></svg></button>
+      <button class="btn icon-button menu-button" type="button" data-menu data-toggle="collapse" data-target="#doc-navigation" aria-controls="doc-navigation" aria-label="افتح قائمة المقالات" aria-expanded="false"><span class="fa fa-bars" aria-hidden="true"></span></button>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <a class="site-name" href="#main-page">الويكي</a>
     </div>
     <div class="search" role="search">
-      <label class="search-field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg><input type="search" data-search placeholder="ابحث في الويكي" aria-label="ابحث في الويكي" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"></label>
+      <label class="search-field input-group"><span class="input-group-addon"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></span><input class="form-control" type="search" dir="auto" data-search placeholder="ابحث في الويكي" aria-label="ابحث في الويكي" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"></label>
       <div class="popup" id="search-results" role="listbox" data-search-results hidden></div>
     </div>
     <div class="appbar-actions">
-      <a class="button" href="../en/" data-lang-switch lang="en" hreflang="en"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg><span class="lang-label">English</span></a>
-      <button class="icon-button" type="button" data-theme-toggle aria-label="التبديل بين الفاتح والداكن"><svg class="icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"/></svg></button>
-      <a class="button button-contained open-app" href="https://arabdev.site/dashboard">افتح ArabDev</a>
+      <a class="btn language" href="../en/" data-lang-switch lang="en" hreflang="en"><span class="fa fa-globe" aria-hidden="true"></span><span class="lang-label">English</span></a>
+      <button class="btn icon-button" type="button" data-theme-toggle aria-label="التبديل بين الفاتح والداكن"><span class="fa fa-moon-o theme-icon-light" aria-hidden="true"></span><span class="fa fa-sun-o theme-icon-dark" aria-hidden="true"></span></button>
+      <a class="btn btn-primary open-app" href="https://arabdev.site/dashboard">افتح ArabDev</a>
     </div>
   </div>
 </header>
 
-<div class="page">
-<nav class="nav" aria-label="مقالات الويكي">
+<div class="container page">
+<nav class="nav collapse" id="doc-navigation" aria-label="مقالات الويكي">
   <h2 class="nav-heading">ابدأ من هنا</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#release-141">ترتيب المحفوظات وتصفيتها (1.4.1)</a></li>
-    <li><a class="nav-link" href="#release-14">ما الجديد في 1.4</a></li>
-    <li><a class="nav-link" href="#main-page">الصفحة الرئيسية</a></li>
-    <li><a class="nav-link" href="#getting-started">البداية</a></li>
-    <li><a class="nav-link" href="#faq">الأسئلة الشائعة</a></li>
-    <li><a class="nav-link" href="#glossary">مسرد المصطلحات</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#main-page">الصفحة الرئيسية</a></li>
+    <li><a class="list-group-item nav-link" href="#getting-started">البداية</a></li>
+    <li><a class="list-group-item nav-link" href="#faq">الأسئلة الشائعة</a></li>
+    <li><a class="list-group-item nav-link" href="#glossary">مسرد المصطلحات</a></li>
+    <li><a class="list-group-item nav-link" href="#release-141">ترتيب المحفوظات وتصفيتها (1.4.1)</a></li>
+    <li><a class="list-group-item nav-link" href="#release-14">ما الجديد في 1.4</a></li>
   </ul>
   <h2 class="nav-heading">استخدام ArabDev</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#profiles">الملفات الشخصية</a></li>
-    <li><a class="nav-link" href="#home-feed">الصفحة الرئيسية للمنشورات</a></li>
-    <li><a class="nav-link" href="#writing-posts">كتابة المنشورات</a></li>
-    <li><a class="nav-link" href="#formatting-reference">مرجع التنسيق</a></li>
-    <li><a class="nav-link" href="#tags-and-interests">الوسوم والاهتمامات</a></li>
-    <li><a class="nav-link" href="#comments-and-interactions">التعليقات والتفاعلات</a></li>
-    <li><a class="nav-link" href="#following-and-discovery">المتابعة والاستكشاف</a></li>
-    <li><a class="nav-link" href="#search">البحث</a></li>
-    <li><a class="nav-link" href="#notifications">الإشعارات</a></li>
-    <li><a class="nav-link" href="#settings">الإعدادات</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#profiles">الملفات الشخصية</a></li>
+    <li><a class="list-group-item nav-link" href="#home-feed">الصفحة الرئيسية للمنشورات</a></li>
+    <li><a class="list-group-item nav-link" href="#writing-posts">كتابة المنشورات</a></li>
+    <li><a class="list-group-item nav-link" href="#formatting-reference">مرجع التنسيق</a></li>
+    <li><a class="list-group-item nav-link" href="#tags-and-interests">الوسوم والاهتمامات</a></li>
+    <li><a class="list-group-item nav-link" href="#comments-and-interactions">التعليقات والتفاعلات</a></li>
+    <li><a class="list-group-item nav-link" href="#following-and-discovery">المتابعة والاستكشاف</a></li>
+    <li><a class="list-group-item nav-link" href="#search">البحث</a></li>
+    <li><a class="list-group-item nav-link" href="#notifications">الإشعارات</a></li>
+    <li><a class="list-group-item nav-link" href="#settings">الإعدادات</a></li>
   </ul>
   <h2 class="nav-heading">الثقة والأمان</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#privacy-and-safety">الخصوصية والأمان</a></li>
-    <li><a class="nav-link" href="#account-security">أمان الحساب</a></li>
-    <li><a class="nav-link" href="#ads">الإعلانات في ArabDev</a></li>
-    <li><a class="nav-link" href="#community-guidelines">إرشادات المجتمع</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#privacy-and-safety">الخصوصية والأمان</a></li>
+    <li><a class="list-group-item nav-link" href="#account-security">أمان الحساب</a></li>
+    <li><a class="list-group-item nav-link" href="#ads">الإعلانات في ArabDev</a></li>
+    <li><a class="list-group-item nav-link" href="#community-guidelines">إرشادات المجتمع</a></li>
   </ul>
   <h2 class="nav-heading">المساعدة</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#accessibility-and-languages">سهولة الوصول واللغات</a></li>
-    <li><a class="nav-link" href="#troubleshooting">حل المشكلات</a></li>
-    <li><a class="nav-link" href="#contact">التواصل والدعم</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#accessibility-and-languages">سهولة الوصول واللغات</a></li>
+    <li><a class="list-group-item nav-link" href="#troubleshooting">حل المشكلات</a></li>
+    <li><a class="list-group-item nav-link" href="#contact">التواصل والدعم</a></li>
   </ul>
   <h2 class="nav-heading">للمطورين</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link" href="#developers-overview">نظرة على البنية</a></li>
-    <li><a class="nav-link" href="#self-hosting">التشغيل والاستضافة الذاتية</a></li>
-    <li><a class="nav-link" href="#api-reference">مرجع الـ API</a></li>
-    <li><a class="nav-link" href="#contributing-and-license">المساهمة والترخيص</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#developers-overview">نظرة على البنية</a></li>
+    <li><a class="list-group-item nav-link" href="#self-hosting">التشغيل والاستضافة الذاتية</a></li>
+    <li><a class="list-group-item nav-link" href="#api-reference">مرجع الـ API</a></li>
+    <li><a class="list-group-item nav-link" href="#contributing-and-license">المساهمة والترخيص</a></li>
   </ul>
   <h2 class="nav-heading">روابط أخرى</h2>
-  <ul class="nav-list">
-    <li><a class="nav-link nav-external" href="https://privacy.arabdev.site/ar/" target="_blank" rel="noopener">سياسة الخصوصية</a></li>
-    <li><a class="nav-link nav-external" href="https://patch.arabdev.site/ar/" target="_blank" rel="noopener">ملاحظات الإصدار</a></li>
-    <li><a class="nav-link nav-external" href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">رخصة GNU GPL الإصدار 3</a></li>
+  <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link nav-external" href="https://privacy.arabdev.site/ar/" target="_blank" rel="noopener">سياسة الخصوصية</a></li>
+    <li><a class="list-group-item nav-link nav-external" href="https://patch.arabdev.site/ar/" target="_blank" rel="noopener">ملاحظات الإصدار</a></li>
+    <li><a class="list-group-item nav-link nav-external" href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">رخصة GNU GPL الإصدار 3</a></li>
   </ul>
 </nav>
 
 <main class="main" id="content" tabindex="-1">
 
 <!-- ================================================================== الصفحة الرئيسية -->
-<article class="wiki-article surface" id="release-141" data-title="ترتيب المحفوظات وتصفيتها"><h1>ترتيب المحفوظات وتصفيتها (1.4.1)</h1><div class="prose"><p>افتح المحفوظات واختر مجموعة أو اعرض كل المنشورات. فعّل «بملاحظة خاصة» للرجوع إلى ما دوّنته، أو «الأقدم حفظًا أولًا» لبدء القراءة من أول منشور حفظته. يمكنك الجمع بين الخيارين. افتح «إدارة المجموعات» لإنشاء مجموعة أو تغيير اسم المجموعة المحددة أو حذفها.</p><h2 id="site-width">عرض الموقع في الإصدار 1.4.1</h2><p>تستخدم الرئيسية وشريط التنقّل والموجز الآن مساحة أوسع. من أيقونة التخصيص أو صفحة المظهر اختر عرض الموقع: قياسي أو واسع أو كامل الشاشة. يبقى عرض قراءة المقال خيارًا مستقلًا. العرض الواسع هو الإعداد الافتراضي.</p></div></article>
-<article class="wiki-article surface" id="release-14" data-title="ما الجديد في 1.4"><h1>ما الجديد في 1.4</h1><div class="prose"><p>افتح «خصّص تجربتك» من أيقونة لوحة الألوان، حتى بدون حساب. اختر لونًا رئيسيًا، وخط تجوال أو الإسكندرية أو خط الجهاز، وحجم 14–20، وخلفية بسيطة أو نقاط أو شبكة أو تدرج. يمكنك أيضًا اختيار بطاقات مدمجة وعرض قراءة أوسع. تُحفظ الاختيارات محليًا وتُزامن للحساب عند الدخول.</p><p>تقدم صفحة الاستكشاف الأحدث والرائج واختيارات التحرير. للرائج فترة صريحة: أسبوع أو شهر أو كل الأوقات. صفِّ حسب نوع المحتوى ولغته والأسئلة التي لم تُقبل لها إجابة. معرض المشاريع ودليل المطورين صفحتان مستقلتان. متابعة الوسوم تحسن «لك».</p><p>اختر مقالًا أو سؤالًا أو مشروعًا أو ملاحظة عند الكتابة. للمشروعات روابط المستودع والتجربة، ويمكن تنظيم المقالات في سلاسل مرقمة من «سلاسلي». تُحفظ المسودة بعد التوقف عن الكتابة، وتوجد نسخة استعادة محلية لكل حساب ومستند. تعرض التعارضات بين التبويبات تنبيهًا؛ انسخ التعديلات أو أبقِ نسخة الاستعادة وأعد التحميل للمقارنة. تحرير منشور منشور لا ينشر تلقائيًا.</p><p>اقرأ عبر فهرس العناوين وانسخ الكود الملون وافتح الصور كاملة. يستطيع صاحب السؤال قبول إجابة. نظّم المحفوظات في مجموعات مع ملاحظات خاصة؛ حذف المجموعة لا يحذف المحفوظات. تشمل نسخة بيانات الحساب هذه المعلومات.</p><p>قد يتاح الدخول عبر GitHub إذا فعّله المشغّل. لا تُربط الحسابات تلقائيًا عبر تشابه البريد: سجّل دخولك الحالي ثم اربط GitHub من إعدادات الأمان مع تأكيد كلمة المرور. يبقى التحقق الثنائي فعالًا. الحساب الجديد عبر GitHub يحصل على اسم مستخدم مولد، ويمكن ضبط كلمة مرور عبر استعادتها بالبريد المؤكد.</p><p>النشرة الأسبوعية اختيارية ومعطلة افتراضيًا للمشغّل. عند تفعيلها يمكن الاشتراك من الإشعارات؛ كل رسالة تحمل رابط إلغاء يتطلب تأكيدًا. تُحتسب للإخفاء التلقائي بلاغات الحسابات المؤكدة التي مضى عليها سبعة أيام وليست مقيدة، مع استبعاد الحسابات ذات ثلاثة بلاغات مرفوضة خلال 90 يومًا. كل البلاغات تصل للمراجعة.</p></div></article>
-<article class="wiki-article surface" id="main-page" data-title="الصفحة الرئيسية">
-<header class="page-header">
+<article class="panel panel-default wiki-article surface" id="main-page" data-title="الصفحة الرئيسية">
+<header class="panel-heading page-header">
 <h1 class="page-title">ويكي ArabDev</h1>
 <p class="page-lead">كيف يعمل ArabDev، لمن يستخدمه ولمن يبنيه.</p>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p><strong>ArabDev</strong> موقع اجتماعي ينشر فيه المطوّرون مقالات تقنية، ويتابع بعضهم بعضًا، ويتناقشون في الكود عبر التعليقات. صُنع للناطقين بالعربية أولًا: تعمل الواجهة من اليمين إلى اليسار بالعربية ومن اليسار إلى اليمين بالإنجليزية، ويمكن أن يجمع المنشور الواحد اللغتين، لأن كل فقرة تأخذ اتجاهها بنفسها.</p>
 <p>اختر مقالة من القائمة، أو ابحث من المربع في الأعلى (اضغط <kbd>/</kbd>). يُفتح الويكي في تبويب مستقل لتبقيه بجانب ArabDev.</p>
 
 <h2 id="main-page-start">إن كنت جديدًا</h2>
-<ul class="row-list">
-  <li><a href="#getting-started"><strong>البداية</strong><span>أنشئ حسابًا، وأكمل خطوات الإعداد في زيارتك الأولى، واعثر على من تتابعه.</span></a></li>
-  <li><a href="#writing-posts"><strong>كتابة المنشورات</strong><span>العناوين والكود والجداول والروابط والصور والوسوم والمسوّدات والمعاينة.</span></a></li>
-  <li><a href="#home-feed"><strong>الصفحة الرئيسية للمنشورات</strong><span>ما الذي تعرضه «لك» و«المتابَعون» و«الأحدث»، وبأي ترتيب.</span></a></li>
-  <li><a href="#account-security"><strong>أمان الحساب</strong><span>رموز الدخول، وتطبيق المصادقة، ورموز الاسترداد، والجلسات.</span></a></li>
-  <li><a href="#privacy-and-safety"><strong>الخصوصية والأمان</strong><span>ما هو عام وما هو خاص، وحظر الأشخاص.</span></a></li>
-  <li><a href="#faq"><strong>الأسئلة الشائعة</strong><span>إجابات قصيرة عن أكثر الأسئلة تكرارًا.</span></a></li>
+<ul class="row-list list-group">
+  <li><a class="list-group-item" href="#getting-started"><strong>البداية</strong><span>أنشئ حسابًا، وأكمل خطوات الإعداد في زيارتك الأولى، واعثر على من تتابعه.</span></a></li>
+  <li><a class="list-group-item" href="#writing-posts"><strong>كتابة المنشورات</strong><span>العناوين والكود والجداول والروابط والصور والوسوم والمسوّدات والمعاينة.</span></a></li>
+  <li><a class="list-group-item" href="#home-feed"><strong>الصفحة الرئيسية للمنشورات</strong><span>ما الذي تعرضه «لك» و«المتابَعون» و«الأحدث»، وبأي ترتيب.</span></a></li>
+  <li><a class="list-group-item" href="#account-security"><strong>أمان الحساب</strong><span>رموز الدخول، وتطبيق المصادقة، ورموز الاسترداد، والجلسات.</span></a></li>
+  <li><a class="list-group-item" href="#privacy-and-safety"><strong>الخصوصية والأمان</strong><span>ما هو عام وما هو خاص، وحظر الأشخاص.</span></a></li>
+  <li><a class="list-group-item" href="#faq"><strong>الأسئلة الشائعة</strong><span>إجابات قصيرة عن أكثر الأسئلة تكرارًا.</span></a></li>
 </ul>
 
 <h2 id="main-page-featured">الكتابة بلغتين</h2>
@@ -132,8 +132,8 @@
 </ul>
 
 <h2 id="main-page-sections">كل المقالات</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">القسم</th><th scope="col">المقالات</th></tr></thead>
   <tbody>
     <tr><td>ابدأ من هنا</td><td><a href="#getting-started">البداية</a> · <a href="#faq">الأسئلة الشائعة</a> · <a href="#glossary">مسرد المصطلحات</a></td></tr>
@@ -146,19 +146,18 @@
 </div>
 
 <h2 id="main-page-about">عن هذا الويكي</h2>
-<p>يصف هذا الويكي الإصدار 1.3.2 من ArabDev. عندما يغيّر إصدار طريقة عمل شيء ما، تُحدَّث المقالة ويُذكر التغيير في <a href="https://patch.arabdev.site/ar/" target="_blank" rel="noopener">ملاحظات الإصدار</a>.</p>
+<p>تجد تفاصيل الإصدارات السابقة في <a href="https://patch.arabdev.site/ar/" target="_blank" rel="noopener">ملاحظات الإصدار</a>.</p>
 <p>الويكي صفحات HTML بسيطة، بلا حسابات ولا تعليقات ولا أدوات تحليل أو تتبّع. ويحفظ في متصفحك شيئين فقط: الوضع الفاتح أو الداكن، ولغتك.</p>
 </div>
-<p class="article-footer">يصف الإصدار 1.3.2 من ArabDev · آخر تحديث في 18 أكتوبر 2026</p>
 </article>
 
 <!-- ================================================================== البداية -->
-<article class="wiki-article surface" id="getting-started" data-title="البداية">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › ابدأ من هنا</div>
+<article class="panel panel-default wiki-article surface" id="getting-started" data-title="البداية">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
 <h1 class="page-title">البداية</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ترافقك هذه المقالة في دقائقك العشر الأولى على ArabDev: إنشاء الحساب، وتسجيل الدخول، وخطوات الإعداد الأربع التي تظهر في زيارتك الأولى، وما تفعله بعدها.</p>
 
 <h2 id="getting-started-account">إنشاء حساب</h2>
@@ -189,7 +188,7 @@
   <li>يجب ألا تكون مكررة أكثر من اللازم (تُرفض كلمة المرور المكوّنة من ثلاثة رموز مختلفة أو أقل).</li>
 </ul>
 <p>أسفل حقل كلمة المرور شريط يقيّم قوتها أثناء الكتابة: ضعيفة أو مقبولة أو جيدة أو قوية. يمنح الشريط أعلى تقييم لكلمات المرور الطويلة التي تجمع بين الحروف الكبيرة والصغيرة والأرقام والرموز. أما الخادم فيطبّق القواعد أعلاه دائمًا بغض النظر عمّا يعرضه الشريط.</p>
-<div class="callout tip"><span class="callout-title">نصيحة</span><p>عبارة مرور طويلة من أربع أو خمس كلمات غير مترابطة مع رقم تكون قوية وسهلة التذكّر. ومدير كلمات المرور أفضل من ذلك.</p></div>
+<div class="alert callout tip"><span class="callout-title">نصيحة</span><p>عبارة مرور طويلة من أربع أو خمس كلمات غير مترابطة مع رقم تكون قوية وسهلة التذكّر. ومدير كلمات المرور أفضل من ذلك.</p></div>
 
 <h2 id="getting-started-sign-in">تسجيل الدخول</h2>
 <p>سجّل الدخول ببريدك الإلكتروني وكلمة المرور، ثم أدخل الرمز المكوّن من ستة أرقام الذي يرسله ArabDev إلى بريدك. تأكيد الحساب الجديد يسجّل دخولك تلقائيًا، فلن تحتاج إلى هذه الصفحة إلا عند عودتك.</p>
@@ -223,8 +222,8 @@
 </ol>
 
 <h2 id="getting-started-navigation">التنقل في المنصة</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">حجم الشاشة</th><th scope="col">التنقل</th></tr></thead>
   <tbody>
     <tr><td>الشاشات الكبيرة (1200 بكسل فأكثر)</td><td>عمود تنقل بعناوين نصية (الرئيسية، استكشاف، الإشعارات، المحفوظات، الملف الشخصي، الإعدادات، وزر «منشور جديد»)، ثم العمود الرئيسي، ثم عمود جانبي فيه مطورون مقترحون وإعلان واحد والوسوم الشائعة.</td></tr>
@@ -239,12 +238,12 @@
 </article>
 
 <!-- ================================================================== الملفات الشخصية -->
-<article class="wiki-article surface" id="profiles" data-title="الملفات الشخصية">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="profiles" data-title="الملفات الشخصية">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">الملفات الشخصية</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>لكل عضو ملف شخصي عام على العنوان <code>/u/username</code>، مثل <code>/u/layla_dev</code>. يعرّف الملف بصاحبه، وبما يعمل عليه، وبما كتبه.</p>
 
 <h2 id="profiles-anatomy">ما الذي يعرضه الملف الشخصي</h2>
@@ -260,8 +259,8 @@
 </ul>
 
 <h2 id="profiles-tabs">تبويبات الملف الشخصي</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">التبويب</th><th scope="col">المحتوى</th><th scope="col">من يستطيع رؤيته</th></tr></thead>
   <tbody>
     <tr><td>المنشورات</td><td>المنشورات التي كتبها الشخص والتي أعاد نشرها، الأحدث نشاطًا أولًا، وتحمل إعادات النشر علامة توضّح ذلك.</td><td>الجميع</td></tr>
@@ -277,8 +276,8 @@
 
 <h2 id="profiles-editing">تعديل ملفك الشخصي</h2>
 <p>افتح <strong>تعديل الملف</strong> من ملفك الشخصي أو من قائمة الحساب. المحرر نفسه موجود أيضًا في <a href="#settings-profile">الإعدادات ← الملف الشخصي</a>.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الحقل</th><th scope="col">الحدود</th><th scope="col">ملاحظات</th></tr></thead>
   <tbody>
     <tr><td>الاسم الظاهر</td><td>من 1 إلى 50 حرفًا</td><td>بأي لغة، وتُحذف المسافات في بدايته ونهايته.</td></tr>
@@ -291,7 +290,7 @@
 </table>
 </div>
 <p>يبقى زر <strong>حفظ</strong> معطلًا حتى تغيّر شيئًا. وإذا كانت في حقل مشكلة، كاسم مستخدم محجوز، تظهر الرسالة أسفل ذلك الحقل.</p>
-<div class="callout warning"><span class="callout-title">تغيير اسم المستخدم</span><p>يتوقف رابط ملفك القديم عن العمل ويصبح الاسم القديم متاحًا للآخرين. أما الروابط التي شاركها الناس والإشارات في المنشورات القديمة فتبقى بالاسم القديم.</p></div>
+<div class="alert callout warning"><span class="callout-title">تغيير اسم المستخدم</span><p>يتوقف رابط ملفك القديم عن العمل ويصبح الاسم القديم متاحًا للآخرين. أما الروابط التي شاركها الناس والإشارات في المنشورات القديمة فتبقى بالاسم القديم.</p></div>
 
 <h2 id="profiles-picture">الصور الشخصية</h2>
 <ul>
@@ -310,13 +309,15 @@
 </article>
 
 <!-- ================================================================== الصفحة الرئيسية للمنشورات -->
-<article class="wiki-article surface" id="home-feed" data-title="الصفحة الرئيسية للمنشورات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="home-feed" data-title="الصفحة الرئيسية للمنشورات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">الصفحة الرئيسية للمنشورات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>الصفحة الرئيسية هي أول ما تراه بعد تسجيل الدخول. فيها ثلاثة تبويبات، وطريقة سريعة لبدء منشور، وصفحات مرقّمة بدل التمرير اللانهائي.</p>
+
+<p>على الشاشة الواسعة، تظهر الخلاصة بين اختصارات حسابك والمقترحات. وعلى الهاتف تظهر المنشورات في عمود واحد. يمكنك <a href="#site-width">تغيير عرض الموقع</a> من صفحة التخصيص.</p>
 
 <h2 id="home-feed-tabs">التبويبات الثلاثة</h2>
 <h3 id="home-feed-for-you">لك</h3>
@@ -340,13 +341,13 @@
   <li>روابط مرقّمة للصفحات مثل 1 2 3 … 20 على الشاشات الكبيرة، أو «الصفحة 2 من 5» على الهواتف.</li>
 </ul>
 <p>رقم الصفحة جزء من العنوان (<code>?page=2</code>)، فتستطيع العودة إلى المكان نفسه تمامًا. عند تغيير الصفحة يعود العرض إلى الأعلى، وتبقى الصفحة السابقة ظاهرة بلون باهت حتى تصل التالية، فلا تومض الشاشة فارغة.</p>
-<div class="callout note"><span class="callout-title">لماذا الصفحات؟</span><p>الصفحات تمنح القراءة نهاية طبيعية، وتسهّل العثور على منشور مرة أخرى، وتُبقي التطبيق خفيفًا، إذ لا يرسل الخادم أكثر من 20 منشورًا في المرة الواحدة.</p></div>
+<div class="alert callout note"><span class="callout-title">لماذا الصفحات؟</span><p>الصفحات تمنح القراءة نهاية طبيعية، وتسهّل العثور على منشور مرة أخرى، وتُبقي التطبيق خفيفًا، إذ لا يرسل الخادم أكثر من 20 منشورًا في المرة الواحدة.</p></div>
 
 <h2 id="home-feed-post-cards">شكل المنشور في الصفحة الرئيسية</h2>
 <ul>
   <li>صورة الكاتب واسمه الظاهر واسم المستخدم ومنذ متى نُشر (مرّر المؤشر لترى التاريخ والوقت الدقيقين)، وملاحظة «معدّل» إن عدّله الكاتب.</li>
   <li>العنوان، أو «بقلم» واسم الكاتب إن لم يكن للمنشور عنوان.</li>
-  <li>بداية المنشور. تُقتطع المنشورات الطويلة عند نحو 300 بكسل مع تلاشٍ خفيف ورابط <strong>اقرأ المزيد</strong>.</li>
+  <li>بداية المنشور. تظهر بداية المنشور الطويل مع رابط <strong>اقرأ المزيد</strong>.</li>
   <li>الصورة والرابط المرفقان إن وُجدا، ووسوم المنشور.</li>
   <li>صف الإجراءات: تعليق، إعادة نشر، إعجاب، حفظ، مشاركة، مع العدد بجانب كل منها عندما يكون أكبر من صفر.</li>
   <li>قائمة <strong>⋯</strong>: نسخ الرابط، أو تعديل منشورك أو حذفه، أو <a href="#community-guidelines-reporting">الإبلاغ</a> عن منشور غيرك.</li>
@@ -366,16 +367,15 @@
   <li>إن كان تبويب «المتابَعون» فارغًا ترى «لا جديد ممن تتابعهم» مع زر ينقلك إلى صفحة الاستكشاف لتجد مطورين.</li>
 </ul>
 </div>
-<p class="article-footer">يصف الإصدار 1.3.2 من ArabDev · آخر تحديث في 18 أكتوبر 2026</p>
 </article>
 
 <!-- ================================================================== كتابة المنشورات -->
-<article class="wiki-article surface" id="writing-posts" data-title="كتابة المنشورات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="writing-posts" data-title="كتابة المنشورات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">كتابة المنشورات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>المنشورات قلب ArabDev: دروس، وأسئلة، وإعلانات مشاريع، ونصائح، وتجارب. يمنحك المحرر كل ما يحتاجه المنشور التقني، من عناوين وكود وجداول وروابط، دون أن يتحول إلى برنامج معالجة نصوص.</p>
 <p class="see-also">لكل زر واختصار راجع <a href="#formatting-reference">مرجع التنسيق</a>.</p>
 
@@ -413,7 +413,7 @@
   <li><strong>الألوان:</strong> أحمر، وأحمر داكن، وحبر، ورمادي داكن، ورمادي فاتح، إضافة إلى لون النص الافتراضي.</li>
 </ul>
 <p>الألوان ليست قيمًا ثابتة: لكل لون نسخة للوضع الفاتح وأخرى للداكن، فتبقى العبارة الحمراء التي كتبتها في الوضع الفاتح سهلة القراءة لمن يستخدم الوضع الداكن.</p>
-<div class="callout note"><span class="callout-title">تُحفظ هذه الخيارات فقط</span><p>إذا لصقت نصًا منسقًا من موقع آخر فإن الخطوط والأحجام والألوان الخارجة عن هذه المجموعة تُزال عند النشر، وتبقى الكلمات نفسها.</p></div>
+<div class="alert callout note"><span class="callout-title">تُحفظ هذه الخيارات فقط</span><p>إذا لصقت نصًا منسقًا من موقع آخر فإن الخطوط والأحجام والألوان الخارجة عن هذه المجموعة تُزال عند النشر، وتبقى الكلمات نفسها.</p></div>
 
 <h2 id="writing-posts-directions">الكتابة بالعربية والإنجليزية معًا</h2>
 <p>تحدد كل فقرة وعنوان وعنصر قائمة وخلية جدول اتجاهها من أحرفها الأولى، فتنساب الفقرة العربية من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين في المنشور نفسه. أما كتل الكود فتبقى دائمًا من اليسار إلى اليمين. وتتبع محاذاة «بداية السطر» و«نهاية السطر» اتجاه كل فقرة، فالبداية هي اليمين في العربية واليسار في الإنجليزية.</p>
@@ -470,17 +470,17 @@
 </article>
 
 <!-- ================================================================== مرجع التنسيق -->
-<article class="wiki-article surface" id="formatting-reference" data-title="مرجع التنسيق">
-<header class="page-header">
+<article class="panel panel-default wiki-article surface" id="formatting-reference" data-title="مرجع التنسيق">
+<header class="panel-heading page-header">
 <div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev › <a href="#writing-posts">كتابة المنشورات</a></div>
 <h1 class="page-title">مرجع التنسيق</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>قائمة كاملة بأزرار شريط أدوات المحرر واختصارات لوحة المفاتيح واختصارات أسلوب Markdown. على أجهزة Mac استخدم <kbd>⌘</kbd> أينما ذكرت هذه الصفحة <kbd>Ctrl</kbd>.</p>
 
 <h2 id="formatting-reference-toolbar">شريط الأدوات من البداية إلى النهاية</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الأداة</th><th scope="col">وظيفتها</th></tr></thead>
   <tbody>
     <tr><td>تراجع / إعادة</td><td>الرجوع خطوة إلى الخلف أو التقدم خطوة في تعديلاتك، ويظهران باهتين عندما لا يوجد ما يُتراجع عنه أو يُعاد.</td></tr>
@@ -506,8 +506,8 @@
 <p>تُبرز الأزرار الخاصة بالتنسيق النشط في موضع المؤشر، فتعرف دائمًا أي الأنماط مطبّقة. وعلى الشاشات الضيقة يتمرر شريط الأدوات جانبيًا بدل أن ينقسم إلى عدة أسطر.</p>
 
 <h2 id="formatting-reference-keyboard">اختصارات لوحة المفاتيح</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الاختصار</th><th scope="col">الوظيفة</th></tr></thead>
   <tbody>
     <tr><td><span dir="ltr"><kbd>Ctrl</kbd> + <kbd>B</kbd></span></td><td>عريض</td></tr>
@@ -532,8 +532,8 @@
 
 <h2 id="formatting-reference-markdown">اختصارات بأسلوب Markdown</h2>
 <p>اكتبها في بداية سطر فارغ (للكتل) أو حول النص (للأنماط داخل السطر)، فتتحول إلى تنسيق أثناء الكتابة.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">اكتب</th><th scope="col">النتيجة</th></tr></thead>
   <tbody>
     <tr><td><code>##</code> ثم مسافة</td><td>عنوان</td></tr>
@@ -569,8 +569,8 @@
 </ul>
 
 <h2 id="formatting-reference-colors">دلالات الألوان</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">اللون</th><th scope="col">استخدام مقترح</th></tr></thead>
   <tbody>
     <tr><td>أحمر</td><td>أحمر ArabDev: للتحذيرات والمصطلحات المهمة والتأكيد.</td></tr>
@@ -587,12 +587,12 @@
 </article>
 
 <!-- ================================================================== الوسوم والاهتمامات -->
-<article class="wiki-article surface" id="tags-and-interests" data-title="الوسوم والاهتمامات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="tags-and-interests" data-title="الوسوم والاهتمامات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">الوسوم والاهتمامات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p><strong>الوسوم</strong> تصف موضوع المنشور، و<strong>الاهتمامات</strong> تصف ما يعمل به الشخص. ويربط ArabDev بين الاثنين: عندما يطابق وسم المنشور أحد الاهتمامات الخمسة والعشرين يُعدّ المنشور متعلقًا بذلك الاهتمام، وهذا يؤثر في ترتيب تبويب <a href="#home-feed-for-you">«لك»</a> وفي اقتراحات المطورين.</p>
 
 <h2 id="tags-and-interests-tag-rules">كيف تُكتب الوسوم</h2>
@@ -608,8 +608,8 @@
 </ul>
 
 <h2 id="tags-and-interests-aliases">الكتابات التي تُدمج</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">ما تكتبه</th><th scope="col">الوسم</th></tr></thead>
   <tbody>
     <tr><td><code>js</code></td><td><code>javascript</code></td></tr>
@@ -633,8 +633,8 @@
 </div>
 
 <h2 id="tags-and-interests-list">الاهتمامات الخمسة والعشرون</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الاهتمام</th><th scope="col">الوسم</th><th scope="col">الاسم بالإنجليزية</th></tr></thead>
   <tbody>
     <tr><td>JavaScript</td><td><code>javascript</code></td><td>JavaScript</td></tr>
@@ -686,12 +686,12 @@
 </article>
 
 <!-- ================================================================== التعليقات والتفاعلات -->
-<article class="wiki-article surface" id="comments-and-interactions" data-title="التعليقات والتفاعلات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="comments-and-interactions" data-title="التعليقات والتفاعلات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">التعليقات والتفاعلات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>أسفل كل منشور صف إجراءات من خمسة أزرار: تعليق، وإعادة نشر، وإعجاب، وحفظ، ومشاركة. تشرح هذه المقالة كلًا منها.</p>
 
 <h2 id="comments-and-interactions-likes">الإعجابات</h2>
@@ -737,12 +737,12 @@
 </article>
 
 <!-- ================================================================== المتابعة والاستكشاف -->
-<article class="wiki-article surface" id="following-and-discovery" data-title="المتابعة والاستكشاف">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="following-and-discovery" data-title="المتابعة والاستكشاف">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">المتابعة والاستكشاف</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>متابعة شخص ما تضع منشوراته وإعادات نشره في تبويب «المتابَعون» لديك، وترفع ترتيبها في تبويب «لك». تشرح هذه المقالة المتابعة، وكيف يقترح ArabDev الأشخاص، وصفحة الاستكشاف.</p>
 
 <h2 id="following-and-discovery-following">المتابعة وإلغاؤها</h2>
@@ -774,12 +774,12 @@
 </article>
 
 <!-- ================================================================== البحث -->
-<article class="wiki-article surface" id="search" data-title="البحث">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="search" data-title="البحث">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">البحث</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>يبحث ArabDev في المنشورات والمطورين والوسوم من مربع واحد: في الشريط العلوي على الشاشات الكبيرة، وخلف العدسة على الهواتف، وفي صفحتي الاستكشاف والبحث.</p>
 
 <h2 id="search-live">الاقتراحات الفورية</h2>
@@ -792,8 +792,8 @@
 </ul>
 
 <h2 id="search-what">ما الذي يُبحث فيه</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">المجموعة</th><th scope="col">يطابق</th><th scope="col">الترتيب</th></tr></thead>
   <tbody>
     <tr><td>المنشورات</td><td>العنوان ونص المتن</td><td>الأحدث أولًا</td></tr>
@@ -819,17 +819,17 @@
 </article>
 
 <!-- ================================================================== الإشعارات -->
-<article class="wiki-article surface" id="notifications" data-title="الإشعارات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="notifications" data-title="الإشعارات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">الإشعارات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>تخبرك الإشعارات عندما يتفاعل معك الآخرون. تظهر في صفحة الإشعارات، وتظهر شارة حمراء بعدد الإشعارات غير المقروءة على عنصر الإشعارات في قائمة التنقل.</p>
 
 <h2 id="notifications-types">أنواع الإشعارات</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">النوع</th><th scope="col">يصلك عندما…</th></tr></thead>
   <tbody>
     <tr><td>إعجاب</td><td>يُعجب أحدهم بمنشورك.</td></tr>
@@ -855,18 +855,18 @@
 
 <h2 id="notifications-controls">اختيار ما تُبلَّغ به</h2>
 <p>اذهب إلى <a href="#settings-notifications">الإعدادات ← الإشعارات</a> لتفعيل كل نوع أو إيقافه. إيقاف نوع ما يمنع وصول إشعارات جديدة منه، وتبقى الإشعارات السابقة. وللتحكم في من يستطيع إرسال إشعار إشارة إليك راجع <a href="#settings-privacy">الإعدادات ← الخصوصية</a>.</p>
-<div class="callout note"><span class="callout-title">لا إشعارات بالبريد</span><p>لا يرسل ArabDev الإشعارات بالبريد الإلكتروني. الرسائل الوحيدة التي يرسلها هي روابط استعادة كلمة المرور التي تطلبها بنفسك.</p></div>
+<div class="alert callout note"><span class="callout-title">لا إشعارات بالبريد</span><p>لا يرسل ArabDev الإشعارات بالبريد الإلكتروني. الرسائل الوحيدة التي يرسلها هي روابط استعادة كلمة المرور التي تطلبها بنفسك.</p></div>
 </div>
 <p class="article-footer">يصف الإصدار 1.3.2 من ArabDev · آخر تحديث في 18 أكتوبر 2026</p>
 </article>
 
 <!-- ================================================================== الإعدادات -->
-<article class="wiki-article surface" id="settings" data-title="الإعدادات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › استخدام ArabDev</div>
+<article class="panel panel-default wiki-article surface" id="settings" data-title="الإعدادات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>استخدام ArabDev</li></ol>
 <h1 class="page-title">الإعدادات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>تنقسم الإعدادات إلى ستة أقسام: الحساب، والملف الشخصي، والأمان، والمظهر، والخصوصية، والإشعارات. على الشاشات الكبيرة تُعرض الأقسام في قائمة جانبية، وعلى الهواتف في تبويبات أعلى الصفحة. تُحفظ المفاتيح فور تغييرها وتظهر رسالة «تم حفظ الإعدادات»، وإن فشل الحفظ يعود المفتاح إلى وضعه السابق مع رسالة توضح السبب.</p>
 
 <h2 id="settings-account">الحساب</h2>
@@ -890,8 +890,8 @@
 
 <h2 id="settings-security">الأمان</h2>
 <h3 id="settings-security-signin">تسجيل الدخول</h3>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الإعداد</th><th scope="col">عند التفعيل (الافتراضي)</th><th scope="col">عند الإيقاف</th></tr></thead>
   <tbody>
     <tr><td>أرسل لي رمزًا عند تسجيل الدخول</td><td>يُؤكَّد كل تسجيل دخول برمز من ستة أرقام يصل إلى بريدك، فلا تكفي كلمة مرور مسروقة وحدها.</td><td>تكفي كلمة المرور لتسجيل الدخول. ويظل إنشاء الحساب وتغيير البريد أو كلمة المرور بحاجة إلى رمز.</td></tr>
@@ -899,7 +899,7 @@
   </tbody>
 </table>
 </div>
-<div class="callout tip"><span class="callout-title">نصيحة</span><p>أبقِ الخيارين مفعّلين، فهما أكثر ما يوقف من عرف كلمة مرورك.</p></div>
+<div class="alert callout tip"><span class="callout-title">نصيحة</span><p>أبقِ الخيارين مفعّلين، فهما أكثر ما يوقف من عرف كلمة مرورك.</p></div>
 <h3 id="settings-security-two-factor">تطبيق المصادقة</h3>
 <p>يعرض هل تطبيق المصادقة مفعّل، وكم رمز استرداد بقي لديك إن كان مفعّلًا. يرشدك زر <strong>إعداد</strong> خلال إضافته، ويظهر زرا <strong>رموز استرداد جديدة</strong> و<strong>إيقاف</strong> بعد تفعيله. راجع <a href="#account-security-two-factor">تطبيق المصادقة</a>.</p>
 <h3 id="settings-security-devices">أين سجّلت الدخول</h3>
@@ -916,6 +916,7 @@
 
 <h2 id="settings-appearance">المظهر</h2>
 <ul>
+  <li>من أيقونة التخصيص أو صفحة المظهر، اختر <a href="#site-width">عرض الموقع</a>. يصل العرض القياسي إلى 1128 بكسل والواسع إلى 1320 بكسل، ويستخدم خيار «كامل الشاشة» كل المساحة المتاحة. يمكنك ضبط عرض قراءة المقالات بشكل مستقل.</li>
   <li><strong>السمة:</strong> فاتح أو داكن أو حسب الجهاز. خيار «حسب الجهاز» يتبع إعدادات جهازك ويتبدل تلقائيًا عندما يتبدل جهازك.</li>
   <li><strong>اللغة:</strong> العربية أو English. يغيّر التخطيط كله اتجاهه مع اللغة: من اليمين لليسار للعربية، ومن اليسار لليمين للإنجليزية.</li>
   <li><strong>الخلاصة التي تفتح أولًا:</strong> لك (الافتراضي)، أو المتابَعون، أو الأحدث. تفتح الصفحة الرئيسية على هذا التبويب، والتبويبات الأخرى على بُعد نقرة.</li>
@@ -924,8 +925,8 @@
 <p>عندما تكون مسجلًا تُحفظ هذه الخيارات في حسابك وتُطبَّق عند تسجيل دخولك من جهاز آخر. ومفتاحا السمة واللغة موجودان أيضًا في قائمة الحساب.</p>
 
 <h2 id="settings-privacy">الخصوصية</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الإعداد</th><th scope="col">عند التفعيل (الافتراضي)</th><th scope="col">عند الإيقاف</th></tr></thead>
   <tbody>
     <tr><td>إظهاري في البحث والاقتراحات</td><td>يمكن أن تظهر في نتائج البحث عن المطورين وفي «مطورون لتتابعهم» وفي قائمة الملفات التي تُقدَّم لمحرّكات البحث.</td><td>لا تظهر في أيٍّ منها. ويظل الناس قادرين على فتح ملفك عبر رابط مباشر أو من منشوراتك أو بكتابة اسم المستخدم بالضبط.</td></tr>
@@ -951,18 +952,18 @@
 </article>
 
 <!-- ================================================================== الخصوصية والأمان -->
-<article class="wiki-article surface" id="privacy-and-safety" data-title="الخصوصية والأمان">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › الثقة والأمان</div>
+<article class="panel panel-default wiki-article surface" id="privacy-and-safety" data-title="الخصوصية والأمان">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>الثقة والأمان</li></ol>
 <h1 class="page-title">الخصوصية والأمان</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>هذه المقالة ملخص عملي، أما النص الكامل المُلزِم فهو <a href="https://privacy.arabdev.site/ar/" target="_blank" rel="noopener">سياسة الخصوصية في ArabDev</a>.</p>
-<div class="callout important"><span class="callout-title">وعدنا لك</span><p>لا يبيع ArabDev معلوماتك الشخصية ولا يؤجرها ولا يتاجر بها، ولا يستخدمها لاستهداف الإعلانات. ولا يشغّل ArabDev أي سكربتات تحليل أو تتبع خاصة به؛ والشيفرة الخارجية الوحيدة هي شيفرة إعلانات Google، التي تُطلب منها إعلانات غير مخصّصة، وفحص الأمان من Cloudflare. راجع <a href="#ads">الإعلانات في ArabDev</a> و<a href="#account-security-bots">فحص الأمان</a>.</p></div>
+<div class="alert callout important"><span class="callout-title">وعدنا لك</span><p>لا يبيع ArabDev معلوماتك الشخصية ولا يؤجرها ولا يتاجر بها، ولا يستخدمها لاستهداف الإعلانات. ولا يشغّل ArabDev أي سكربتات تحليل أو تتبع خاصة به؛ والشيفرة الخارجية الوحيدة هي شيفرة إعلانات Google، التي تُطلب منها إعلانات غير مخصّصة، وفحص الأمان من Cloudflare. راجع <a href="#ads">الإعلانات في ArabDev</a> و<a href="#account-security-bots">فحص الأمان</a>.</p></div>
 
 <h2 id="privacy-and-safety-public">ما العام وما الخاص</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">المعلومة</th><th scope="col">من يستطيع رؤيتها</th></tr></thead>
   <tbody>
     <tr><td>اسم المستخدم والاسم الظاهر والصورة والنبذة والموقع الجغرافي والموقع الإلكتروني والاهتمامات وتاريخ الانضمام</td><td>الجميع، بمن فيهم من ليس لديهم حساب</td></tr>
@@ -980,15 +981,17 @@
 </div>
 
 <h2 id="privacy-and-safety-browser">ما يحفظه ArabDev في متصفحك</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الاسم</th><th scope="col">النوع</th><th scope="col">الغرض</th></tr></thead>
   <tbody>
     <tr><td><code>arabdev_refresh</code></td><td>ملف تعريف ارتباط (HttpOnly)</td><td>يبقيك مسجلًا للدخول. لا تستطيع السكربتات قراءته، ولا يُرسل إلا إلى نقاط تسجيل الدخول.</td></tr>
     <tr><td><code>arabdev.lang</code></td><td>التخزين المحلي</td><td>لغة الواجهة.</td></tr>
     <tr><td><code>arabdev.mode</code></td><td>التخزين المحلي</td><td>السمة: فاتح أو داكن أو حسب الجهاز.</td></tr>
     <tr><td><code>arabdev.session</code></td><td>التخزين المحلي</td><td>إشارة بنعم أو لا إلى أن هذا المتصفح سجّل الدخول من قبل، كي لا يُرسل للزوار فحص تسجيل دخول لا داعي له.</td></tr>
-    <tr><td><code>mui-color-scheme-light</code>، <code>mui-color-scheme-dark</code></td><td>التخزين المحلي</td><td>تكتبهما مكتبة الواجهة لتتذكّر لوحة الألوان الخاصة بكل من الوضع الفاتح والداكن.</td></tr>
+    <tr><td><code>arabdev.appearance.v1</code></td><td>التخزين المحلي</td><td>خيارات المظهر، ومنها عرض الموقع وعرض القراءة. تتزامن مع حسابك عند تسجيل الدخول.</td></tr>
+    <tr><td><code>arabdev.editor.v1.*</code></td><td>التخزين المحلي</td><td>نسخة لاستعادة الكتابة تخصّ الحساب والمستند، وقد تبقى بعد تسجيل الخروج.</td></tr>
+    <tr><td><code>mui-color-scheme-light</code>، <code>mui-color-scheme-dark</code></td><td>التخزين المحلي</td><td>مفتاحان من واجهة سابقة قد يبقيان في المتصفح. تستخدم الواجهة الحالية <code>arabdev.mode</code> لاختيار السمة.</td></tr>
     <tr><td><code>react-router-scroll-positions</code></td><td>تخزين الجلسة</td><td>يتذكر موضع التمرير عند الرجوع، ويُمحى عند إغلاق التبويب.</td></tr>
   </tbody>
 </table>
@@ -1030,12 +1033,12 @@
 </article>
 
 <!-- ================================================================== أمان الحساب -->
-<article class="wiki-article surface" id="account-security" data-title="أمان الحساب">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › الثقة والأمان</div>
+<article class="panel panel-default wiki-article surface" id="account-security" data-title="أمان الحساب">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>الثقة والأمان</li></ol>
 <h1 class="page-title">أمان الحساب</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>كيف يحمي ArabDev حسابك، وما الذي تستطيع فعله للمساعدة.</p>
 
 <h2 id="account-security-passwords">كيف تُخزَّن كلمات المرور</h2>
@@ -1057,7 +1060,7 @@
   <li>يمكن إرساله من جديد بعد 60 ثانية وحتى أربع مرات، ولا يعمل إلا أحدث رمز.</li>
 </ul>
 <p>كتابة الرقم السادس ترسل الرمز تلقائيًا دون الحاجة إلى زر. ولا يخزّن ArabDev إلا بصمة مُفتاحية لكل رمز، لا الرمز نفسه.</p>
-<div class="callout warning"><span class="callout-title">لا تشارك الرمز أبدًا</span><p>لن يطلب منك ArabDev أبدًا رمزًا أو كلمة مرور، لا بالبريد ولا برسالة ولا بأي طريقة أخرى. وإن طلبه أحد فهي محاولة للاستيلاء على حسابك.</p></div>
+<div class="alert callout warning"><span class="callout-title">لا تشارك الرمز أبدًا</span><p>لن يطلب منك ArabDev أبدًا رمزًا أو كلمة مرور، لا بالبريد ولا برسالة ولا بأي طريقة أخرى. وإن طلبه أحد فهي محاولة للاستيلاء على حسابك.</p></div>
 <h3 id="account-security-alerts">التنبيهات الأمنية</h3>
 <p>يرسل إليك ArabDev رسالة عند تغيير كلمة المرور وعند تسجيل دخول متصفح جديد، مع المتصفح وعنوان الشبكة اللذين استُخدما، لتعرف إن كان ذلك أنت. وعند تغيير البريد يُبلَّغ العنوان <em>القديم</em> دائمًا. ويمكنك إيقاف التنبيهات الأخرى من <a href="#settings-security-signin">الإعدادات ← الأمان</a>.</p>
 
@@ -1112,8 +1115,8 @@
 
 <h2 id="account-security-limits">الحماية من التخمين وإساءة الاستخدام</h2>
 <p>يحدّ ArabDev من عدد مرات تكرار الإجراءات الحساسة. وعند بلوغ الحد ترى «محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.». والحدود مشتركة بين كل خوادم ArabDev، وعنوان الشبكة الذي تحصيه هو الذي سجّلته استضافة ArabDev نفسها، فلا يستطيع الزائر تزويره.</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الإجراء</th><th scope="col">الحد لكل شبكة</th></tr></thead>
   <tbody>
     <tr><td>تسجيل الدخول</td><td>10 في الدقيقة</td></tr>
@@ -1139,8 +1142,8 @@
 </table>
 </div>
 <p>وتنطبق بعض الحدود أيضًا على كل حساب، مهما تعدّدت الشبكات التي تأتي منها المحاولات:</p>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الإجراء</th><th scope="col">الحد لكل حساب</th></tr></thead>
   <tbody>
     <tr><td>تسجيل الدخول</td><td>8 محاولات كل 15 دقيقة</td></tr>
@@ -1173,12 +1176,12 @@
 </article>
 
 <!-- ================================================================== الإعلانات -->
-<article class="wiki-article surface" id="ads" data-title="الإعلانات في ArabDev">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › الثقة والأمان</div>
+<article class="panel panel-default wiki-article surface" id="ads" data-title="الإعلانات في ArabDev">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>الثقة والأمان</li></ol>
 <h1 class="page-title">الإعلانات في ArabDev</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>يعرض ArabDev إعلانات ليدفع تكاليف خوادمه. معظمها من Google AdSense، ويملأ الباقي رعاة يتعاملون معنا مباشرة ورسائل ArabDev نفسه. ولها أماكن ثابتة، وعليها دائمًا ما يدل على أنها إعلانات، ولا توضع أبدًا داخل المنشورات أو التعليقات.</p>
 
 <h2 id="ads-placement">أين تظهر الإعلانات</h2>
@@ -1217,12 +1220,12 @@
 </article>
 
 <!-- ================================================================== إرشادات المجتمع -->
-<article class="wiki-article surface" id="community-guidelines" data-title="إرشادات المجتمع">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › الثقة والأمان</div>
+<article class="panel panel-default wiki-article surface" id="community-guidelines" data-title="إرشادات المجتمع">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>الثقة والأمان</li></ol>
 <h1 class="page-title">إرشادات المجتمع</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>يعمل ArabDev بأفضل صورة عندما يبقى تقنيًا وكريمًا ومحترمًا. تشرح هذه الإرشادات ما يعنيه ذلك عمليًا.</p>
 
 <h2 id="community-guidelines-do">افعل</h2>
@@ -1283,12 +1286,12 @@
 </article>
 
 <!-- ================================================================== سهولة الوصول واللغات -->
-<article class="wiki-article surface" id="accessibility-and-languages" data-title="سهولة الوصول واللغات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › المساعدة</div>
+<article class="panel panel-default wiki-article surface" id="accessibility-and-languages" data-title="سهولة الوصول واللغات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>المساعدة</li></ol>
 <h1 class="page-title">سهولة الوصول واللغات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>يسعى ArabDev إلى أن يكون قابلًا للاستخدام من الجميع، بأي وسيلة إدخال، وبأي من لغتيه.</p>
 
 <h2 id="accessibility-and-languages-languages">العربية والإنجليزية</h2>
@@ -1329,12 +1332,12 @@
 </article>
 
 <!-- ================================================================== الأسئلة الشائعة -->
-<article class="wiki-article surface" id="faq" data-title="الأسئلة الشائعة">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › ابدأ من هنا</div>
+<article class="panel panel-default wiki-article surface" id="faq" data-title="الأسئلة الشائعة">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
 <h1 class="page-title">الأسئلة الشائعة</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="faq-account">الحساب</h2>
 <h3 id="faq-free">هل ArabDev مجاني؟</h3>
@@ -1402,17 +1405,17 @@
 </article>
 
 <!-- ================================================================== حل المشكلات -->
-<article class="wiki-article surface" id="troubleshooting" data-title="حل المشكلات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › المساعدة</div>
+<article class="panel panel-default wiki-article surface" id="troubleshooting" data-title="حل المشكلات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>المساعدة</li></ol>
 <h1 class="page-title">حل المشكلات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>مشكلات شائعة وطرق حلها. الرسائل مقتبسة كما تظهر في الواجهة العربية.</p>
 
 <h2 id="troubleshooting-signin">تسجيل الدخول</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الرسالة أو العَرَض</th><th scope="col">ما الذي تفعله</th></tr></thead>
   <tbody>
     <tr><td>«البريد الإلكتروني أو كلمة المرور غير صحيحة.»</td><td>تحقق من كتابة البريد وتأكد أن مفتاح الحروف الكبيرة غير مفعّل. وإن لم تكن متأكدًا من كلمة المرور فاستخدم «نسيت كلمة المرور؟».</td></tr>
@@ -1431,8 +1434,8 @@
 </div>
 
 <h2 id="troubleshooting-signup">إنشاء الحساب</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الرسالة</th><th scope="col">معناها</th></tr></thead>
   <tbody>
     <tr><td>«اسم المستخدم هذا مستخدم بالفعل.»</td><td>الاسم مأخوذ. جرّب إضافة أرقام أو شرطة سفلية.</td></tr>
@@ -1446,8 +1449,8 @@
 </div>
 
 <h2 id="troubleshooting-uploads">رفع الصور</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الرسالة</th><th scope="col">ما الذي تفعله</th></tr></thead>
   <tbody>
     <tr><td>«يجب ألا يتجاوز حجم الصورة 5 ميغابايت.»</td><td>صدّر الصورة بحجم أصغر أو جودة أقل.</td></tr>
@@ -1481,17 +1484,17 @@
 </article>
 
 <!-- ================================================================== التواصل والدعم -->
-<article class="wiki-article surface" id="contact" data-title="التواصل والدعم">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › المساعدة</div>
+<article class="panel panel-default wiki-article surface" id="contact" data-title="التواصل والدعم">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>المساعدة</li></ol>
 <h1 class="page-title">التواصل والدعم</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>لـ ArabDev عنوانا بريد: واحد للحصول على المساعدة، وآخر لكل ما عدا ذلك. راسلنا بالعربية أو الإنجليزية، فكل رسالة يقرؤها شخص حقيقي. والمعلومات نفسها في <a href="https://arabdev.site/contact">صفحة «تواصل معنا»</a> داخل التطبيق، وتشرح صفحة <a href="https://arabdev.site/about">«عن ArabDev»</a> من يدير المنصة.</p>
 
 <h2 id="contact-addresses">أي عنوان تستخدم</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">العنوان</th><th scope="col">راسله بخصوص</th></tr></thead>
   <tbody>
     <tr><td><a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a></td><td>مشكلات حسابك أو تسجيل الدخول أو استعادة كلمة المرور؛ والأعطال وكل ما لا يعمل كما يصفه هذا الويكي؛ والإبلاغ عن منشورات أو تعليقات أو حسابات تخالف <a href="#community-guidelines">إرشادات المجتمع</a>؛ والمشكلات الأمنية؛ وطلبات الخصوصية مثل الحصول على نسخة من بياناتك.</td></tr>
@@ -1499,7 +1502,7 @@
   </tbody>
 </table>
 </div>
-<div class="callout tip"><span class="callout-title">لست متأكدًا؟</span><p>إذا كان هناك شيء معطّل أو يعيقك فراسل الدعم، وإذا كان لديك ما تودّ مناقشته فراسل العنوان الثاني.</p></div>
+<div class="alert callout tip"><span class="callout-title">لست متأكدًا؟</span><p>إذا كان هناك شيء معطّل أو يعيقك فراسل الدعم، وإذا كان لديك ما تودّ مناقشته فراسل العنوان الثاني.</p></div>
 
 <h2 id="contact-support">الحصول على الدعم</h2>
 <p>لمساعدتنا على الرد بسرعة:</p>
@@ -1531,8 +1534,8 @@
 </ul>
 
 <h2 id="contact-sites">عناوين ArabDev</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">العنوان</th><th scope="col">ما هو</th></tr></thead>
   <tbody>
     <tr><td><a href="https://arabdev.site/" dir="ltr">arabdev.site</a></td><td>الصفحة الرئيسية: ما هو ArabDev، وأحدث منشورات المجتمع. متاحة للجميع.</td></tr>
@@ -1551,12 +1554,12 @@
 </article>
 
 <!-- ================================================================== مسرد المصطلحات -->
-<article class="wiki-article surface" id="glossary" data-title="مسرد المصطلحات">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › ابدأ من هنا</div>
+<article class="panel panel-default wiki-article surface" id="glossary" data-title="مسرد المصطلحات">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
 <h1 class="page-title">مسرد المصطلحات</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <dl>
   <dt><strong>تطبيق المصادقة</strong></dt><dd>تطبيق على الهاتف، مثل Google Authenticator، يولّد رمز دخول جديدًا من ستة أرقام كل 30 ثانية. اختياري؛ راجع <a href="#account-security-two-factor">تطبيق المصادقة</a>.</dd>
   <dt><strong>المحفوظات</strong></dt><dd>حفظ خاص لمنشور، يظهر في صفحة المحفوظات وفي تبويب المحفوظات في ملفك الشخصي.</dd>
@@ -1587,21 +1590,34 @@
 <p class="article-footer">يصف الإصدار 1.3.2 من ArabDev · آخر تحديث في 18 أكتوبر 2026</p>
 </article>
 
+<article class="panel panel-default wiki-article surface" id="release-141" data-title="ترتيب المحفوظات وتصفيتها">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
+<h1 class="page-title">ترتيب المحفوظات وتصفيتها (1.4.1)</h1>
+</header>
+<div class="panel-body prose"><p>افتح المحفوظات واختر مجموعة أو اعرض كل المنشورات. فعّل «بملاحظة خاصة» للرجوع إلى ما دوّنته، أو «الأقدم حفظًا أولًا» لبدء القراءة من أول منشور حفظته. يمكنك الجمع بين الخيارين. افتح «إدارة المجموعات» لإنشاء مجموعة أو تغيير اسم المجموعة المحددة أو حذفها.</p><h2 id="site-width">عرض الموقع في الإصدار 1.4.1</h2><p>تستخدم الرئيسية وشريط التنقّل والموجز الآن مساحة أوسع. من أيقونة التخصيص أو صفحة المظهر اختر عرض الموقع: قياسي أو واسع أو كامل الشاشة. يبقى عرض قراءة المقال خيارًا مستقلًا. العرض الواسع هو الإعداد الافتراضي.</p></div></article>
+<article class="panel panel-default wiki-article surface" id="release-14" data-title="ما الجديد في 1.4">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
+<h1 class="page-title">ما الجديد في 1.4</h1>
+</header>
+<div class="panel-body prose"><p>افتح «خصّص تجربتك» من أيقونة التخصيص، حتى بدون حساب. اختر لونًا رئيسيًا، وخط تجوال أو الإسكندرية أو خط الجهاز، وحجم 14–20، وخلفية بسيطة أو نقاط أو شبكة أو لون خفيف. يمكنك أيضًا اختيار بطاقات مدمجة وعرض قراءة أوسع. تُحفظ الاختيارات محليًا وتُزامن للحساب عند الدخول.</p><p>تقدم صفحة الاستكشاف الأحدث والرائج واختيارات التحرير. للرائج فترة صريحة: أسبوع أو شهر أو كل الأوقات. صفِّ حسب نوع المحتوى ولغته والأسئلة التي لم تُقبل لها إجابة. معرض المشاريع ودليل المطورين صفحتان مستقلتان. متابعة الوسوم تحسن «لك».</p><p>اختر مقالًا أو سؤالًا أو مشروعًا أو ملاحظة عند الكتابة. للمشروعات روابط المستودع والتجربة، ويمكن تنظيم المقالات في سلاسل مرقمة من «سلاسلي». تُحفظ المسودة بعد التوقف عن الكتابة، وتوجد نسخة استعادة محلية لكل حساب ومستند. تعرض التعارضات بين التبويبات تنبيهًا؛ انسخ التعديلات أو أبقِ نسخة الاستعادة وأعد التحميل للمقارنة. لا تُنشر تعديلاتك على المنشور تلقائيًا.</p><p>اقرأ عبر فهرس العناوين وانسخ الكود الملون وافتح الصور كاملة. يستطيع صاحب السؤال قبول إجابة. نظّم المحفوظات في مجموعات مع ملاحظات خاصة؛ حذف المجموعة لا يحذف المحفوظات. تشمل نسخة بيانات الحساب هذه المعلومات.</p><p>قد يتاح الدخول عبر GitHub إذا فعّله المشغّل. لا تُربط الحسابات تلقائيًا عبر تشابه البريد: سجّل دخولك الحالي ثم اربط GitHub من إعدادات الأمان مع تأكيد كلمة المرور. يبقى التحقق الثنائي فعالًا. الحساب الجديد عبر GitHub يحصل على اسم مستخدم مولد، ويمكن ضبط كلمة مرور عبر استعادتها بالبريد المؤكد.</p><p>النشرة الأسبوعية اختيارية ومعطلة افتراضيًا للمشغّل. عند تفعيلها يمكن الاشتراك من الإشعارات؛ كل رسالة تحمل رابط إلغاء يتطلب تأكيدًا. تُحتسب للإخفاء التلقائي بلاغات الحسابات المؤكدة التي مضى عليها سبعة أيام وليست مقيدة، مع استبعاد الحسابات ذات ثلاثة بلاغات مرفوضة خلال 90 يومًا. كل البلاغات تصل للمراجعة.</p></div></article>
+
 <!-- ================================================================== البنية -->
-<article class="wiki-article surface" id="developers-overview" data-title="نظرة على البنية">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › للمطورين</div>
+<article class="panel panel-default wiki-article surface" id="developers-overview" data-title="نظرة على البنية">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>للمطورين</li></ol>
 <h1 class="page-title">نظرة على البنية</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>ArabDev تطبيق ويب أحادي الصفحة تسنده واجهة REST برمجية. تصف هذه المقالة كيف تترابط الأجزاء.</p>
 
 <h2 id="developers-overview-stack">التقنيات</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الطبقة</th><th scope="col">التقنية</th></tr></thead>
   <tbody>
-    <tr><td>واجهة المستخدم</td><td>React 19 وTypeScript وMaterial UI 9 وEmotion (مع إضافة لأنماط الاتجاه من اليمين لليسار)</td></tr>
+    <tr><td>واجهة المستخدم</td><td>React 19 وJavaScript وJSX وBase UI وReact Suite وCSS</td></tr>
     <tr><td>التوجيه والبيانات</td><td>React Router 8 وTanStack Query 5 وAxios</td></tr>
     <tr><td>المحرر</td><td>TipTap 3 (المبني على ProseMirror)</td></tr>
     <tr><td>اللغات</td><td>i18next مع الملفين <code>ar.json</code> و<code>en.json</code></td></tr>
@@ -1657,12 +1673,12 @@
   <li><code>src/layouts/</code>: AppLayout وNavbar وSidebar وRightSidebar وMobileNavigation.</li>
   <li><code>src/pages/</code>: مكونات المسارات، وتُحمَّل عند الحاجة.</li>
   <li><code dir="ltr">scripts/prerender.mjs</code>: يعمل بعد البناء ويكتب نص الصفحة الرئيسية وصفحتي «عن ArabDev» و«تواصل معنا» في ملفات HTML الخاصة بها، مأخوذًا من ملفات الترجمة نفسها التي يستخدمها التطبيق، فتُقرأ هذه الصفحات دون JavaScript.</li>
-  <li><code>src/theme/</code>: الألوان، والخطوط، وقيم التصميم، وسمة Material UI.</li>
+  <li><code>src/theme/</code>: ألوان عرب ديف والخطوط والأنماط المشتركة للوضعين الفاتح والداكن.</li>
 </ul>
 
 <h2 id="developers-overview-database">جداول قاعدة البيانات</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">الجدول</th><th scope="col">يحتوي على</th></tr></thead>
   <tbody>
     <tr><td><code>users</code></td><td>الحسابات: اسم المستخدم والبريد وبصمة كلمة المرور والحالة ونسخة الرموز ومفتاح تطبيق المصادقة (مشفّرًا)</td></tr>
@@ -1700,16 +1716,15 @@ npm run format:check
 npm run build</code></pre>
 <p>يشرح <a href="https://github.com/fut0r/Arabdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> طريقة تنظيم الكود وما يحتاجه طلب الدمج.</p>
 </div>
-<p class="article-footer">يصف الإصدار 1.3.2 من ArabDev · آخر تحديث في 18 أكتوبر 2026</p>
 </article>
 
 <!-- ================================================================== الاستضافة الذاتية -->
-<article class="wiki-article surface" id="self-hosting" data-title="التشغيل والاستضافة الذاتية">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › للمطورين</div>
+<article class="panel panel-default wiki-article surface" id="self-hosting" data-title="التشغيل والاستضافة الذاتية">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>للمطورين</li></ol>
 <h1 class="page-title">التشغيل والاستضافة الذاتية</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="self-hosting-local">التشغيل محليًا</h2>
 <pre><code># Backend
@@ -1729,8 +1744,8 @@ npm run dev                   # http://localhost:5173</code></pre>
 <p>يحوّل خادم التطوير الطلبات إلى <code>/api</code> و<code>/media</code> نحو الواجهة البرمجية على المنفذ 8000، ويقدّم هذا الويكي وسياسة الخصوصية وملاحظات الإصدار على <code>/wiki/</code> و<code>/privacy/</code> و<code>/patch-notes/</code>.</p>
 
 <h2 id="self-hosting-config">الإعدادات</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">المتغير</th><th scope="col">القيمة الافتراضية</th><th scope="col">الغرض</th></tr></thead>
   <tbody>
     <tr><td><code>SECRET_KEY</code></td><td>قيمة للتطوير</td><td>توقيع رموز الوصول، وهو مطلوب في بيئة الإنتاج.</td></tr>
@@ -1797,12 +1812,12 @@ npm run dev                   # http://localhost:5173</code></pre>
 </article>
 
 <!-- ================================================================== مرجع الـ API -->
-<article class="wiki-article surface" id="api-reference" data-title="مرجع الـ API">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › للمطورين</div>
+<article class="panel panel-default wiki-article surface" id="api-reference" data-title="مرجع الـ API">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>للمطورين</li></ol>
 <h1 class="page-title">مرجع الـ API</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 <p>كل ما يفعله التطبيق يمر عبر واجهة REST ذات إصدار تحت <code>/api/v1</code>. يُقدَّم التوثيق التفاعلي على <code>/api/docs</code> (Swagger UI) و<code>/api/redoc</code>، والوصف المقروء آليًا على <code>/api/v1/openapi.json</code>.</p>
 
 <h2 id="api-reference-auth">المصادقة</h2>
@@ -1824,8 +1839,8 @@ npm run dev                   # http://localhost:5173</code></pre>
 <p>من الرموز الشائعة: <code>invalid_credentials</code> و<code>token_invalid</code> و<code>session_expired</code> و<code>rate_limited</code> و<code>username_taken</code> و<code>email_taken</code> و<code>password_too_weak</code> و<code>post_empty</code> و<code>not_post_author</code> و<code>cannot_repost_own</code> و<code>cannot_follow_self</code> و<code>follow_lists_private</code> و<code>file_too_large</code> و<code>file_not_image</code> و<code>media_not_owned</code> و<code>code_invalid</code> و<code>code_expired</code> و<code>code_used</code> و<code>code_attempts_exhausted</code> و<code>code_resend_too_soon</code> و<code>turnstile_missing</code> و<code>turnstile_expired</code> و<code>turnstile_failed</code> و<code>human_check_required</code> و<code>too_many_links</code> و<code>risky_link</code> و<code>duplicate_post</code> و<code>duplicate_comment</code> و<code>email_disposable</code>.</p>
 
 <h2 id="api-reference-endpoints">نقاط النهاية</h2>
-<div class="table-wrap">
-<table>
+<div class="table-wrap table-responsive">
+<table class="table table-striped">
   <thead><tr><th scope="col">المجموعة</th><th scope="col">نقاط النهاية</th></tr></thead>
   <tbody>
     <tr><td>المصادقة</td><td dir="ltr"><code>GET /auth/config</code>, <code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>POST /auth/verify</code>, <code>POST /auth/resend</code>, <code>POST /auth/refresh</code>, <code>POST /auth/logout</code>, <code>GET /auth/availability</code>, <code>POST /auth/forgot-password</code>, <code>POST /auth/reset-password</code></td></tr>
@@ -1869,12 +1884,12 @@ Content-Type: application/json
 </article>
 
 <!-- ================================================================== المساهمة والترخيص -->
-<article class="wiki-article surface" id="contributing-and-license" data-title="المساهمة والترخيص">
-<header class="page-header">
-<div class="breadcrumbs"><a href="#main-page">الصفحة الرئيسية</a> › للمطورين</div>
+<article class="panel panel-default wiki-article surface" id="contributing-and-license" data-title="المساهمة والترخيص">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>للمطورين</li></ol>
 <h1 class="page-title">المساهمة والترخيص</h1>
 </header>
-<div class="prose">
+<div class="panel-body prose">
 
 <h2 id="contributing-and-license-license">الترخيص</h2>
 <p>ArabDev برمجية حرة صادرة بموجب <a href="https://arabdev.site/LICENSE.txt" target="_blank" rel="noopener">رخصة جنو العمومية العامة، الإصدار 3 أو أحدث</a> (GPL-3.0-or-later). باختصار:</p>
@@ -1908,34 +1923,36 @@ Content-Type: application/json
 </article>
 
 <nav class="prev-next" data-prev-next aria-label="المقالة السابقة والتالية">
-  <a class="prev" href="#main-page" hidden></a>
-  <a class="next" href="#getting-started" hidden></a>
+  <ul class="pagination">
+    <li><a class="prev" href="#main-page" hidden></a></li>
+    <li><a class="next" href="#getting-started" hidden></a></li>
+  </ul>
 </nav>
 </main>
 
 <aside class="aside" aria-label="عن هذه المقالة">
-  <section class="surface" data-toc-card hidden>
-    <h2 class="surface-heading">في هذه الصفحة</h2>
+  <section class="panel panel-default surface" data-toc-card hidden>
+    <h2 class="panel-heading surface-heading">في هذه الصفحة</h2>
     <ol class="link-list" data-toc></ol>
   </section>
-  <section class="surface">
-    <h2 class="surface-heading">ArabDev</h2>
+  <section class="panel panel-default surface">
+    <h2 class="panel-heading surface-heading">ArabDev</h2>
     <dl class="facts">
-    <div><dt>أحدث إصدار</dt><dd>1.3.2، 18 أكتوبر 2026</dd></div>
+    <div><dt>أحدث إصدار</dt><dd>1.4.1، 23 نوفمبر 2026</dd></div>
     <div><dt>أول إصدار</dt><dd>1.0.0، 19 سبتمبر 2026</dd></div>
     <div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div>
     <div><dt>الرخصة</dt><dd>GNU GPL v3</dd></div>
     </dl>
   </section>
-  <section class="surface">
-    <h2 class="surface-heading">تحتاج مساعدة؟</h2>
-    <div class="surface-body"><p>راسل <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> بخصوص حسابك أو عطل أو بلاغ، و<a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> لأي شيء آخر.</p></div>
+  <section class="panel panel-default surface">
+    <h2 class="panel-heading surface-heading">تحتاج مساعدة؟</h2>
+    <div class="panel-body surface-body"><p>راسل <a href="mailto:support@arabdev.site" dir="ltr">support@arabdev.site</a> بخصوص حسابك أو عطل أو بلاغ، و<a href="mailto:hi@arabdev.site" dir="ltr">hi@arabdev.site</a> لأي شيء آخر.</p></div>
   </section>
 </aside>
 </div>
 
 <footer class="footer">
-  <div class="footer-inner">
+  <div class="container footer-inner">
     <div>
       <a class="logo" href="https://arabdev.site/" aria-label="ArabDev"><span dir="ltr"><span class="logo-arab">Arab</span>Dev</span></a>
       <p>© 2026 ArabDev · مفتوح المصدر برخصة GNU GPL v3</p>
@@ -1949,6 +1966,9 @@ Content-Type: application/json
     </nav>
   </div>
 </footer>
+<script src="../assets/vendor/jquery-3.8.0/jquery.min.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/transition.js"></script>
+<script src="../assets/vendor/bootstrap-3.4.1/js/collapse.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/wiki.js"></script>
 </body>

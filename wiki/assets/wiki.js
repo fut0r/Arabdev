@@ -15,7 +15,7 @@
   var langSwitch = document.querySelector('[data-lang-switch]');
   var tocCard = document.querySelector('[data-toc-card]');
   var tocList = document.querySelector('[data-toc]');
-  var byId = {};
+  var byId = Object.create(null);
   articles.forEach(function (article) { byId[article.id] = article; });
 
   function articleFor(id) {
@@ -25,7 +25,7 @@
   }
 
   function headingText(heading) {
-    return heading.firstChild ? heading.firstChild.textContent.trim() : heading.textContent.trim();
+    return heading.textContent.replace(/#$/, '').trim();
   }
 
   /* Every h2 and h3 gets a "#" link, shown on hover. */
@@ -41,7 +41,7 @@
   /* The side column lists the open article's sections. */
   function fillToc(article) {
     if (!tocCard || !tocList) return;
-    tocList.innerHTML = '';
+    tocList.replaceChildren();
     var headings = article.querySelectorAll('h2[id], h3[id]');
     headings.forEach(function (heading) {
       var item = document.createElement('li');
@@ -88,7 +88,7 @@
       link.hidden = !target;
       if (!target) return;
       link.href = '#' + target.id;
-      link.innerHTML = '';
+      link.replaceChildren();
       var label = document.createElement('small');
       label.textContent = entry[2];
       link.appendChild(label);
@@ -97,8 +97,10 @@
   }
 
   function show(hash) {
-    var id = decodeURIComponent((hash || '').replace(/^#/, ''));
-    var article = articleFor(id) || articles[0];
+    if (hash === '#content' && document.querySelector('.wiki-article[hidden]')) return;
+    var id = (hash || '').replace(/^#/, '');
+    try { id = decodeURIComponent(id); } catch (error) { id = ''; }
+    var article = articleFor(id) || byId['main-page'];
     articles.forEach(function (a) { a.hidden = a !== article; });
     navLinks.forEach(function (link) {
       if (link.getAttribute('href') === '#' + article.id) link.setAttribute('aria-current', 'page');
@@ -111,12 +113,15 @@
     document.title = article.getAttribute('data-title') + ' · ' + siteName;
     if (langSwitch) langSwitch.hash = id ? '#' + id : '';
     var target = id && id !== article.id ? document.getElementById(id) : null;
-    if (target) target.scrollIntoView();
+    if (target && article.contains(target)) target.scrollIntoView();
     else window.scrollTo(0, 0);
     spy();
   }
 
-  window.addEventListener('hashchange', function () { show(location.hash); });
+  window.addEventListener('hashchange', function () {
+    show(location.hash);
+    document.getElementById('content').focus({ preventScroll: true });
+  });
   show(location.hash);
 
   /* ---------- search ---------- */
@@ -163,8 +168,9 @@
       else if (normalize(entry.body).indexOf(term) >= 0) found.push({ score: 1, href: '#' + entry.id, title: entry.title, text: snippet(entry.body, term) });
     });
     found.sort(function (a, b) { return b.score - a.score; });
-    results.innerHTML = '';
+    results.replaceChildren();
     active = -1;
+    input.removeAttribute('aria-activedescendant');
     if (!found.length) {
       var empty = document.createElement('div');
       empty.className = 'search-empty';
@@ -200,6 +206,7 @@
         active = event.key === 'ArrowDown' ? (active + 1) % items.length : (active <= 0 ? items.length - 1 : active - 1);
         items.forEach(function (item, i) { item.setAttribute('aria-selected', String(i === active)); });
         input.setAttribute('aria-activedescendant', items[active].id);
+        items[active].scrollIntoView({ block: 'nearest' });
       } else if (event.key === 'Enter') {
         event.preventDefault();
         var chosen = items[active >= 0 ? active : 0];

@@ -7,17 +7,17 @@
 /* what we do and what we never do */
 .prose .never-list, .prose .yes-list { padding: 0; list-style: none; }
 .never-list li, .yes-list li { position: relative; padding-inline-start: 26px; }
-.never-list li::before, .yes-list li::before { position: absolute; inset-inline-start: 2px; font-weight: 800; }
-.never-list li::before { content: '✕'; color: var(--accent-text); }
-.yes-list li::before { content: '✓'; color: var(--success); }
+.never-list li::before, .yes-list li::before { position: absolute; inset-inline-start: 2px; font-family: FontAwesome; }
+.never-list li::before { content: '\f00d'; color: var(--accent-text); }
+.yes-list li::before { content: '\f00c'; color: var(--success); }
 
-/* who can see something (MUI Chip, small) */
+/* Visibility labels */
 .pill {
   display: inline-flex;
   align-items: center;
   height: 24px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
@@ -27,7 +27,7 @@
 .pill.never { background: var(--accent-subtle); color: var(--accent-text); }
 
 /* the two addresses */
-.contact-card { margin: 12px 0 18px; border: 1px solid var(--divider); border-radius: 8px; }
+.contact-card { margin: 12px 0 18px; border: 1px solid var(--divider); border-radius: 4px; }
 .contact-card div { padding: 10px 14px; border-top: 1px solid var(--divider); }
 .contact-card div:first-child { border-top: 0; }
 .contact-card strong { display: block; font-weight: 700; }
@@ -35,6 +35,9 @@
 
 .definitions dt { font-weight: 700; }
 
+@media (max-width: 380px) {
+  .site-name { display: none; }
+}
 @media print {
   .prose .in-short { color: inherit; }
 }

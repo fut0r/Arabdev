@@ -41,13 +41,11 @@
   var langSwitch = document.querySelector('[data-lang-switch]');
 
   /* Counts come from the list itself, so they can't drift from it. */
-  var totals = { all: changes.length };
-  var originals = new WeakMap();
+  var totals = Object.create(null);
+  totals.all = changes.length;
   changes.forEach(function (item) {
     var type = item.getAttribute('data-type');
     totals[type] = (totals[type] || 0) + 1;
-    var body = item.querySelector('.text');
-    if (body) originals.set(body, body.cloneNode(true));
   });
   document.querySelectorAll('[data-count]').forEach(function (el) {
     el.textContent = String(totals[el.getAttribute('data-count')] || 0);
@@ -62,10 +60,18 @@
     return value.toLowerCase().replace(/[ً-ْ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
   }
 
+  // Undo only highlights we inserted. Keep the original links and code examples in place.
+  var highlights = [];
+  function clearHighlights() {
+    highlights.forEach(function (mark) {
+      var parent = mark.parentNode;
+      mark.replaceWith(mark.firstChild);
+      parent.normalize();
+    });
+    highlights.length = 0;
+  }
+
   function highlight(body, term) {
-    var fresh = originals.get(body).cloneNode(true);
-    body.replaceChildren.apply(body, Array.prototype.slice.call(fresh.childNodes));
-    if (!term) return;
     var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -75,8 +81,9 @@
       var match = node.splitText(index);
       match.splitText(term.length);
       var mark = document.createElement('mark');
-      mark.textContent = match.nodeValue;
       match.parentNode.replaceChild(mark, match);
+      mark.appendChild(match);
+      highlights.push(mark);
     });
   }
 
@@ -97,13 +104,16 @@
     var term = normalize(raw);
     var plain = raw.toLowerCase();
     var shown = 0;
+    clearHighlights();
     changes.forEach(function (item) {
       var typeOk = activeType === 'all' || item.getAttribute('data-type') === activeType;
       var textOk = !term || normalize(item.textContent).indexOf(term) >= 0;
       item.hidden = !(typeOk && textOk);
       if (!item.hidden) shown += 1;
-      var body = item.querySelector('.text');
-      if (body) highlight(body, !item.hidden && plain ? plain : '');
+      if (!item.hidden && plain) {
+        var body = item.querySelector('.text');
+        if (body) highlight(body, plain);
+      }
     });
     areas.forEach(function (area) {
       var items = area.querySelectorAll('.changes li[data-type]');
@@ -120,7 +130,7 @@
     extras.forEach(function (el) { el.hidden = filtering; });
     if (status) {
       status.hidden = !filtering;
-      status.innerHTML = '';
+      status.replaceChildren();
       if (filtering) {
         status.appendChild(document.createTextNode(text.showing(shown, changes.length) + ' · '));
         var clear = document.createElement('button');
@@ -139,6 +149,11 @@
       button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === activeType));
     });
     syncUrl(raw);
+    // Rebuild the section index even if a new query leaves the same release in view.
+    if (currentRelease && navLinks[currentRelease.id]) navLinks[currentRelease.id].removeAttribute('aria-current');
+    currentRelease = null;
+    currentArea = null;
+    if (areasCard) areasCard.hidden = true;
     spy();
   }
 
@@ -155,7 +170,7 @@
 
   function fillAreas(release) {
     if (!areasCard) return;
-    areasList.innerHTML = '';
+    areasList.replaceChildren();
     var sections = release.querySelectorAll('.area[id], .info-block[id]');
     sections.forEach(function (section) {
       if (section.hidden) return;
@@ -168,7 +183,9 @@
       areasList.appendChild(item);
     });
     var version = release.querySelector('h2');
-    areasTitle.textContent = text.inRelease(version ? version.textContent.trim() : '');
+    areasTitle.textContent = release.id === 'unreleased'
+      ? (lang === 'ar' ? 'في هذا التحديث' : 'In this update')
+      : text.inRelease(version ? version.textContent.trim() : '');
     areasCard.hidden = !areasList.children.length;
   }
 
@@ -179,11 +196,12 @@
       if (!el.hidden && el.getBoundingClientRect().top - line <= 0) release = el;
     });
     release = release || releases.filter(function (el) { return !el.hidden; })[0] || null;
-    if (release !== currentRelease) {
-      if (currentRelease && navLinks[currentRelease.id]) navLinks[currentRelease.id].classList.remove('active');
+    var changed = release !== currentRelease;
+    if (changed) {
+      if (currentRelease && navLinks[currentRelease.id]) navLinks[currentRelease.id].removeAttribute('aria-current');
       currentRelease = release;
       if (release) {
-        if (navLinks[release.id]) navLinks[release.id].classList.add('active');
+        if (navLinks[release.id]) navLinks[release.id].setAttribute('aria-current', 'location');
         fillAreas(release);
       }
     }
@@ -193,7 +211,7 @@
         if (!el.hidden && el.getBoundingClientRect().top - line <= 0) area = el.id;
       });
     }
-    if (area !== currentArea) {
+    if (changed || area !== currentArea) {
       currentArea = area;
       if (areasList) {
         areasList.querySelectorAll('a').forEach(function (link) {
@@ -211,7 +229,6 @@
     button.addEventListener('click', function () {
       var type = button.getAttribute('data-filter');
       activeType = activeType === type && type !== 'all' ? 'all' : type;
-      currentRelease = null;
       apply();
     });
   });
@@ -219,16 +236,24 @@
     var timer = null;
     input.addEventListener('input', function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { currentRelease = null; apply(); }, 150);
+      timer = setTimeout(apply, 150);
     });
     input.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         input.value = '';
-        currentRelease = null;
         apply();
       }
     });
   }
+
+  Object.keys(navLinks).forEach(function (id) {
+    navLinks[id].addEventListener('click', function () {
+      if (!document.getElementById(id).hidden) return;
+      activeType = 'all';
+      if (input) input.value = '';
+      apply();
+    });
+  });
 
   var ticking = false;
   window.addEventListener('scroll', function () {
