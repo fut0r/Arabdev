@@ -4,6 +4,12 @@ import type { FieldValues, Path, UseFormSetError } from 'react-hook-form';
 
 import type { ApiErrorBody } from '@/types/api';
 
+export class HumanCheckUnavailable extends Error {
+  constructor() {
+    super('The human check is unavailable');
+  }
+}
+
 export function apiErrorBody(error: unknown): ApiErrorBody | null {
   if (isAxiosError<ApiErrorBody>(error) && error.response?.data && typeof error.response.data === 'object') {
     return error.response.data;
@@ -17,6 +23,7 @@ export function errorCode(error: unknown): string | null {
 
 /** A user-friendly, translated message for any error thrown by the API client. */
 export function errorMessage(error: unknown, t: TFunction): string {
+  if (error instanceof HumanCheckUnavailable) return t('errors.turnstile_unavailable');
   if (isAxiosError(error) && !error.response) return t('errors.network');
   const body = apiErrorBody(error);
   if (!body) return t('errors.generic');

@@ -1,28 +1,40 @@
-import { LinearProgress } from '@/ui';
+import { Button } from '@/ui';
+import { useTranslation } from 'react-i18next';
 
 import { Suspense } from 'react';
-import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { Link, Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { LoadingState } from '@/components/LoadingState';
-import { Logo } from '@/components/Logo';
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { HumanCheck } from '@/features/security/HumanCheck';
 import { HOME_PATH } from '@/site';
-function Splash() {
+function SessionNotice() {
+  const { status, restoreSession } = useAuth();
+  const { t } = useTranslation();
   return (
-    <div className="u-min-height-100vh u-display-grid u-place-items-center">
-      <div className="u-width-180 u-text-align-center">
-        <Logo size={40} to={null} />
-        <LinearProgress className="u-mt-24 u-height-3 u-border-radius-4" />
-      </div>
+    <div className="session-notice" role="status">
+      {status === 'loading' ? (
+        t('auth.restoring')
+      ) : (
+        <>
+          {t('auth.restoreFailed')}
+          <Button variant="outlined" onClick={restoreSession}>
+            {t('common.retry')}
+          </Button>
+        </>
+      )}
+      <Link to="/">{t('nav.home')}</Link>
     </div>
   );
 }
+
 function SessionGate() {
-  const { status } = useAuth();
-  if (status === 'loading') return <Splash />;
+  const { status, user } = useAuth();
+  const { pathname } = useLocation();
+  // OAuth must finish with the new credentials, never race the old refresh.
+  if (pathname === '/auth/github/callback' && status === 'loading') return <SessionNotice />;
   return (
     <Suspense fallback={<LoadingState minHeight={400} />}>
-      <Outlet />
+      <Outlet key={user?.id ?? 'public'} />
     </Suspense>
   );
 }
@@ -39,6 +51,7 @@ export function RootRoute() {
 export function RequireAuth({ children }) {
   const { status } = useAuth();
   const location = useLocation();
+  if (status === 'loading' || status === 'unavailable') return <SessionNotice />;
   if (status !== 'authenticated') {
     return <Navigate to="/login" state={{ from: `${location.pathname}${location.search}` }} replace />;
   }
@@ -47,6 +60,7 @@ export function RequireAuth({ children }) {
 export function GuestOnly({ children }) {
   const { status } = useAuth();
   const location = useLocation();
+  if (status === 'loading') return <SessionNotice />;
   if (status === 'authenticated') {
     const from = location.state?.from;
     return (

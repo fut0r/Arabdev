@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig } from 'axios';
 
+import { HumanCheckUnavailable } from '@/api/errors';
 import i18n from '@/i18n';
 import { API_ORIGIN } from '@/site';
 import type { ApiErrorBody, TokenResponse } from '@/types/api';
@@ -10,6 +11,7 @@ import type { ApiErrorBody, TokenResponse } from '@/types/api';
  * (shared by all concurrent requests) and retries.
  */
 let accessToken: string | null = null;
+let sessionVersion = 0;
 let refreshInFlight: Promise<TokenResponse> | null = null;
 let onSessionEnded: (() => void) | null = null;
 let onTokenRefreshed: ((data: TokenResponse) => void) | null = null;
@@ -40,8 +42,11 @@ export function turnstileHeaders(token?: string | null): Record<string, string> 
 
 export function setAccessToken(token: string | null) {
   accessToken = token;
-  // A human pass belongs to one account; a new sign-in solves its own.
-  if (token === null) humanPass = null;
+  // Login, logout and password updates invalidate pending work from the previous session.
+  sessionVersion++;
+  humanPass = null;
+  humanInFlight = null;
+  refreshInFlight = null;
 }
 
 export function hasAccessToken() {
@@ -58,15 +63,17 @@ export function registerSessionHandlers(handlers: {
 
 export function refreshSession(): Promise<TokenResponse> {
   if (!refreshInFlight) {
+    const version = sessionVersion;
     refreshInFlight = api
       .post<TokenResponse>('/auth/refresh', null, { skipAuthRefresh: true } as AxiosRequestConfig)
       .then((response) => {
-        setAccessToken(response.data.access_token);
+        if (version !== sessionVersion) throw new axios.CanceledError('Session changed');
+        accessToken = response.data.access_token;
         onTokenRefreshed?.(response.data);
         return response.data;
       })
       .finally(() => {
-        refreshInFlight = null;
+        if (version === sessionVersion) refreshInFlight = null;
       });
   }
   return refreshInFlight;
@@ -79,16 +86,19 @@ export function registerHumanSolver(solver: (() => Promise<string | null>) | nul
 /** Solve the check and trade the token for a pass; concurrent callers share one attempt. */
 export function obtainHumanPass(): Promise<string> {
   if (!humanInFlight) {
+    const version = sessionVersion;
     humanInFlight = (async () => {
       const turnstileToken = humanSolver ? await humanSolver() : null;
-      if (!turnstileToken) throw new Error('The human check could not run');
+      if (version !== sessionVersion) throw new axios.CanceledError('Session changed');
+      if (!turnstileToken) throw new HumanCheckUnavailable();
       const { data } = await api.post<{ token: string; expires_in: number }>('/users/me/human-check', null, {
         headers: turnstileHeaders(turnstileToken),
       });
+      if (version !== sessionVersion) throw new axios.CanceledError('Session changed');
       humanPass = { token: data.token, expiresAt: Date.now() + data.expires_in * 1000 };
       return data.token;
     })().finally(() => {
-      humanInFlight = null;
+      if (version === sessionVersion) humanInFlight = null;
     });
   }
   return humanInFlight;
@@ -96,13 +106,27 @@ export function obtainHumanPass(): Promise<string> {
 
 const READS = new Set(['get', 'head', 'options']);
 
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
+  config.sessionVersion ??= sessionVersion;
+  if (config.sessionVersion !== sessionVersion) throw new axios.CanceledError('Session changed');
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
   config.headers['Accept-Language'] = i18n.language;
-  // Sent a little before it runs out, so a slow request never arrives with an expired pass.
-  const writes = !READS.has((config.method ?? 'get').toLowerCase());
-  if (writes && humanPass && humanPass.expiresAt - Date.now() > 30_000) {
-    config.headers[HUMAN_HEADER] = humanPass.token;
+  // The export is a protected read. Authentication and fresh action-specific
+  // challenges do not use the session pass.
+  const path = config.url ?? '';
+  const write = !READS.has((config.method ?? 'get').toLowerCase());
+  if (
+    accessToken &&
+    humanSolver &&
+    (write || path === '/users/me/export') &&
+    !path.startsWith('/auth/') &&
+    !path.startsWith('/notifications') &&
+    !path.endsWith('/verify') &&
+    !config.headers.has('X-Turnstile-Token')
+  ) {
+    config.headers[HUMAN_HEADER] =
+      humanPass && humanPass.expiresAt - Date.now() > 30_000 ? humanPass.token : await obtainHumanPass();
+    config.headers.Authorization = `Bearer ${accessToken}`;
   }
   return config;
 });
@@ -117,30 +141,39 @@ api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<ApiErrorBody>) => {
     const config = error.config as RetriableConfig | undefined;
-    const code = error.response?.data?.code;
-
-    if (config && code === 'human_check_required' && !config._humanRetried && humanSolver) {
-      config._humanRetried = true;
-      humanPass = null;
+    if (!config || config.sessionVersion !== sessionVersion) return Promise.reject(error);
+    const response = error.response;
+    if (response && response.data instanceof Blob && response.data.type.startsWith('application/json')) {
+      const body = await response.data.text();
       try {
-        config.headers[HUMAN_HEADER] = await obtainHumanPass();
+        response.data = JSON.parse(body);
       } catch {
-        return Promise.reject(error); // shown as "confirm you're not a robot"
+        return Promise.reject(error);
       }
+    }
+    const code = response?.data?.code;
+
+    if (code === 'human_check_required' && !config._humanRetried && humanSolver) {
+      config._humanRetried = true;
+      if (humanPass?.token === config.headers[HUMAN_HEADER]) humanPass = null;
+      config.headers[HUMAN_HEADER] = humanPass?.token ?? (await obtainHumanPass());
       return api(config);
     }
     const isAuthFailure = error.response?.status === 401 && (code === 'token_invalid' || code === 'not_authenticated');
 
-    if (!config || !isAuthFailure || config._retried || config.skipAuthRefresh || !accessToken) {
+    if (!isAuthFailure || config._retried || config.skipAuthRefresh || !accessToken) {
       return Promise.reject(error);
     }
     config._retried = true;
     try {
-      await refreshSession();
+      if (config.headers.Authorization === `Bearer ${accessToken}`) await refreshSession();
       return api(config);
     } catch (refreshError) {
-      setAccessToken(null);
-      onSessionEnded?.();
+      const status = axios.isAxiosError(refreshError) ? refreshError.response?.status : undefined;
+      if (config.sessionVersion === sessionVersion && (status === 401 || status === 403)) {
+        setAccessToken(null);
+        onSessionEnded?.();
+      }
       return Promise.reject(refreshError);
     }
   },
@@ -148,6 +181,7 @@ api.interceptors.response.use(
 
 declare module 'axios' {
   interface AxiosRequestConfig {
+    sessionVersion?: number;
     skipAuthRefresh?: boolean;
   }
 }

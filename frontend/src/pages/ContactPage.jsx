@@ -43,6 +43,10 @@ export default function ContactPage() {
       </section>
 
       <InfoSections sections={sections} />
+      <section className="u-mt-32">
+        <h2 className="ad-h5">{t('contact.responseTitle')}</h2>
+        <p className="ad-body1 u-mt-8 u-line-height-1-85">{t('contact.response')}</p>
+      </section>
       <Link href={docs.wiki} {...newTab} className="u-display-inline-block u-mt-24 u-font-weight-700">
         {t('contact.wikiLink')}
       </Link>

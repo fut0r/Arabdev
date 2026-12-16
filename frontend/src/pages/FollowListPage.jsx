@@ -1,6 +1,6 @@
 import { Divider, IconButton, Stack, Tab, Tabs, Icon } from '@/ui';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, Navigate, useNavigate, useParams } from 'react-router';
@@ -29,7 +29,8 @@ export default function FollowListPage() {
   const query = useQuery({
     queryKey: list === 'followers' ? queryKeys.followers(username, page) : queryKeys.following(username, page),
     queryFn: () => (list === 'followers' ? usersApi.followers(username, page) : usersApi.following(username, page)),
-    placeholderData: keepPreviousData,
+    placeholderData: (data, previous) =>
+      previous?.queryKey[0] === list && previous.queryKey[1] === username ? data : undefined,
     enabled: list === 'followers' || list === 'following',
   });
   const name = profile.data?.display_name ?? `@${username}`;

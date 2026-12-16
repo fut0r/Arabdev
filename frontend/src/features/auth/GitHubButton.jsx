@@ -1,11 +1,12 @@
 import { Alert, Button, Stack, TextField, Icon } from '@/ui';
 
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { authApi } from '@/api/auth';
 import { errorMessage } from '@/api/errors';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
+import { TurnstileWidget, useTurnstile, usePublicConfig } from '@/features/security/Turnstile';
 import { API_ORIGIN } from '@/site';
 /**
  * The start URL comes from the API response, so it is not trusted blindly: the backend builds
@@ -30,9 +31,11 @@ export function GitHubButton({ link = false }) {
   const { language } = usePreferences();
   const [password, setPassword] = useState('');
   const [startBlocked, setStartBlocked] = useState(false);
-  const config = useQuery({ queryKey: ['public-config'], queryFn: authApi.config });
+  const config = usePublicConfig();
+  const check = useTurnstile({ action: 'github_start', mode: 'invisible' });
   const start = useMutation({
-    mutationFn: () => authApi.githubStart(language, link ? password : undefined),
+    mutationFn: async () => authApi.githubStart(language, link ? password : undefined, await check.getToken()),
+    onSettled: () => check.reset(),
     onSuccess: (data) => {
       if (!isSafeGitHubStartUrl(data.url)) {
         setStartBlocked(true);
@@ -53,6 +56,7 @@ export function GitHubButton({ link = false }) {
           onChange={(e) => setPassword(e.target.value)}
         />
       )}
+      <TurnstileWidget handle={check} />
       {start.isError && <Alert severity="error">{errorMessage(start.error, t)}</Alert>}
       {startBlocked && <Alert severity="error">{t('errors.generic')}</Alert>}
       <Button

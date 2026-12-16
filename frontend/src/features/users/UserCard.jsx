@@ -20,24 +20,22 @@ export function UserCard({ user, dense = false, onFollowChange }) {
       className="u-px-16 u-position-relative"
       style={{ alignItems: dense ? 'center' : 'flex-start', paddingBlock: (dense ? 1.25 : 2) * 8 }}
     >
-      <UserAvatar name={user.display_name} src={user.avatar_url} size={dense ? 40 : 48} />
+      <RouterLink to={profileUrl} aria-label={user.display_name.trim() || user.username}>
+        <UserAvatar name={user.display_name || user.username} src={user.avatar_url} size={dense ? 40 : 48} />
+      </RouterLink>
       <div className="u-flex-1 u-min-width-0">
         <Stack direction="row" spacing={1} className="u-align-items-center u-min-width-0">
-          <Link
-            component={RouterLink}
-            to={profileUrl}
-            color="text.primary"
-            noWrap
-            className="user-link u-font-weight-700"
-          >
-            {user.display_name}
+          <Link component={RouterLink} to={profileUrl} color="text.primary" noWrap className="u-font-weight-700">
+            {user.display_name.trim() || user.username}
           </Link>
           {user.follows_you && (
             <Chip label={t('profile.followsYou')} size="small" className="u-height-20 u-font-size-0-7rem" />
           )}
         </Stack>
         <p data-color="text.secondary" className="ad-body2 ad-truncate">
-          <bdi dir="ltr">@{user.username}</bdi>
+          <RouterLink to={profileUrl} data-color="text.secondary">
+            <bdi dir="ltr">@{user.username}</bdi>
+          </RouterLink>
         </p>
         {!dense && user.bio && (
           <p className="ad-body2 u-mt-4 u-display-neg-webkit-box u--webkit-line-clamp-2 u--webkit-box-orient-vertical u-overflow-hidden">

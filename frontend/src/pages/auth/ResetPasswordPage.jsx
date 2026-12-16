@@ -8,9 +8,11 @@ import { authApi } from '@/api/auth';
 import { applyFieldErrors, errorMessage } from '@/api/errors';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { PasswordField, PasswordStrength } from '@/features/auth/PasswordField';
+import { TurnstileWidget, useTurnstile } from '@/features/security/Turnstile';
 import { useSeo } from '@/utils/seo';
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
+  const turnstile = useTurnstile({ action: 'reset_password' });
   const [params] = useSearchParams();
   const token = params.get('token') ?? '';
   const [done, setDone] = useState(false);
@@ -26,11 +28,13 @@ export default function ResetPasswordPage() {
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
     try {
-      await authApi.resetPassword({ token, ...values });
+      await authApi.resetPassword({ token, ...values }, await turnstile.getToken());
       setDone(true);
     } catch (error) {
       if (!applyFieldErrors(error, setError, t, ['password', 'password_confirm']))
         setServerError(errorMessage(error, t));
+    } finally {
+      turnstile.reset();
     }
   });
   return (
@@ -93,6 +97,7 @@ export default function ResetPasswordPage() {
                   validate: (value, values) => value === values.password || t('errors.passwords_mismatch'),
                 })}
               />
+              <TurnstileWidget handle={turnstile} />
               <Button type="submit" variant="contained" size="large" fullWidth loading={isSubmitting}>
                 {t('auth.resetButton')}
               </Button>

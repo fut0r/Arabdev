@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { DocLinks } from '@/components/DocLinks';
 import { SidebarAd } from '@/features/ads/placements';
@@ -22,16 +22,20 @@ export function DeveloperSuggestions() {
 
 export function RightSidebar() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const showingTopics = pathname === '/explore' || pathname === '/projects';
   return (
     <aside className="shell-context" aria-label={t('sidebar.whoToFollow')}>
       <DeveloperSuggestions />
       <SidebarAd />
-      <section className="sidebar-panel">
-        <div className="panel-heading">
-          <h2>{t('sidebar.popularTags')}</h2>
-        </div>
-        <PopularTags limit={10} />
-      </section>
+      {!showingTopics && (
+        <section className="sidebar-panel">
+          <div className="panel-heading">
+            <h2>{t('sidebar.popularTags')}</h2>
+          </div>
+          <PopularTags limit={10} />
+        </section>
+      )}
       <footer className="sidebar-footer">
         <DocLinks />
         <span dir="ltr">© {CURRENT_YEAR} ArabDev</span> ·{' '}

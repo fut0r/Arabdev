@@ -2,13 +2,14 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { RegisterPayload } from '@/api/auth';
 import type { Challenge, Me, TokenResponse } from '@/types/api';
 
-type AuthStatus = 'loading' | 'authenticated' | 'anonymous';
+type AuthStatus = 'loading' | 'unavailable' | 'authenticated' | 'anonymous';
 /** Either the session started, or a six-digit code has to be entered first. */
 export type SignInOutcome =
   { status: 'authenticated'; user: Me } | { status: 'verification_required'; challenge: Challenge };
 
 export interface AuthContextValue {
   status: AuthStatus;
+  restoreSession: () => Promise<void>;
   user: Me | null;
   login: (
     email: string,

@@ -151,7 +151,11 @@ export default function PostPage() {
           )}
           <div className="u-px-16 u-sm-px-24 u-pt-20 u-pb-12">
             <Stack direction="row" spacing={1.5} className="u-align-items-center">
-              <RouterLink to={`/u/${post.author.username}`} className="u-border-radius-50pct">
+              <RouterLink
+                aria-label={post.author.display_name.trim() || post.author.username}
+                to={`/u/${post.author.username}`}
+                className="u-border-radius-50pct"
+              >
                 <UserAvatar name={post.author.display_name} src={post.author.avatar_url} size={48} />
               </RouterLink>
               <div className="u-flex-1 u-min-width-0">
@@ -180,7 +184,7 @@ export default function PostPage() {
                 {post.series_title} · {t('community.part')} {post.series_order}
               </Link>
             )}
-            <ArticleReader html={post.content_html} />
+            <ArticleReader html={post.content_html} isArticle={post.kind === 'article'} />
             {post.repository_url && <PostLink url={post.repository_url} />}
             {post.demo_url && <PostLink url={post.demo_url} />}
             {user?.is_admin && (

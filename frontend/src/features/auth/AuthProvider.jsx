@@ -78,20 +78,34 @@ export function AuthProvider({ children }) {
       },
     });
   }, [endSession, navigate, notify, t]);
+  const refreshOnStartup = useCallback(
+    () =>
+      refreshSession().then(
+        (data) => {
+          // A public route may have fetched an anonymous view during startup.
+          queryClient.clear();
+          acceptTokens(data);
+          applyPreferences(data.user);
+        },
+        (error) => {
+          if (error.response?.status === 401 || error.response?.status === 403) {
+            endSession();
+          } else {
+            setStatus('unavailable');
+          }
+        },
+      ),
+    [acceptTokens, applyPreferences, endSession, queryClient],
+  );
   useEffect(() => {
     if (bootstrapped.current) return;
     bootstrapped.current = true;
-    if (!sessionHint.get()) return;
-    refreshSession()
-      .then((data) => {
-        acceptTokens(data);
-        applyPreferences(data.user);
-      })
-      .catch(() => {
-        sessionHint.set(false);
-        setStatus('anonymous');
-      });
-  }, [acceptTokens, applyPreferences]);
+    if (sessionHint.get()) void refreshOnStartup();
+  }, [refreshOnStartup]);
+  const restoreSession = useCallback(() => {
+    setStatus('loading');
+    return refreshOnStartup();
+  }, [refreshOnStartup]);
   const start = useCallback(
     (result, withPreferences) => {
       if (result.status === 'authenticated' && result.tokens) {
@@ -134,8 +148,19 @@ export function AuthProvider({ children }) {
     }
   }, [endSession, navigate]);
   const value = useMemo(
-    () => ({ status, user, login, register, verifyCode, resendCode, logout, acceptTokens, setUser: setUserState }),
-    [status, user, login, register, verifyCode, resendCode, logout, acceptTokens],
+    () => ({
+      status,
+      restoreSession,
+      user,
+      login,
+      register,
+      verifyCode,
+      resendCode,
+      logout,
+      acceptTokens,
+      setUser: setUserState,
+    }),
+    [status, restoreSession, user, login, register, verifyCode, resendCode, logout, acceptTokens],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -28,7 +28,7 @@ function Stat({ value, label, to }) {
   const content = (
     <>
       <span className="u-font-size-1-25rem u-color-text u-letter-spacing-0-02em" style={{ fontFamily: displayFont }}>
-        {formatCount(value, language)}
+        {Number.isSafeInteger(value) && value >= 0 ? formatCount(value, language) : '—'}
       </span>{' '}
       <span className="u-color-muted u-font-size-0-9375rem">{label}</span>
     </>
@@ -81,7 +81,7 @@ function ProfileHeader({ profile }) {
         </div>
       </Stack>
 
-      <h1 className="ad-h2 u-mt-16 u-line-height-1-3">{profile.display_name}</h1>
+      <h1 className="ad-h2 u-mt-16 u-line-height-1-3">{profile.display_name.trim() || profile.username}</h1>
       <Stack direction="row" spacing={1} className="u-align-items-center">
         <p className="ad-body1" data-color="text.secondary" dir="ltr">
           @{profile.username}
@@ -154,7 +154,7 @@ function RepliesTab({ username }) {
   const query = useQuery({
     queryKey: queryKeys.userReplies(username, page),
     queryFn: () => usersApi.replies(username, page),
-    placeholderData: keepPreviousData,
+    placeholderData: (data, previous) => (previous?.queryKey[1] === username ? data : undefined),
   });
   if (query.isPending) return <UserListSkeleton count={3} />;
   if (query.isError) return <ErrorState message={errorMessage(query.error, t)} onRetry={() => void query.refetch()} />;
@@ -194,7 +194,7 @@ function PostsTab({ profile }) {
   const query = useQuery({
     queryKey: queryKeys.userPosts(profile.username, page),
     queryFn: () => usersApi.posts(profile.username, page),
-    placeholderData: keepPreviousData,
+    placeholderData: (data, previous) => (previous?.queryKey[1] === profile.username ? data : undefined),
   });
   return (
     <PagedPosts

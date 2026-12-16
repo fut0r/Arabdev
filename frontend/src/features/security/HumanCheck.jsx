@@ -1,47 +1,23 @@
 import { useEffect } from 'react';
-import { obtainHumanPass, registerHumanSolver } from '@/api/client';
+
+import { registerHumanSolver } from '@/api/client';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useTurnstile } from './Turnstile';
-const ATTEMPTS = 10;
-const RETRY_MS = 500;
-// Long enough for the page to settle; the first like or follow then needs no wait.
-const PREFETCH_AFTER_MS = 3000;
-const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
-/**
- * One hidden Turnstile check for the whole app, used for every request that changes something
- * (see api/client.ts). It is invisible unless Cloudflare needs a click, which for most people is
- * never; then the widget appears at the bottom of the screen.
- */
-export function HumanCheck() {
-  const { status } = useAuth();
+
+function SessionCheck() {
   const { attach, getToken, reset, enabled } = useTurnstile({ action: 'human_check', mode: 'hidden' });
-  const active = status === 'authenticated' && enabled;
   useEffect(() => {
-    if (!active) return;
+    if (!enabled) return;
     registerHumanSolver(async () => {
       try {
-        // The script may still be loading on the first request; give it a few seconds.
-        for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
-          const token = await getToken();
-          if (token) return token;
-          await wait(RETRY_MS);
-        }
-        return null;
+        return await getToken();
       } finally {
-        reset(); // each token is good for one request
+        await reset();
       }
     });
-    const prefetch = window.setTimeout(() => {
-      obtainHumanPass().catch(() => {
-        /* the next protected request tries again */
-      });
-    }, PREFETCH_AFTER_MS);
-    return () => {
-      window.clearTimeout(prefetch);
-      registerHumanSolver(null);
-    };
-  }, [active, getToken, reset]);
-  if (!active) return null;
+    return () => registerHumanSolver(null);
+  }, [enabled, getToken, reset]);
+  if (!enabled) return null;
   return (
     <div
       ref={attach}
@@ -49,4 +25,10 @@ export function HumanCheck() {
       style={{ zIndex: 1500 }}
     />
   );
+}
+
+/** Guests reading public content have no need for a session check. */
+export function HumanCheck() {
+  const { status } = useAuth();
+  return status === 'authenticated' ? <SessionCheck /> : null;
 }
