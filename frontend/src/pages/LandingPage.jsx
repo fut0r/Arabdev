@@ -1,16 +1,21 @@
+import { useQueries } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { queryKeys } from '@/api/queryKeys';
+import { usersApi } from '@/api/users';
 import { newTab } from '@/components/DocLinks';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { CommunityStats } from '@/features/home/CommunityStats';
+import { ScrollIllustration } from '@/features/home/ScrollIllustration';
 import { team } from '@/features/home/team';
+import { useInView } from '@/features/home/useInView';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { useMediaQuery } from '@/hooks';
 import { MobileNavigation } from '@/layouts/MobileNavigation';
 import { Navbar } from '@/layouts/Navbar';
 import { SiteFooter } from '@/layouts/SiteFooter';
-import { HOME_PATH, SITE_URL, SOURCE_URL } from '@/site';
+import { HOME_PATH, SOURCE_URL } from '@/site';
 import { Avatar, Button, Icon } from '@/ui';
 import { useSeo } from '@/utils/seo';
 import './landing.css';
@@ -73,35 +78,33 @@ function AboutArabDev({ still }) {
           <Icon name={i18n.dir() === 'rtl' ? 'chevron-left' : 'chevron-right'} />
         </Link>
       </div>
-      <img
-        src={still ? '/illustrations/developer-still.svg' : '/illustrations/developer.svg'}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        fetchPriority="low"
-        width="1920"
-        height="1080"
-      />
+      <ScrollIllustration name="developer" still={still} width={1920} height={1080} />
     </section>
   );
 }
 
 function TeamSection() {
   const { t } = useTranslation();
+  const [section, inView] = useInView();
+  const photos = useQueries({
+    queries: team.map(({ username }) => ({
+      queryKey: queryKeys.profile(username),
+      queryFn: () => usersApi.profile(username),
+      select: (profile) => profile.avatar_url,
+      enabled: inView,
+      staleTime: 5 * 60_000,
+      retry: false,
+    })),
+  });
   return (
-    <section className="shell-width home-team" aria-labelledby="home-team-heading">
+    <section ref={section} className="shell-width home-team" aria-labelledby="home-team-heading">
       <h2 id="home-team-heading">{t('home.teamTitle')}</h2>
       <ul>
-        {team.map((member) => {
+        {team.map((member, index) => {
           const { name, role, description } = t('home.team.' + member.id, { returnObjects: true });
           return (
             <li key={member.id}>
-              <Avatar
-                src={window.location.origin === SITE_URL ? member.avatar : undefined}
-                alt=""
-                size={90}
-                aria-hidden="true"
-              >
+              <Avatar src={photos[index].data} alt="" size={90} aria-hidden="true">
                 {name
                   .split(' ')
                   .map((part) => part[0])
@@ -123,21 +126,23 @@ function TeamSection() {
                     <Icon name="globe" />
                   </a>
                 )}
-                {member.profile && (
-                  <Link to={member.profile} aria-label={name + ' · ' + t('home.profile')} title={t('home.profile')}>
-                    <Icon name="user" />
-                  </Link>
-                )}
-                {member.github && (
-                  <a
-                    href={member.github}
-                    {...newTab}
-                    aria-label={name + ' · ' + t('home.github')}
-                    title={t('home.github')}
-                  >
-                    <Icon name="github" />
-                  </a>
-                )}
+                <Link
+                  className="team-profile"
+                  to={'/u/' + member.username}
+                  aria-label={name + ' · ' + t('home.profile') + ' @' + member.username}
+                  title={t('home.profile')}
+                >
+                  <Icon name="user" />
+                  <bdi dir="ltr">@{member.username}</bdi>
+                </Link>
+                <a
+                  href={member.github}
+                  {...newTab}
+                  aria-label={name + ' · ' + t('home.github')}
+                  title={t('home.github')}
+                >
+                  <Icon name="github" />
+                </a>
                 <a href={'mailto:' + member.email} aria-label={name + ' · ' + t('home.email')} title={member.email}>
                   <Icon name="envelope-o" />
                 </a>
@@ -171,15 +176,7 @@ function OpenSourceSection({ still }) {
             {t('home.license')}
           </a>
         </div>
-        <img
-          src={still ? '/illustrations/stakeholder-still.svg' : '/illustrations/stakeholder.svg'}
-          alt=""
-          width="2048"
-          height="2048"
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-        />
+        <ScrollIllustration name="stakeholder" still={still} width={2048} height={2048} />
       </div>
     </section>
   );

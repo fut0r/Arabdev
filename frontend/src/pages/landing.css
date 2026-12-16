@@ -168,6 +168,17 @@
   color: var(--ad-muted);
   font-size: 1.25rem;
 }
+.team-links .team-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding-inline: 6px;
+}
+.team-profile bdi {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
 .team-links a:hover {
   color: var(--ad-link);
   text-decoration: none;

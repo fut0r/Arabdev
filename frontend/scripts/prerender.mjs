@@ -66,9 +66,9 @@ function home(t) {
     ...team.map((member) => {
       const { name, role, description } = h.team[member.id];
       const contacts = [
-        member.profile && link(member.profile, h.profile),
+        link('/u/' + member.username, h.profile + ' @' + member.username),
         member.website && link(member.website, h.website),
-        member.github && link(member.github, h.github),
+        link(member.github, h.github),
         mail(member.email),
       ].filter(Boolean);
       return `<section><h3>${esc(name)} <bdi dir="ltr">(${esc(member.alias)})</bdi></h3>${p(role)}${p(description)}<p>${contacts.join(' · ')}</p></section>`;
