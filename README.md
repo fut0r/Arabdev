@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="frontend/public/screenshots/macbook-dashboard-en-light.webp" width="720" alt="The ArabDev dashboard on a laptop">
+  <img src="frontend/public/screenshots/dashboard.webp" width="880" alt="ArabDev feed in Arabic with local demo posts">
 </p>
 
 ---
@@ -91,7 +91,7 @@ Found a security problem? Please read [SECURITY.md](SECURITY.md) and report it p
 
 ## Tech stack
 
-React 19 · TypeScript 7 · Vite 8 · MUI 9 · React Router · TanStack Query · i18next · TipTap ·
+React 19 · JSX · TypeScript 7 · Vite 8 · Base UI · React Suite · React Router · TanStack Query · i18next · TipTap ·
 Python 3.12 · FastAPI · Pydantic 2 · SQLAlchemy 2 · Alembic · SQLite or PostgreSQL · Redis (optional)
 · pytest · ruff · oxlint · Prettier
 
@@ -203,7 +203,8 @@ frontend/
     layouts/      The app frame: top bar, side columns, bottom navigation on phones
     components/   Small shared pieces
     i18n/         ar.json and en.json
-    theme/        Colours, type, spacing and the MUI theme
+    theme/        Colour, spacing, typography and reading styles
+    ui/           Form controls, overlays and icon primitives
   scripts/        prerender.mjs writes the homepage, About and Contact text into the build
 wiki/ privacy/ patch-notes/   The documentation sites, in Arabic and English
 api/index.py      The API as a Vercel function
@@ -227,12 +228,12 @@ A few rules keep it maintainable:
 
 ## Design
 
-A small design system on top of the MUI theme (`frontend/src/theme`): warm neutral surfaces, one red
-accent (`#D0152B`, lighter in dark mode), cards with hairline borders instead of shadows, and 8 to
-12 pixel corner radii. Type is Alexandria for headings, Tajawal for body text and Anton for the
-wordmark. Desktop has three columns (navigation, content, a side column), tablets a narrow rail, and
-phones a bottom bar. The documentation sites copy the same tokens in plain CSS (`assets/site.css`),
-so the four sites look like one product.
+The app uses Base UI primitives, the React Suite tag picker and local CSS in `frontend/src/theme`.
+Tajawal, Alexandria and Anton carry the body text, headings and wordmark. Readers choose their
+colour scheme, accent, font, density and widths. The feed uses three columns on wide screens and
+bottom navigation on phones. Icons come from Font Awesome 4.7 and Glyphicons.
+The standalone documentation sites load their own Bootstrap 3.4.1 styles, collapse plugin and jQuery
+from local files. See [the migration report](FRONTEND-MIGRATION.md) for verification and rollback.
 
 ## Credits
 

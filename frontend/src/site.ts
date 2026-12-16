@@ -25,7 +25,7 @@ const env = import.meta.env;
 /**
  * Google AdSense. The publisher id and the ad unit ids are public: they appear in every page
  * that shows an ad, and the publisher id is also in /ads.txt. Where each unit is used is
- * decided in src/features/ads/placements.tsx.
+ * decided in src/features/ads/placements.jsx.
  */
 export const ADSENSE = {
   client: 'ca-pub-9780622975838808',
