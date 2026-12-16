@@ -80,7 +80,7 @@
 <article class="panel panel-default surface">
 <header class="panel-heading page-header" id="top">
 <h1 class="page-title">سياسة الخصوصية</h1>
-<p class="page-lead">مسودة خاصة بإصدار ArabDev 1.5. تشير التواريخ وسجل الإصدارات إلى السياسة المنشورة.</p>
+<p class="page-lead">توضح هذه السياسة كيف نعالج بياناتك عند استخدام ArabDev 1.5، وما يمكنك التحكم فيه من إعدادات حسابك.</p>
 </header>
 <div class="panel-body prose">
 <section class="summary" aria-labelledby="summary-title">
@@ -542,7 +542,7 @@
   </div>
   <p>يبقى رمز الوصول قصير العمر في ذاكرة الصفحة. لا يُحفظ هذا الرمز ولا ملف تجديد الجلسة في التخزين المحلي.</p>
   <h3 id="storage-list">تخزين المتصفح</h3>
-  <p>عند تسجيل الدخول يمكن حفظ تفضيلات العرض أيضًا في <a href="#site-width">إعدادات حسابك</a>.</p>
+  <p>يمكنك حفظ <a href="#site-width">تفضيلات العرض</a> في حسابك. يوضح <a href="#release-14-privacy">قسم التخصيص</a> ما يتزامن مع حسابك وما يُحفظ على هذا الجهاز فقط.</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
       <thead><tr><th scope="col">المفتاح</th><th scope="col">الغرض</th><th scope="col">المحتوى</th></tr></thead>
@@ -552,6 +552,7 @@
         <tr><td><code>arabdev.session</code></td><td>تلميح إلى أن هذا المتصفح سجّل الدخول من قبل، ليعرف ArabDev هل يحاول استعادة جلستك. لا يحتوي على أي معرّف أو رمز.</td><td><code>1</code> أو غير موجود</td></tr>
         <tr><td><code>arabdev.appearance.v1</code></td><td>التخطيط والخطوط</td><td>العرض واللون والكثافة والخط وتفضيلات العرض الأخرى</td></tr>
         <tr><td><code>arabdev.editor.v1.*</code></td><td>نسخة استعادة مرتبطة بالحساب والمسودة أو المنشور</td><td>النص والتنسيق والوسوم والروابط وتفاصيل المحرر ووقت الحفظ</td></tr>
+        <tr><td><code>mui-color-scheme-light</code>، <code>mui-color-scheme-dark</code></td><td>مفتاحان من واجهة سابقة قد يبقيان في المتصفح. تستخدم الواجهة الحالية <code>arabdev.mode</code> لاختيار السمة.</td><td><code>light</code> أو <code>dark</code></td></tr>
         <tr><td><code>react-router-scroll-positions</code></td><td>يتذكّر موضع التمرير في الصفحات التي زرتها في هذا التبويب، ليعيدك زر الرجوع إلى المكان نفسه. يُحفظ في تخزين الجلسة الذي يحذفه المتصفح عند إغلاق التبويب.</td><td>عناوين صفحات ArabDev ومواضع التمرير فيها</td></tr>
       </tbody>
     </table>
@@ -908,6 +909,7 @@
     <table class="table table-striped">
       <thead><tr><th scope="col">الإصدار</th><th scope="col">التاريخ</th><th scope="col">الملخص</th></tr></thead>
       <tbody>
+        <tr><td>1.8</td><td>16 ديسمبر 2026</td><td>توضيح كيفية عمل التلخيص المحلي واستعادة المسودات والتحقق البشري وفحص كلمات المرور في ArabDev 1.5، وتحديث معلومات التواصل مع الدعم.</td></tr>
         <tr><td>1.7</td><td>18 أكتوبر 2026</td><td>توضيح أن فحص Turnstile يجري أيضًا في الخلفية ما دمت مسجّل الدخول، ووصف الحمايات الجديدة من حسابات الرسائل المزعجة.</td></tr>
         <tr><td>1.6</td><td>18 أكتوبر 2026</td><td>توضيح أن عناوين المنشورات الجديدة والمعدّلة والمحذوفة تُرسل إلى محرّكات البحث عبر IndexNow.</td></tr>
         <tr><td>1.5</td><td>17 أكتوبر 2026</td><td>تشمل تطبيق المصادقة ورموز الاسترداد، والحظر، وفحص كلمات المرور الجديدة مقابل المسرّبة، وخلاصات RSS، وأماكن ظهور الإعلانات.</td></tr>
@@ -998,9 +1000,9 @@
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">التفاصيل</h2>
     <dl class="facts">
-    <div><dt>السياسة المنشورة</dt><dd>1.7</dd></div>
+    <div><dt>السياسة المنشورة</dt><dd>1.8</dd></div>
     <div><dt>سارية منذ</dt><dd>19 سبتمبر 2026</dd></div>
-    <div><dt>آخر تحديث</dt><dd>18 أكتوبر 2026</dd></div>
+    <div><dt>آخر تحديث</dt><dd>16 ديسمبر 2026</dd></div>
     <div><dt>تشمل</dt><dd><span dir="ltr">arabdev.site</span></dd></div>
     </dl>
     <div class="panel-body surface-body"><p><a href="#changes">ما الذي تغيّر في كل إصدار</a></p></div>

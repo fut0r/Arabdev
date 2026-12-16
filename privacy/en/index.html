@@ -80,7 +80,7 @@
 <article class="panel panel-default surface">
 <header class="panel-heading page-header" id="top">
 <h1 class="page-title">Privacy policy</h1>
-<p class="page-lead">Draft for ArabDev 1.5. The dates and version history refer to the published policy.</p>
+<p class="page-lead">This policy explains how ArabDev 1.5 handles your data and what you can control in your account settings.</p>
 </header>
 <div class="panel-body prose">
 <section class="summary" aria-labelledby="summary-title">
@@ -558,7 +558,7 @@
   </div>
   <p>The short-lived API access token stays in page memory. Neither the access token nor the refresh cookie is kept in local storage.</p>
   <h3 id="storage-list">Browser storage</h3>
-  <p>When you are signed in, display preferences can also be saved in your <a href="#site-width">account settings</a>.</p>
+  <p>You can save <a href="#site-width">display preferences</a> to your account. See <a href="#release-14-privacy">personalization</a> for details on what syncs and what stays on this device.</p>
   <div class="table-wrap table-responsive">
     <table class="table table-striped">
       <thead><tr><th scope="col">Key</th><th scope="col">Purpose</th><th scope="col">Contents</th></tr></thead>
@@ -568,6 +568,7 @@
         <tr><td><code>arabdev.session</code></td><td>A hint that this browser has signed in before, so ArabDev knows whether to try to restore your session. It contains no identifier or token.</td><td><code>1</code>, or absent</td></tr>
         <tr><td><code>arabdev.appearance.v1</code></td><td>Layout and typography</td><td>Width, colour, density, font and related preferences</td></tr>
         <tr><td><code>arabdev.editor.v1.*</code></td><td>Writing recovery by account and draft or post</td><td>Text, formatting, tags, links and editor details with a save time</td></tr>
+        <tr><td><code>mui-color-scheme-light</code>, <code>mui-color-scheme-dark</code></td><td>Older versions stored theme choices here. These entries may still appear in your browser. The current interface uses <code>arabdev.mode</code>.</td><td><code>light</code> or <code>dark</code></td></tr>
         <tr><td><code>react-router-scroll-positions</code></td><td>Remembers how far you had scrolled on pages you visited in this tab, so the Back button returns you to the same place. Kept in session storage, which the browser deletes when you close the tab.</td><td>ArabDev page addresses and scroll positions</td></tr>
       </tbody>
     </table>
@@ -934,6 +935,7 @@
     <table class="table table-striped">
       <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Summary</th></tr></thead>
       <tbody>
+        <tr><td>1.8</td><td>16 December 2026</td><td>Clarifies local article summaries, draft recovery, human verification and password checks in ArabDev 1.5. Updates support response times.</td></tr>
         <tr><td>1.7</td><td>18 October 2026</td><td>Says that the Turnstile check also runs in the background while you are signed in, and describes the new protections against spam accounts.</td></tr>
         <tr><td>1.6</td><td>18 October 2026</td><td>Says that the addresses of new, edited and deleted posts are sent to search engines through IndexNow.</td></tr>
         <tr><td>1.5</td><td>17 October 2026</td><td>Covers the authenticator app and its recovery codes, blocking, the check of new passwords against leaked ones, RSS feeds, and where ads appear.</td></tr>
@@ -1025,9 +1027,9 @@
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">Details</h2>
     <dl class="facts">
-    <div><dt>Published policy</dt><dd>1.7</dd></div>
+    <div><dt>Published policy</dt><dd>1.8</dd></div>
     <div><dt>In effect since</dt><dd>19 Sep 2026</dd></div>
-    <div><dt>Last updated</dt><dd>18 Oct 2026</dd></div>
+    <div><dt>Last updated</dt><dd>16 Dec 2026</dd></div>
     <div><dt>Covers</dt><dd><span dir="ltr">arabdev.site</span></dd></div>
     </dl>
     <div class="panel-body surface-body"><p><a href="#changes">What changed in each version</a></p></div>

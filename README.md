@@ -269,7 +269,7 @@ ArabDev is free software, released under the
 Developed by Zyad Mohamed · <https://github.com/fut0r/Arabdev>
 
 
-## ArabDev 1.5 review
+## ArabDev 1.5
 
 [Verification report and rollback](docs/release-1.5.md) · [Feature inventory](docs/feature-inventory-1.5.md)
 
