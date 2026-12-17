@@ -5,7 +5,7 @@ import { Logo } from '@/components/Logo';
 import { useAppearance } from '@/features/preferences/useAppearance';
 import { CURRENT_YEAR, HELLO_EMAIL, SOURCE_URL, SUPPORT_EMAIL } from '@/site';
 
-export function SiteFooter() {
+export function SiteFooter({ showControls = true }) {
   const { t } = useTranslation();
   const { language, setLanguage, mode, setMode } = useAppearance();
   const docs = docUrls(language);
@@ -21,21 +21,23 @@ export function SiteFooter() {
               GPL-3.0-or-later
             </a>
           </span>
-          <div className="footer-controls">
-            <select aria-label={t('common.language')} value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="ar" lang="ar">
-                العربية
-              </option>
-              <option value="en" lang="en">
-                English
-              </option>
-            </select>
-            <select aria-label={t('settings.theme')} value={mode} onChange={(e) => setMode(e.target.value)}>
-              <option value="system">{t('common.themeSystem')}</option>
-              <option value="light">{t('common.themeLight')}</option>
-              <option value="dark">{t('common.themeDark')}</option>
-            </select>
-          </div>
+          {showControls && (
+            <div className="footer-controls">
+              <select aria-label={t('common.language')} value={language} onChange={(e) => setLanguage(e.target.value)}>
+                <option value="ar" lang="ar">
+                  العربية
+                </option>
+                <option value="en" lang="en">
+                  English
+                </option>
+              </select>
+              <select aria-label={t('settings.theme')} value={mode} onChange={(e) => setMode(e.target.value)}>
+                <option value="system">{t('common.themeSystem')}</option>
+                <option value="light">{t('common.themeLight')}</option>
+                <option value="dark">{t('common.themeDark')}</option>
+              </select>
+            </div>
+          )}
         </div>
         <nav aria-label={t('footer.platform')}>
           <h2>{t('footer.platform')}</h2>

@@ -21,8 +21,11 @@ test('homepage uses public totals and keeps discovery on Explore', async ({ page
   await expect(page.locator('.community-stats dd')).toHaveText(totals);
   expect(calls.map((url) => url.pathname + url.search).sort()).toEqual(paths.map((path) => '/api/v1/' + path).sort());
   await expect(page.locator('.welcome-actions a').first()).toHaveAttribute('href', '/register');
-  await page.locator('.shell-footer').getByRole('link', { name: 'الوسوم', exact: true }).click();
+  const footer = page.locator('.shell-footer');
+  await expect(footer.locator('select')).toHaveCount(0);
+  await footer.getByRole('link', { name: 'الوسوم', exact: true }).click();
   await expect(page).toHaveURL('/explore');
+  await expect(footer.locator('select')).toHaveCount(2);
 });
 
 test('homepage omits unavailable counts and preserves zero', async ({ page }) => {
@@ -36,6 +39,7 @@ test('homepage omits unavailable counts and preserves zero', async ({ page }) =>
   await expect(page.locator('.community-stats dt')).toHaveText(['Questions']);
   await expect(page.locator('.community-stats dd')).toHaveText(['0']);
   await expect(page.locator('.home-team a[href^="mailto:"]')).toHaveCount(3);
+  await expect(page.locator('.shell-footer select')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

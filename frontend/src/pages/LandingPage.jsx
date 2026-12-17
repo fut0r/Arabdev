@@ -201,7 +201,7 @@ export default function LandingPage() {
         <TeamSection />
         <OpenSourceSection still={still} />
       </main>
-      <SiteFooter />
+      <SiteFooter showControls={false} />
       <MobileNavigation />
     </div>
   );
