@@ -9,6 +9,16 @@
   Technical posts, in Arabic and English. Free and open source.
 </p>
 
+[![Website](https://img.shields.io/badge/website-arabdev.site-205747)](https://arabdev.site)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Languages](https://img.shields.io/badge/languages-Arabic_%C2%B7_English-526259)](https://arabdev.site)
+[![Contributions](https://img.shields.io/badge/contributions-welcome-205747)](CONTRIBUTING.md)
+[![GitHub Stars](https://img.shields.io/github/stars/fut0r/Arabdev)](https://github.com/fut0r/Arabdev/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/fut0r/Arabdev)](https://github.com/fut0r/Arabdev/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/fut0r/Arabdev)](https://github.com/fut0r/Arabdev/commits/main/)
+
 <p align="center">
   <a href="https://arabdev.site">arabdev.site</a> ·
   <a href="https://wiki.arabdev.site">Wiki</a> ·
