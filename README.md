@@ -9,6 +9,11 @@
   Technical posts, in Arabic and English. Free and open source.
 </p>
 
+[![GitHub Actions](https://github.com/fut0r/Arabdev/actions/workflows/ci.yml/badge.svg)](https://github.com/fut0r/Arabdev/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/package-json/v/fut0r/Arabdev?filename=frontend%2Fpackage.json&label=version&color=205747)](https://patch.arabdev.site)
+[![GPL v3](https://img.shields.io/badge/code-GPL_3.0_or_later-205747)](LICENSE)
+[![Local checks](https://img.shields.io/badge/local_checks-Backend_%C2%B7_Frontend_%C2%B7_E2E-205747)](docs/release-1.5.md)
+[![Build targets](https://img.shields.io/badge/targets-Web_%C2%B7_Vercel_%C2%B7_Docker-526259)](README.md#deployment)
 [![Website](https://img.shields.io/badge/website-arabdev.site-205747)](https://arabdev.site)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
