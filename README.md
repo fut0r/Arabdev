@@ -286,7 +286,9 @@ ArabDev is free software, released under the
 [GNU General Public License v3.0](LICENSE) or later.
 
 Developed by Zyad Mohamed - <https://github.com/fut0r> - <https://fut0r.arabdev.site>
+
 Designed by Malek Ahmed - <https://github.com/GHOSTY-00>
+
 Secured by Sobihi - <https://github.com/Masrofii>
 
 
