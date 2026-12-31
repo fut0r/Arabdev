@@ -86,6 +86,25 @@ def update_profile(db: Session, user: User, data: ProfileUpdate) -> User:
     ):
         if field in provided:
             setattr(profile, field, getattr(data, field))
+    if "privacy_settings" in provided and data.privacy_settings is not None:
+        profile.privacy_settings = data.privacy_settings.model_dump()
+    if "pinned_post_ids" in provided and data.pinned_post_ids is not None:
+        from app.models import Post
+
+        requested = list(dict.fromkeys(pid for pid in data.pinned_post_ids if isinstance(pid, int) and pid > 0))[:4]
+        if requested:
+            owned = set(
+                db.scalars(
+                    select(Post.id).where(
+                        Post.id.in_(requested),
+                        Post.author_id == user.id,
+                        Post.hidden_at.is_(None),
+                    )
+                )
+            )
+            profile.pinned_post_ids = [pid for pid in requested if pid in owned]
+        else:
+            profile.pinned_post_ids = []
     db.commit()
     return user
 

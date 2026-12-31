@@ -68,28 +68,44 @@ def user_cards(db: Session, users: list[User], viewer_id: int | None) -> list[Us
     ]
 
 
+def _privacy_of(profile) -> dict:
+    from app.schemas.user import DEFAULT_PRIVACY
+
+    raw = profile.privacy_settings if profile and isinstance(profile.privacy_settings, dict) else {}
+    return {k: bool(raw.get(k, v)) for k, v in DEFAULT_PRIVACY.items()}
+
+
 def profile_out(db: Session, user: User, viewer: User | None) -> ProfileOut:
+    from app.schemas.user import ProfilePrivacy
+
     viewer_id = viewer.id if viewer else None
     card = user_cards(db, [user], viewer_id)[0]
     settings = users_repo.get_settings(db, user)
     is_me = viewer_id == user.id
     profile = user.profile
+    privacy = _privacy_of(profile)
     gh = db.get(GitHubProfile, user.id)
     trust = trust_service.assess(db, user)
+    show_loc = is_me or privacy["show_location"]
+    show_social = is_me or privacy["show_social_links"]
+    show_gh = is_me or privacy["show_github"]
+    show_avail = is_me or privacy["show_availability"]
     return ProfileOut(
         **card.model_dump(),
-        location=profile.location if profile else None,
-        website=profile.website if profile else None,
-        github_url=profile.github_url if profile else None,
-        linkedin_url=profile.linkedin_url if profile else None,
-        twitter_url=profile.twitter_url if profile else None,
+        location=profile.location if (profile and show_loc) else None,
+        website=profile.website if (profile and show_social) else None,
+        github_url=profile.github_url if (profile and show_social) else None,
+        linkedin_url=profile.linkedin_url if (profile and show_social) else None,
+        twitter_url=profile.twitter_url if (profile and show_social) else None,
         skills=list(profile.skills or []) if profile else [],
-        availability=profile.availability if profile else None,
+        availability=profile.availability if (profile and show_avail) else None,
         banner_url=banner_url(user),
         banner_color=profile.banner_color if profile else None,
         banner_preset=profile.banner_preset if profile else None,
+        pinned_post_ids=list(profile.pinned_post_ids or []) if profile else [],
+        privacy_settings=ProfilePrivacy(**privacy),
         trust_level=trust.level,
-        has_github_showcase=bool(gh and (gh.show_on_profile or is_me)),
+        has_github_showcase=bool(gh and show_gh and (gh.show_on_profile or is_me)),
         created_at=user.created_at,
         following_count=users_repo.following_counts(db, [user.id]).get(user.id, 0),
         posts_count=users_repo.post_counts(db, [user.id]).get(user.id, 0),
@@ -100,8 +116,11 @@ def profile_out(db: Session, user: User, viewer: User | None) -> ProfileOut:
 
 
 def me_out(db: Session, user: User) -> MeOut:
+    from app.schemas.user import ProfilePrivacy
+
     settings = users_repo.get_settings(db, user)
     profile = user.profile
+    privacy = _privacy_of(profile)
     trust = trust_service.assess(db, user)
     return MeOut(
         id=user.id,
@@ -119,6 +138,8 @@ def me_out(db: Session, user: User) -> MeOut:
         banner_url=banner_url(user),
         banner_color=profile.banner_color if profile else None,
         banner_preset=profile.banner_preset if profile else None,
+        pinned_post_ids=list(profile.pinned_post_ids or []) if profile else [],
+        privacy_settings=ProfilePrivacy(**privacy),
         avatar_url=avatar_url(user),
         interests=interests_out(user),
         onboarding_completed=user.onboarding_completed,
@@ -205,6 +226,7 @@ def post_outs(
                 language=content_language(post.content_text, post.language),
                 repository_url=post.repository_url,
                 demo_url=post.demo_url,
+                contributors=list(post.contributors or []),
                 series_id=post.series_id,
                 series_order=post.series_order,
                 series_title=series_titles.get(post.series_id),
@@ -280,6 +302,7 @@ def draft_out(draft: Draft) -> DraftOut:
         content_html=draft.content_html,
         kind=draft.kind,
         project_status=draft.project_status,
+        contributors=list(draft.contributors or []),
         language=draft.language,
         repository_url=draft.repository_url,
         demo_url=draft.demo_url,

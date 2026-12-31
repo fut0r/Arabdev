@@ -38,6 +38,7 @@ class LoginIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
     remember_me: bool = False
+    homepage: str | None = Field(default=None, max_length=200)
 
     @field_validator("email")
     @classmethod
@@ -92,6 +93,7 @@ class AvailabilityOut(BaseModel):
 
 class ForgotPasswordIn(BaseModel):
     email: EmailStr
+    homepage: str | None = Field(default=None, max_length=200)
 
     @field_validator("email")
     @classmethod

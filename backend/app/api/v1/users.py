@@ -497,3 +497,77 @@ def follow(user_id: int, db: DbSession, user: CurrentUser) -> FollowState:
 @router.delete("/{user_id}/follow", response_model=FollowState, summary="Unfollow a user", dependencies=[RequireHuman])
 def unfollow(user_id: int, db: DbSession, user: CurrentUser) -> FollowState:
     return user_service.unfollow(db, user, user_id)
+
+
+@router.get("/{username}/pinned", response_model=list[PostOut], summary="Pinned articles and projects on a profile")
+def user_pinned_posts(username: str, db: DbSession, viewer: OptionalUser) -> list[PostOut]:
+    from sqlalchemy import select
+
+    from app.models import Post
+    from app.repositories import posts as posts_repo
+    from app.repositories import users as users_repo
+
+    target = users_repo.get_by_username(db, username)
+    if target is None or not target.is_active:
+        from app.core.errors import NotFound
+
+        raise NotFound("User not found", "user_not_found")
+    ids = list(target.profile.pinned_post_ids or []) if target.profile else []
+    if not ids:
+        return []
+    posts_by_id = {
+        p.id: p
+        for p in db.scalars(
+            select(Post).where(posts_repo.visible(), Post.id.in_(ids), Post.author_id == target.id)
+        ).unique()
+    }
+    ordered = [posts_by_id[pid] for pid in ids if pid in posts_by_id]
+    return presenters.post_outs(db, ordered, viewer.id if viewer else None)
+
+
+from pydantic import BaseModel, Field  # noqa: E402
+
+
+class AppealIn(BaseModel):
+    message: str = Field(min_length=10, max_length=2000)
+    post_id: int | None = None
+
+
+@router.post(
+    "/me/appeals",
+    summary="Submit an in-app moderation appeal",
+    dependencies=[RequireHuman, Depends(rate_limit("appeal", limit=5, window=3600))],
+)
+def submit_appeal(data: AppealIn, db: DbSession, user: CurrentUser) -> dict:
+    from app.services import security_admin_service
+
+    return security_admin_service.create_appeal(db, user, message=data.message, post_id=data.post_id)
+
+
+@router.get("/me/appeals", summary="View your submitted moderation appeals")
+def my_appeals(db: DbSession, user: CurrentUser) -> list[dict]:
+    from sqlalchemy import desc, select
+
+    from app.models import ModerationAppeal
+
+    rows = list(
+        db.scalars(
+            select(ModerationAppeal)
+            .where(ModerationAppeal.user_id == user.id)
+            .order_by(desc(ModerationAppeal.created_at))
+            .limit(20)
+        )
+    )
+    return [
+        {
+            "id": r.id,
+            "post_id": r.post_id,
+            "message": r.message,
+            "status": r.status,
+            "resolution_note": r.resolution_note,
+            "created_at": r.created_at.isoformat(),
+            "resolved_at": r.resolved_at.isoformat() if r.resolved_at else None,
+        }
+        for r in rows
+    ]
+

@@ -1,4 +1,4 @@
-import { InputAdornment, Button, Chip, Divider, MenuItem, Stack, TextField, Icon } from '@/ui';
+import { Checkbox, FormControlLabel, InputAdornment, Button, Chip, Divider, MenuItem, Stack, TextField, Icon } from '@/ui';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
@@ -16,12 +16,18 @@ import { BANNER_PRESETS, ProfileBanner } from './ProfileBanner';
 const FIELDS = ['username', 'display_name', 'bio', 'location', 'website', 'github_url', 'linkedin_url', 'twitter_url'];
 const PRESET_KEYS = Object.keys(BANNER_PRESETS);
 const AVAILABILITY_KEYS = ['open_to_work', 'freelance', 'open_source', 'mentoring', 'busy'];
+const DEFAULT_PRIVACY = {
+  show_location: true,
+  show_social_links: true,
+  show_github: true,
+  show_availability: true,
+};
 
 function sameList(a, b) {
   return [...(a ?? [])].sort().join(',') === [...(b ?? [])].sort().join(',');
 }
 
-/** Picture, banner, identity, bio, social links, skills and interests. */
+/** Picture, banner, identity, bio, social links, skills, privacy, pinned posts and interests. */
 export function ProfileEditor() {
   const { t } = useTranslation();
   const user = useCurrentUser();
@@ -32,6 +38,8 @@ export function ProfileEditor() {
 
   const [interests, setInterests] = useState(() => user.interests.map((interest) => interest.id));
   const [skills, setSkills] = useState(() => user.skills ?? []);
+  const [pinnedIds, setPinnedIds] = useState(() => user.pinned_post_ids ?? []);
+  const [privacy, setPrivacy] = useState(() => ({ ...DEFAULT_PRIVACY, ...(user.privacy_settings ?? {}) }));
   const [bannerPreset, setBannerPreset] = useState(user.banner_preset ?? null);
   const [bannerColor, setBannerColor] = useState(user.banner_color ?? '');
   const [uploadingBanner, setUploadingBanner] = useState(false);
@@ -40,6 +48,11 @@ export function ProfileEditor() {
     queryKey: ['allowed-skills'],
     queryFn: usersApi.skills,
     staleTime: 60 * 60_000,
+  });
+  const myPostsQuery = useQuery({
+    queryKey: ['my-posts-for-pin', user.username],
+    queryFn: () => usersApi.posts(user.username, 1),
+    staleTime: 60_000,
   });
 
   const {
@@ -71,6 +84,9 @@ export function ProfileEditor() {
     user.interests.map((i) => i.id),
   );
   const skillsChanged = !sameList(skills, user.skills ?? []);
+  const pinnedChanged = !sameList(pinnedIds, user.pinned_post_ids ?? []);
+  const basePrivacy = { ...DEFAULT_PRIVACY, ...(user.privacy_settings ?? {}) };
+  const privacyChanged = Object.keys(DEFAULT_PRIVACY).some((k) => privacy[k] !== basePrivacy[k]);
   const bannerChanged =
     (bannerPreset ?? null) !== (user.banner_preset ?? null) ||
     (bannerColor || null) !== (user.banner_color ?? null);
@@ -80,6 +96,13 @@ export function ProfileEditor() {
       if (prev.includes(slug)) return prev.filter((item) => item !== slug);
       if (prev.length >= 15) return prev;
       return [...prev, slug];
+    });
+  };
+  const togglePin = (postId) => {
+    setPinnedIds((prev) => {
+      if (prev.includes(postId)) return prev.filter((id) => id !== postId);
+      if (prev.length >= 4) return prev;
+      return [...prev, postId];
     });
   };
 
@@ -134,6 +157,8 @@ export function ProfileEditor() {
         skills,
         banner_preset: bannerPreset,
         banner_color: bannerColor || null,
+        pinned_post_ids: pinnedIds,
+        privacy_settings: privacy,
       });
       if (interestsChanged) me = await usersApi.updateInterests(interests);
       setUser(me);
@@ -149,6 +174,7 @@ export function ProfileEditor() {
         availability: me.availability ?? '',
       });
       void queryClient.invalidateQueries({ queryKey: ['profile'] });
+      void queryClient.invalidateQueries({ queryKey: ['pinned-posts'] });
       void queryClient.invalidateQueries({ queryKey: ['recommended'] });
       notify(t('editProfile.saved'));
     } catch (error) {
@@ -386,13 +412,64 @@ export function ProfileEditor() {
           </h2>
           <InterestSelector value={interests} onChange={setInterests} />
         </section>
+
+        {(myPostsQuery.data?.items?.length ?? 0) > 0 && (
+          <section aria-labelledby="pinned-heading">
+            <h2 id="pinned-heading" className="ad-h5 u-mb-8 u-mt-8">
+              {t('arabdev2.pinnedPosts')} ({pinnedIds.length}/4)
+            </h2>
+            <p className="ad-caption u-mb-12" data-color="text.secondary">
+              {t('arabdev2.pinnedPostsHelp')}
+            </p>
+            <Stack direction="row" className="u-flex-wrap-wrap u-gap-6">
+              {myPostsQuery.data.items
+                .filter((p) => p.author.id === user.id && !p.under_review)
+                .slice(0, 20)
+                .map((p) => {
+                  const selected = pinnedIds.includes(p.id);
+                  return (
+                    <Chip
+                      key={p.id}
+                      label={p.title || `#${p.public_id || p.id}`}
+                      size="small"
+                      clickable
+                      color={selected ? 'primary' : 'default'}
+                      variant={selected ? 'filled' : 'outlined'}
+                      onClick={() => togglePin(p.id)}
+                    />
+                  );
+                })}
+            </Stack>
+          </section>
+        )}
+
+        <section aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading" className="ad-h5 u-mb-8 u-mt-8">
+            {t('arabdev2.profilePrivacy')}
+          </h2>
+          <Stack spacing={0.5}>
+            {Object.keys(DEFAULT_PRIVACY).map((key) => (
+              <FormControlLabel
+                key={key}
+                control={
+                  <Checkbox
+                    checked={Boolean(privacy[key])}
+                    onChange={(_, checked) => setPrivacy((prev) => ({ ...prev, [key]: checked }))}
+                  />
+                }
+                label={t(`arabdev2.privacy_${key}`)}
+              />
+            ))}
+          </Stack>
+        </section>
+
         <Stack direction="row" className="u-justify-content-flex-end">
           <Button
             type="submit"
             variant="contained"
             size="large"
             loading={isSubmitting}
-            disabled={!isDirty && !interestsChanged && !skillsChanged && !bannerChanged}
+            disabled={!isDirty && !interestsChanged && !skillsChanged && !bannerChanged && !pinnedChanged && !privacyChanged}
           >
             {t('common.save')}
           </Button>

@@ -36,7 +36,10 @@ export const authApi = {
   /** The Turnstile site key and whether emailed codes are in use. Safe to cache. */
   config: () => api.get<PublicConfig>('/auth/config').then((r) => r.data),
 
-  login: (payload: { email: string; password: string; remember_me: boolean }, turnstileToken?: string | null) =>
+  login: (
+    payload: { email: string; password: string; remember_me: boolean; homepage?: string },
+    turnstileToken?: string | null,
+  ) =>
     api
       .post<AuthResult>('/auth/login', payload, {
         skipAuthRefresh: true,
@@ -69,8 +72,10 @@ export const authApi = {
       })
       .then((r) => r.data),
 
-  forgotPassword: (email: string, turnstileToken?: string | null) =>
-    api.post('/auth/forgot-password', { email }, { headers: turnstileHeaders(turnstileToken) }).then((r) => r.data),
+  forgotPassword: (email: string, turnstileToken?: string | null, homepage?: string) =>
+    api
+      .post('/auth/forgot-password', { email, homepage: homepage || undefined }, { headers: turnstileHeaders(turnstileToken) })
+      .then((r) => r.data),
 
   resetPassword: (payload: { token: string; password: string; password_confirm: string }, challenge?: string | null) =>
     api.post('/auth/reset-password', payload, { headers: turnstileHeaders(challenge) }).then((r) => r.data),

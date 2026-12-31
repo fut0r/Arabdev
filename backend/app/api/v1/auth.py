@@ -114,6 +114,7 @@ def register(data: RegisterIn, db: DbSession, request: Request, response: Respon
     ],
 )
 def login(data: LoginIn, db: DbSession, request: Request, response: Response) -> AuthResultOut:
+    spam_guard.ensure_no_honeypot(data.homepage, form="login")
     user = auth_service.authenticate(db, data.email, data.password)
     # An authenticator app replaces the emailed code: it is the stronger of the two.
     if two_factor_service.is_enabled(user):
@@ -210,6 +211,8 @@ def availability(
 )
 def forgot_password(data: ForgotPasswordIn, db: DbSession) -> MessageOut:
     # The per-address limit above can be spread over many machines; this one guards each inbox.
+    if data.homepage and data.homepage.strip():
+        return MessageOut(detail="If an account exists for this email, a reset link is on its way.")
     limit_identifier("forgot_account", data.email, limit=5, window=3600)
     auth_service.request_password_reset(db, data.email)
     return MessageOut(detail="If an account exists for this email, a reset link is on its way.")

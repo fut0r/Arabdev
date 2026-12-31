@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import Forbidden, NotFound
 from app.core.permissions import is_admin, is_restricted
-from app.models import ModerationAuditLog, Post, Report, SecurityEvent, User
+from app.models import ModerationAppeal, ModerationAuditLog, Post, Report, SecurityEvent, User
 from app.services import presenters, security_events, spam_guard, trust_service
 from app.services.auth_service import revoke_all_sessions
 from app.services.post_service import remove_post
@@ -147,6 +147,24 @@ def overview(db: Session) -> dict:
                 )
                 or 0
             )
+            recent_user_posts = list(
+                db.scalars(
+                    select(Post)
+                    .where(Post.author_id == u.id)
+                    .order_by(desc(Post.created_at))
+                    .limit(5)
+                ).unique()
+            )
+            user_domains: Counter[str] = Counter()
+            for up in recent_user_posts:
+                for url in spam_guard.links_in(
+                    html=up.content_html,
+                    text=up.content_text,
+                    extra=(up.link_url or "", up.repository_url or "", up.demo_url or ""),
+                ):
+                    dom = spam_guard.normalize_domain(url)
+                    if dom and dom not in spam_guard._SAFE_DEV_DOMAINS:
+                        user_domains[dom] += 1
             flagged_accounts.append(
                 {
                     "id": u.id,
@@ -159,6 +177,11 @@ def overview(db: Session) -> dict:
                     "trust_level": trust.level,
                     "trust_score": trust.score,
                     "recent_posts_7d": int(recent_count),
+                    "recent_posts": [
+                        {"id": p.id, "public_id": p.public_id, "title": p.title, "hidden": p.hidden_at is not None}
+                        for p in recent_user_posts
+                    ],
+                    "recent_domains": [{"domain": d, "count": c} for d, c in user_domains.most_common(5)],
                     "open_reports": int(open_reports),
                     "security_events_30d": int(ev_count),
                     "reasons": trust.reasons,
@@ -169,11 +192,14 @@ def overview(db: Session) -> dict:
             reverse=True,
         )
 
+    open_appeals = list_appeals(db, status="open", limit=30)
+
     return {
         "event_counts_7d": event_counts,
         "repeated_domains": repeated_domains,
         "suspicious_posts": suspicious_posts,
         "flagged_accounts": flagged_accounts[:30],
+        "open_appeals": open_appeals,
     }
 
 
@@ -298,3 +324,100 @@ def post_action(db: Session, moderator: User, post_id: int, *, action: str, reas
     )
     db.commit()
     return {"ok": True, "post_id": post_id, "action": action}
+
+
+def create_appeal(db: Session, user: User, *, message: str, post_id: int | None = None) -> dict:
+    clean = (message or "").strip()
+    if len(clean) < 10:
+        from app.core.errors import BadRequest
+
+        raise BadRequest("Please explain your appeal in at least 10 characters", "appeal_too_short")
+    if post_id is not None:
+        post = db.get(Post, post_id)
+        if post is None or post.author_id != user.id:
+            raise NotFound("Post not found", "post_not_found")
+    appeal = ModerationAppeal(user_id=user.id, post_id=post_id, message=clean[:2000], status="open")
+    db.add(appeal)
+    security_events.record_event(
+        db,
+        event_type="moderation_appeal",
+        severity="low",
+        user_id=user.id,
+        post_id=post_id,
+        reasons=["appeal_submitted"],
+    )
+    db.commit()
+    db.refresh(appeal)
+    return {
+        "id": appeal.id,
+        "user_id": appeal.user_id,
+        "post_id": appeal.post_id,
+        "message": appeal.message,
+        "status": appeal.status,
+        "created_at": appeal.created_at.isoformat(),
+    }
+
+
+def list_appeals(db: Session, *, status: str | None = "open", limit: int = 50) -> list[dict]:
+    stmt = select(ModerationAppeal).order_by(desc(ModerationAppeal.created_at)).limit(min(limit, 100))
+    if status:
+        stmt = stmt.where(ModerationAppeal.status == status)
+    rows = list(db.scalars(stmt))
+    user_ids = {r.user_id for r in rows}
+    users = {u.id: u.username for u in db.scalars(select(User).where(User.id.in_(user_ids)))} if user_ids else {}
+    return [
+        {
+            "id": r.id,
+            "user_id": r.user_id,
+            "username": users.get(r.user_id),
+            "post_id": r.post_id,
+            "message": r.message,
+            "status": r.status,
+            "resolution_note": r.resolution_note,
+            "created_at": r.created_at.isoformat(),
+            "resolved_at": r.resolved_at.isoformat() if r.resolved_at else None,
+        }
+        for r in rows
+    ]
+
+
+def resolve_appeal(
+    db: Session,
+    moderator: User,
+    appeal_id: int,
+    *,
+    decision: str,
+    note: str | None = None,
+) -> dict:
+    appeal = db.get(ModerationAppeal, appeal_id)
+    if appeal is None:
+        raise NotFound("Appeal not found", "appeal_not_found")
+    if decision not in ("approved", "rejected"):
+        from app.core.errors import BadRequest
+
+        raise BadRequest("Invalid decision", "invalid_decision")
+    appeal.status = decision
+    appeal.moderator_id = moderator.id
+    appeal.resolution_note = (note or "").strip()[:1000] or None
+    appeal.resolved_at = utcnow()
+    if decision == "approved":
+        if appeal.post_id:
+            post = db.get(Post, appeal.post_id)
+            if post is not None:
+                post.hidden_at = None
+        target = db.get(User, appeal.user_id)
+        if target is not None and is_restricted(target):
+            target.restricted_until = None
+            target.restriction_reason = None
+    security_events.record_audit(
+        db,
+        moderator_id=moderator.id,
+        target_user_id=appeal.user_id,
+        target_post_id=appeal.post_id,
+        action=f"appeal:{decision}",
+        reason=note,
+        metadata={"appeal_id": appeal.id},
+    )
+    db.commit()
+    return {"ok": True, "id": appeal.id, "status": appeal.status}
+

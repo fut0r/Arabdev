@@ -173,3 +173,32 @@ def security_post_action(
         action=data.action,
         reason=data.reason,
     )
+
+
+class AppealDecisionIn(BaseModel):
+    decision: Literal["approved", "rejected"]
+    note: str | None = Field(default=None, max_length=1000)
+
+
+@admin.get("/security/appeals", summary="List moderation appeals")
+def security_appeals_list(
+    db: DbSession,
+    _admin: AdminUser,
+    status: str | None = "open",
+    limit: int = 50,
+) -> list[dict]:
+    return security_admin_service.list_appeals(db, status=status, limit=limit)
+
+
+@admin.post(
+    "/security/appeals/{appeal_id}/resolve",
+    summary="Approve or reject a moderation appeal",
+    dependencies=[RequireHuman],
+)
+def security_appeal_resolve(
+    appeal_id: int, data: AppealDecisionIn, db: DbSession, moderator: AdminUser
+) -> dict:
+    return security_admin_service.resolve_appeal(
+        db, moderator, appeal_id, decision=data.decision, note=data.note
+    )
+

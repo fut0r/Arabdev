@@ -79,6 +79,8 @@ class Profile(Base):
     banner_media_id: Mapped[int | None] = mapped_column(
         ID, ForeignKey("media.id", ondelete="SET NULL"), nullable=True, index=True
     )
+    pinned_post_ids: Mapped[list[int] | None] = mapped_column(JSON, nullable=True)
+    privacy_settings: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     avatar_media_id: Mapped[int | None] = mapped_column(
         ID, ForeignKey("media.id", ondelete="SET NULL"), nullable=True, index=True
     )

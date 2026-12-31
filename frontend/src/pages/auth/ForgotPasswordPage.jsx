@@ -21,11 +21,11 @@ export default function ForgotPasswordPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { email: '' } });
-  const onSubmit = handleSubmit(async ({ email }) => {
+  } = useForm({ defaultValues: { email: '', homepage: '' } });
+  const onSubmit = handleSubmit(async ({ email, homepage }) => {
     setServerError(null);
     try {
-      await authApi.forgotPassword(email.trim(), await turnstile.getToken());
+      await authApi.forgotPassword(email.trim(), await turnstile.getToken(), homepage);
       setSentTo(email.trim());
     } catch (error) {
       setServerError(errorMessage(error, t));
@@ -57,6 +57,24 @@ export default function ForgotPasswordPage() {
             {t('auth.forgotSubtitle')}
           </p>
           <form noValidate onSubmit={onSubmit}>
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="new-password"
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                width: 1,
+                height: 1,
+                padding: 0,
+                margin: -1,
+                overflow: 'hidden',
+                clip: 'rect(0, 0, 0, 0)',
+                whiteSpace: 'nowrap',
+                border: 0,
+              }}
+              {...register('homepage')}
+            />
             <Stack spacing={2.25}>
               {serverError && <Alert severity="error">{serverError}</Alert>}
               <TextField

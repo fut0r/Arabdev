@@ -85,11 +85,35 @@ def bookmarks_stmt(
     return stmt.order_by(Bookmark.created_at.desc(), Bookmark.post_id.desc())
 
 
-def search_stmt(query: str) -> Select:
+def search_stmt(query: str, dialect: str = "sqlite") -> Select:
     pattern = f"%{escape_like(query)}%"
     normalized = normalize_search(query)
     normalized_pattern = f"%{escape_like(normalized)}%"
     title_match = Post.search_title.ilike(normalized_pattern, escape="\\")
+    if dialect == "postgresql" and normalized:
+        title_vec = func.to_tsvector("simple", func.coalesce(Post.search_title, ""))
+        body_vec = func.to_tsvector("simple", func.coalesce(Post.search_text, ""))
+        tsq = func.plainto_tsquery("simple", normalized)
+        return (
+            select(Post)
+            .where(
+                or_(
+                    title_vec.op("@@")(tsq),
+                    body_vec.op("@@")(tsq),
+                    title_match,
+                    Post.search_text.ilike(normalized_pattern, escape="\\"),
+                    Post.title.ilike(pattern, escape="\\"),
+                    Post.content_text.ilike(pattern, escape="\\"),
+                ),
+                visible(),
+            )
+            .order_by(
+                case((Post.search_title == normalized, 3), (title_match, 2), else_=1).desc(),
+                (func.ts_rank(title_vec, tsq) * 2 + func.ts_rank(body_vec, tsq)).desc(),
+                Post.created_at.desc(),
+                Post.id.desc(),
+            )
+        )
     return (
         select(Post)
         .where(

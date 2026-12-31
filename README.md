@@ -292,6 +292,12 @@ Designed by Malek Ahmed - <https://github.com/GHOSTY-00>
 Secured by Sobihi - <https://github.com/Masrofii>
 
 
+## ArabDev 2.0
+
+[Audit](docs/ARABDEV_2_0_AUDIT.md) · [Implementation](docs/ARABDEV_2_0_IMPLEMENTATION.md) · [Security](docs/SECURITY.md) · [Authentication](docs/AUTHENTICATION.md) · [GitHub Integration](docs/GITHUB_INTEGRATION.md) · [Migrations](docs/DATABASE_MIGRATIONS.md) · [Environment Variables](docs/ENVIRONMENT_VARIABLES.md) · [Deployment](docs/DEPLOYMENT.md) · [Moderation Policy](docs/MODERATION_POLICY.md) · [Competitor Research](docs/COMPETITOR_RESEARCH.md)
+
+ArabDev 2.0 adds sliding-window Redis rate limiting (fail-closed in production), multi-signal account trust tiers, link/SEO spam scoring, an audited Admin Security & Abuse Center with in-app moderation appeals, Google OIDC + PKCE and upgraded GitHub OAuth account linking, a read-only public GitHub showcase (pinned repos + GraphQL contribution calendar), profile banners/skills/privacy controls/pinned posts, project status & contributors, PostgreSQL full-text search ranking boost, and random public post URLs (`/posts/{public_id}`) with 301 redirects from legacy numeric IDs.
+
 ## ArabDev 1.5
 
 [Verification report and rollback](docs/release-1.5.md) · [Feature inventory](docs/feature-inventory-1.5.md)

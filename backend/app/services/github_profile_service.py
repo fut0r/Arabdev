@@ -161,6 +161,7 @@ def sync_profile(db: Session, user: User) -> GitHubProfile:
         raise NotFound("Connect your GitHub account first", "github_not_connected")
 
     cache_delete_prefix(f"gh:repos:{username.lower()}")
+    cache_delete_prefix(f"gh:pinned:{username.lower()}")
     cache_delete_prefix(f"gh:contrib:{username.lower()}")
     cache_delete_prefix(f"gh:profile:{username.lower()}")
 
@@ -219,6 +220,45 @@ def update_preferences(
     return row
 
 
+def fetch_pinned_repo_names(username: str, token: str | None) -> set[str]:
+    """Fetch pinned public repository names via GitHub GraphQL API (cached)."""
+    if not token:
+        return set()
+    cache_key = f"gh:pinned:{username.lower()}"
+    cached = cache_get(cache_key)
+    if isinstance(cached, list):
+        return {str(name).lower() for name in cached}
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        pinnedItems(first: 6, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              name
+              isPrivate
+            }
+          }
+        }
+      }
+    }
+    """
+    try:
+        res = _github_json(
+            "https://api.github.com/graphql",
+            token=token,
+            body={"query": query, "variables": {"login": username}},
+        )
+    except (urllib.error.URLError, ValueError, TimeoutError):
+        logger.warning("Failed to fetch GitHub pinned repos for %s", username)
+        return set()
+    if not isinstance(res, dict):
+        return set()
+    nodes = ((res.get("data") or {}).get("user") or {}).get("pinnedItems", {}).get("nodes") or []
+    names = [str(n["name"]) for n in nodes if isinstance(n, dict) and n.get("name") and not n.get("isPrivate")]
+    cache_set(cache_key, names, _REPOS_TTL)
+    return {name.lower() for name in names}
+
+
 def public_showcase(
     db: Session, user: User, *, include_hidden: bool = False, year: int | None = None
 ) -> dict | None:
@@ -230,12 +270,14 @@ def public_showcase(
         return None
     token = _token_for(db, user.id)
     repos = fetch_repos(row.github_username, token=token)
+    pinned_names = fetch_pinned_repo_names(row.github_username, token=token)
+    enriched = [{**r, "pinned": r["name"].lower() in pinned_names} for r in repos]
     selected = list(row.selected_repos or [])
     if selected:
         selected_set = {name.lower() for name in selected}
-        featured_repos = [r for r in repos if r["name"].lower() in selected_set]
+        featured_repos = [r for r in enriched if r["name"].lower() in selected_set]
     else:
-        featured_repos = repos[:6]
+        featured_repos = sorted(enriched, key=lambda r: (not r["pinned"], r["fork"], -r["stargazers_count"]))[:6]
 
     contributions = None
     if row.show_contributions or include_hidden:
@@ -253,7 +295,7 @@ def public_showcase(
         "show_contributions": row.show_contributions,
         "selected_repos": selected,
         "repos": featured_repos,
-        "all_repos": repos if include_hidden else [],
+        "all_repos": enriched if include_hidden else [],
         "contributions": contributions,
         "available_years": [current_year, current_year - 1, current_year - 2],
         "synced_at": row.synced_at.isoformat() if row.synced_at else None,

@@ -2,11 +2,22 @@
 
 All ArabDev 2.0 schema changes are delivered in a single strictly **additive and reversible** Alembic revision so existing production accounts, posts, comments, media, and relationships are preserved.
 
-## Revision
+## Revision 1 — `ad20261231`
 
 - **File**: [`backend/alembic/versions/20261231_arabdev_2_0.py`](../backend/alembic/versions/20261231_arabdev_2_0.py)
 - **Revision ID**: `ad20261231`
 - **Down revision**: `ad1411123`
+
+## Revision 2 — `ad20261232`
+
+- **File**: [`backend/alembic/versions/20261231_arabdev_2_1_complete.py`](../backend/alembic/versions/20261231_arabdev_2_1_complete.py)
+- **Revision ID**: `ad20261232`
+- **Down revision**: `ad20261231`
+- **Additive changes**:
+  - `profiles.pinned_post_ids` (JSON, nullable) — up to 4 pinned post/project IDs.
+  - `profiles.privacy_settings` (JSON, nullable) — per-field visibility toggles.
+  - `posts.contributors` & `drafts.contributors` (JSON, nullable) — up to 10 project contributor handles.
+  - `moderation_appeals` table (in-app appeals linked to `users`/`posts` with status & audit resolution).
 
 ## Schema Changes
 

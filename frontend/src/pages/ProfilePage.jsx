@@ -254,29 +254,65 @@ function RepliesTab({ username }) {
 function PostsTab({ profile }) {
   const { t } = useTranslation();
   const [page, setPage] = usePageParam();
+  const pinnedQuery = useQuery({
+    queryKey: ['pinned-posts', profile.username],
+    queryFn: () => usersApi.pinnedPosts(profile.username),
+    enabled: (profile.pinned_post_ids?.length ?? 0) > 0,
+  });
   const query = useQuery({
     queryKey: queryKeys.userPosts(profile.username, page),
     queryFn: () => usersApi.posts(profile.username, page),
     placeholderData: (data, previous) => (previous?.queryKey[1] === profile.username ? data : undefined),
   });
+  const pinned = pinnedQuery.data ?? [];
   return (
-    <PagedPosts
-      query={query}
-      page={page}
-      onPageChange={setPage}
-      empty={
-        <EmptyState
-          icon={<Icon name="pencil-square-o" />}
-          title={t('profile.emptyPostsTitle')}
-          description={
-            profile.is_me ? t('profile.emptyPostsBodyMe') : t('profile.emptyPostsBody', { username: profile.username })
-          }
-          action={
-            profile.is_me ? { label: t('feed.emptyAction'), to: '/create', icon: <Icon name="pencil" /> } : undefined
-          }
-        />
-      }
-    />
+    <>
+      {page === 1 && pinned.length > 0 && (
+        <section className="u-p-16 u-border-bottom-1 u-border-color-border" aria-label={t('arabdev2.pinnedPosts')}>
+          <p className="ad-caption u-font-weight-700 u-mb-8" data-color="text.secondary">
+            <Icon name="thumb-tack" style={{ marginInlineEnd: 6 }} />
+            {t('arabdev2.pinnedPosts')}
+          </p>
+          <Stack spacing={1}>
+            {pinned.map((p) => (
+              <Link
+                key={p.id}
+                component={RouterLink}
+                to={postPath(p)}
+                className="u-p-12 u-border-1 u-border-color-border u-border-radius-4 u-display-block"
+                underline="hover"
+                color="inherit"
+              >
+                <span className="ad-body1 u-font-weight-700" dir="auto">
+                  {p.title || p.excerpt}
+                </span>
+                <span className="ad-caption u-display-block" data-color="text.secondary">
+                  {t(`community.${p.kind}`)}
+                  {p.kind === 'project' && p.project_status ? ` · ${t(`arabdev2.projectStatus_${p.project_status}`)}` : ''}
+                </span>
+              </Link>
+            ))}
+          </Stack>
+        </section>
+      )}
+      <PagedPosts
+        query={query}
+        page={page}
+        onPageChange={setPage}
+        empty={
+          <EmptyState
+            icon={<Icon name="pencil-square-o" />}
+            title={t('profile.emptyPostsTitle')}
+            description={
+              profile.is_me ? t('profile.emptyPostsBodyMe') : t('profile.emptyPostsBody', { username: profile.username })
+            }
+            action={
+              profile.is_me ? { label: t('feed.emptyAction'), to: '/create', icon: <Icon name="pencil" /> } : undefined
+            }
+          />
+        }
+      />
+    </>
   );
 }
 

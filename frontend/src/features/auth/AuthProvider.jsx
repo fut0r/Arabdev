@@ -120,8 +120,8 @@ export function AuthProvider({ children }) {
     [acceptTokens, applyPreferences, queryClient],
   );
   const login = useCallback(
-    async (email, password, rememberMe, turnstileToken) =>
-      start(await authApi.login({ email, password, remember_me: rememberMe }, turnstileToken), true),
+    async (email, password, rememberMe, turnstileToken, homepage) =>
+      start(await authApi.login({ email, password, remember_me: rememberMe, homepage: homepage || undefined }, turnstileToken), true),
     [start],
   );
   const register = useCallback(

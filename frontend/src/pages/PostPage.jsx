@@ -1,4 +1,4 @@
-import { Button, Chip, Link, Alert, AlertTitle, Divider, IconButton, Skeleton, Stack, Tooltip, Icon } from '@/ui';
+import { Button, Chip, Link, Alert, AlertTitle, Divider, IconButton, Skeleton, Stack, TextField, Tooltip, Icon } from '@/ui';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { communityApi } from '@/api/community';
@@ -27,6 +27,57 @@ import { useSeo, summarise } from '@/utils/seo';
 import { postPath } from '@/utils/post';
 import { headingFont } from '@/theme/typography';
 import { HOME_PATH, SITE_URL } from '@/site';
+function AppealBox({ postId }) {
+  const { t } = useTranslation();
+  const notify = useNotify();
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState('');
+  const [sent, setSent] = useState(false);
+  const submit = useMutation({
+    mutationFn: () => usersApi.submitAppeal({ post_id: postId, message: message.trim() }),
+    onSuccess: () => {
+      setSent(true);
+      setOpen(false);
+      notify(t('arabdev2.appealSent'));
+    },
+    onError: (e) => notify(errorMessage(e, t), 'error'),
+  });
+  if (sent) return <Alert severity="success" className="u-my-12">{t('arabdev2.appealSent')}</Alert>;
+  if (!open) {
+    return (
+      <Button size="small" variant="outlined" color="warning" className="u-my-12" onClick={() => setOpen(true)}>
+        {t('arabdev2.submitAppeal')}
+      </Button>
+    );
+  }
+  return (
+    <div className="u-p-12 u-my-12 u-border-1 u-border-color-border u-border-radius-4">
+      <TextField
+        fullWidth
+        multiline
+        minRows={2}
+        label={t('arabdev2.appealReason')}
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        slotProps={{ htmlInput: { maxLength: 2000, dir: 'auto' } }}
+      />
+      <Stack direction="row" spacing={1} className="u-mt-8">
+        <Button
+          size="small"
+          variant="contained"
+          disabled={message.trim().length < 10}
+          loading={submit.isPending}
+          onClick={() => submit.mutate()}
+        >
+          {t('arabdev2.submitAppeal')}
+        </Button>
+        <Button size="small" color="inherit" onClick={() => setOpen(false)}>
+          {t('common.cancel')}
+        </Button>
+      </Stack>
+    </div>
+  );
+}
 /** Follow state comes from the author's profile (a post only carries a summary of its author). */
 function AuthorFollowButton({ userId, username }) {
   const { user } = useAuth();
@@ -198,6 +249,29 @@ export default function PostPage() {
             <ArticleReader html={post.content_html} isArticle={post.kind === 'article'} />
             {post.repository_url && <PostLink url={post.repository_url} />}
             {post.demo_url && <PostLink url={post.demo_url} />}
+            {post.kind === 'project' && (post.contributors?.length ?? 0) > 0 && (
+              <div className="u-mt-12 u-mb-12">
+                <span className="ad-caption u-font-weight-700" data-color="text.secondary" style={{ marginInlineEnd: 8 }}>
+                  {t('arabdev2.contributors')}:
+                </span>
+                <Stack direction="row" className="u-flex-wrap-wrap u-gap-6 u-mt-6" dir="ltr">
+                  {post.contributors.map((handle) => (
+                    <Chip
+                      key={handle}
+                      size="small"
+                      variant="outlined"
+                      label={`@${handle}`}
+                      component={RouterLink}
+                      to={`/u/${handle}`}
+                      clickable
+                    />
+                  ))}
+                </Stack>
+              </div>
+            )}
+            {post.under_review && user?.id === post.author.id && (
+              <AppealBox postId={post.id} />
+            )}
             {user?.is_admin && (
               <Button loading={feature.isPending} onClick={() => feature.mutate()}>
                 {t(post.featured ? 'community.unfeature' : 'community.feature')}

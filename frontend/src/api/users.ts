@@ -111,6 +111,11 @@ export const usersApi = {
 
   recommended: (limit = 6) => api.get<UserCard[]>('/users/recommended', { params: { limit } }).then((r) => r.data),
   profile: (username: string) => api.get<Profile>(`/users/${encodeURIComponent(username)}`).then((r) => r.data),
+  pinnedPosts: (username: string) =>
+    api.get<Post[]>(`/users/${encodeURIComponent(username)}/pinned`).then((r) => r.data),
+  submitAppeal: (payload: { message: string; post_id?: number | null }) =>
+    api.post('/users/me/appeals', payload).then((r) => r.data),
+  myAppeals: () => api.get('/users/me/appeals').then((r) => r.data),
   posts: (username: string, page: number) =>
     api.get<Page<Post>>(`/users/${encodeURIComponent(username)}/posts`, { params: { page } }).then((r) => r.data),
   replies: (username: string, page: number) =>

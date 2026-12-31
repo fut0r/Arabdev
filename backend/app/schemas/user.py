@@ -65,6 +65,21 @@ class UserCard(UserSummary):
     follows_you: bool = False
 
 
+class ProfilePrivacy(BaseModel):
+    show_location: bool = True
+    show_social_links: bool = True
+    show_github: bool = True
+    show_availability: bool = True
+
+
+DEFAULT_PRIVACY = {
+    "show_location": True,
+    "show_social_links": True,
+    "show_github": True,
+    "show_availability": True,
+}
+
+
 class ProfileOut(UserCard):
     location: str | None = None
     website: str | None = None
@@ -76,6 +91,8 @@ class ProfileOut(UserCard):
     banner_url: str | None = None
     banner_color: str | None = None
     banner_preset: BannerPreset | None = None
+    pinned_post_ids: list[int] = []
+    privacy_settings: ProfilePrivacy = Field(default_factory=ProfilePrivacy)
     trust_level: TrustLevel = "regular"
     has_github_showcase: bool = False
     created_at: datetime
@@ -164,6 +181,8 @@ class MeOut(BaseModel):
     banner_url: str | None = None
     banner_color: str | None = None
     banner_preset: BannerPreset | None = None
+    pinned_post_ids: list[int] = []
+    privacy_settings: ProfilePrivacy = Field(default_factory=ProfilePrivacy)
     avatar_url: str | None = None
     interests: list[InterestOut] = []
     onboarding_completed: bool
@@ -194,6 +213,8 @@ class ProfileUpdate(BaseModel):
     availability: Availability | None = None
     banner_color: AccentColor | None = None
     banner_preset: BannerPreset | None = None
+    pinned_post_ids: list[int] | None = Field(default=None, max_length=4)
+    privacy_settings: ProfilePrivacy | None = None
 
     _clean_bio = field_validator("bio", "location")(clean_optional_text)
     _check_display_name = field_validator("display_name")(_clean_display_name)

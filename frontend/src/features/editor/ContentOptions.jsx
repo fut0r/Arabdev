@@ -12,12 +12,22 @@ export const EMPTY_METADATA = {
   language: 'auto',
   repository_url: null,
   demo_url: null,
+  contributors: [],
   series_id: null,
   series_order: 1,
 };
 export function metadataOf(value) {
-  const { kind, project_status, language, repository_url, demo_url, series_id, series_order } = value;
-  return { kind, project_status: kind === 'project' ? (project_status ?? null) : null, language, repository_url, demo_url, series_id, series_order };
+  const { kind, project_status, language, repository_url, demo_url, contributors, series_id, series_order } = value;
+  return {
+    kind,
+    project_status: kind === 'project' ? (project_status ?? null) : null,
+    language,
+    repository_url,
+    demo_url,
+    contributors: kind === 'project' ? (contributors ?? []) : [],
+    series_id,
+    series_order,
+  };
 }
 export function ContentOptions({ value, onChange }) {
   const { t } = useTranslation();
@@ -94,6 +104,22 @@ export function ContentOptions({ value, onChange }) {
             value={value.demo_url ?? ''}
             onChange={(e) => patch({ demo_url: e.target.value || null })}
             slotProps={{ htmlInput: { maxLength: 500, dir: 'ltr' } }}
+          />
+          <TextField
+            label={t('arabdev2.contributors')}
+            placeholder="octocat, fut0r"
+            value={(value.contributors ?? []).join(', ')}
+            onChange={(e) =>
+              patch({
+                contributors: e.target.value
+                  .split(',')
+                  .map((s) => s.trim().replace(/^@/, ''))
+                  .filter(Boolean)
+                  .slice(0, 10),
+              })
+            }
+            helperText={t('arabdev2.contributorsHelp')}
+            slotProps={{ htmlInput: { maxLength: 400, dir: 'ltr' } }}
           />
         </>
       )}

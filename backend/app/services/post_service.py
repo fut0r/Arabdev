@@ -162,10 +162,20 @@ def _apply_metadata(db: Session, user: User, target: Post | Draft, data) -> None
         series = db.get(Series, data.series_id)
         if series is None or series.author_id != user.id:
             raise Forbidden("Choose one of your own series", "series_not_owned")
-    for field in ("kind", "project_status", "language", "repository_url", "demo_url", "series_id", "series_order"):
+    for field in (
+        "kind",
+        "project_status",
+        "language",
+        "repository_url",
+        "demo_url",
+        "contributors",
+        "series_id",
+        "series_order",
+    ):
         setattr(target, field, getattr(data, field))
     if target.kind != "project":
         target.project_status = None
+        target.contributors = []
     if isinstance(target, Post):
         spam_guard.check_links(
             user,

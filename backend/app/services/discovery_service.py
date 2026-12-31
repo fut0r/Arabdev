@@ -43,7 +43,7 @@ def search(db: Session, query: str, kind: SearchType, params: PageParams, viewer
     per_type = params if kind != "all" else PageParams(page=1, limit=PREVIEW_SIZE)
 
     if kind in ("all", "posts") and query:
-        stmt = posts_repo.search_stmt(query)
+        stmt = posts_repo.search_stmt(query, dialect=db.get_bind().dialect.name)
         hidden = block_service.not_blocked_by(viewer_id, Post.author_id)
         items, total = paginate_scalars(db, stmt if hidden is None else stmt.where(hidden), per_type)
         result.posts = Page.build(presenters.post_outs(db, items, viewer_id), per_type.page, per_type.limit, total)

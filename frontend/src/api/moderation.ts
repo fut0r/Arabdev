@@ -43,4 +43,8 @@ export const moderationApi = {
   ) => api.post(`/admin/security/users/${userId}/action`, payload).then((r) => r.data),
   securityPostAction: (postId: number, payload: { action: 'restore' | 'hide' | 'remove'; reason?: string }) =>
     api.post(`/admin/security/posts/${postId}/action`, payload).then((r) => r.data),
+  securityAppeals: (status = 'open', limit = 50) =>
+    api.get('/admin/security/appeals', { params: { status, limit } }).then((r) => r.data),
+  resolveAppeal: (appealId: number, payload: { decision: 'approved' | 'rejected'; note?: string }) =>
+    api.post(`/admin/security/appeals/${appealId}/resolve`, payload).then((r) => r.data),
 };

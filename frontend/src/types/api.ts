@@ -36,6 +36,13 @@ export type Availability = 'open_to_work' | 'freelance' | 'open_source' | 'mento
 export type TrustLevel = 'new' | 'regular' | 'trusted';
 export type ProjectStatus = 'in_development' | 'active' | 'completed' | 'archived';
 
+export interface ProfilePrivacy {
+  show_location: boolean;
+  show_social_links: boolean;
+  show_github: boolean;
+  show_availability: boolean;
+}
+
 export interface Profile extends UserCard {
   location: string | null;
   website: string | null;
@@ -47,6 +54,8 @@ export interface Profile extends UserCard {
   banner_url?: string | null;
   banner_color?: string | null;
   banner_preset?: BannerPreset | null;
+  pinned_post_ids?: number[];
+  privacy_settings?: ProfilePrivacy;
   trust_level?: TrustLevel;
   has_github_showcase?: boolean;
   created_at: string;
@@ -103,6 +112,8 @@ export interface Me {
   banner_url?: string | null;
   banner_color?: string | null;
   banner_preset?: BannerPreset | null;
+  pinned_post_ids?: number[];
+  privacy_settings?: ProfilePrivacy;
   avatar_url: string | null;
   interests: Interest[];
   onboarding_completed: boolean;
@@ -183,6 +194,7 @@ export interface GitHubRepo {
   forks_count: number;
   fork: boolean;
   archived: boolean;
+  pinned?: boolean;
   updated_at: string | null;
 }
 
@@ -258,6 +270,7 @@ export interface ContentMetadata {
   language: ContentLanguage;
   repository_url: string | null;
   demo_url: string | null;
+  contributors?: string[];
   series_id: number | null;
   series_order: number;
 }

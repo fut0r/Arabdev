@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from typing import Literal
 
@@ -19,6 +20,7 @@ class ContentMetadata(BaseModel):
     language: ContentLanguage = "auto"
     repository_url: str | None = None
     demo_url: str | None = None
+    contributors: list[str] = Field(default_factory=list, max_length=10)
     series_id: int | None = Field(default=None, gt=0)
     series_order: int = Field(default=1, ge=1, le=999)
 
@@ -26,6 +28,21 @@ class ContentMetadata(BaseModel):
     @classmethod
     def _project_url(cls, value: str | None) -> str | None:
         return normalize_http_url(value, max_length=500)
+
+    @field_validator("contributors")
+    @classmethod
+    def _contributors(cls, value: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for raw in value:
+            handle = raw.strip().lstrip("@").strip()
+            if not handle or not re.fullmatch(r"[A-Za-z0-9._-]{1,39}", handle):
+                continue
+            key = handle.lower()
+            if key not in seen:
+                seen.add(key)
+                cleaned.append(handle)
+        return cleaned[:10]
 
 
 class TagOut(BaseModel):

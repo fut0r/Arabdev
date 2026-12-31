@@ -216,10 +216,13 @@ export function GitHubShowcase({ username, isMe = false }) {
                 className="u-p-16 u-border-1 u-border-color-border u-border-radius-4"
                 style={{ background: 'var(--ad-paper)' }}
               >
-                <Link href={repo.html_url} target="_blank" rel="noopener noreferrer" dir="ltr" className="ad-body1 u-font-weight-700">
-                  <Icon name="code-fork" className="u-mr-4" />
-                  {repo.name}
-                </Link>
+                <Stack direction="row" spacing={1} className="u-align-items-center u-justify-content-space-between">
+                  <Link href={repo.html_url} target="_blank" rel="noopener noreferrer" dir="ltr" className="ad-body1 u-font-weight-700">
+                    <Icon name="code-fork" style={{ marginInlineEnd: 6 }} />
+                    {repo.name}
+                  </Link>
+                  {repo.pinned && <Chip size="small" label={t('arabdev2.pinned')} variant="outlined" />}
+                </Stack>
                 {repo.description && (
                   <p className="ad-body2 u-mt-6" dir="auto" data-color="text.secondary">
                     {repo.description}

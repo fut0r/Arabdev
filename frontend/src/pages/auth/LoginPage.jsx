@@ -28,7 +28,7 @@ export default function LoginPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { email: '', password: '', remember: true } });
+  } = useForm({ defaultValues: { email: '', password: '', remember: true, homepage: '' } });
   const goHome = () => {
     const from = location.state?.from;
     navigate(from && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/\\') ? from : HOME_PATH, {
@@ -39,7 +39,7 @@ export default function LoginPage() {
     setServerError(null);
     try {
       const token = await turnstile.getToken();
-      const outcome = await login(values.email.trim(), values.password, values.remember, token);
+      const outcome = await login(values.email.trim(), values.password, values.remember, token, values.homepage);
       if (outcome.status === 'authenticated') goHome();
       else setChallenge(outcome.challenge);
     } catch (error) {
@@ -76,6 +76,24 @@ export default function LoginPage() {
       <GoogleButton />
       <GitHubButton />
       <form noValidate onSubmit={onSubmit}>
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="new-password"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            width: 1,
+            height: 1,
+            padding: 0,
+            margin: -1,
+            overflow: 'hidden',
+            clip: 'rect(0, 0, 0, 0)',
+            whiteSpace: 'nowrap',
+            border: 0,
+          }}
+          {...register('homepage')}
+        />
         <Stack spacing={2.25}>
           {serverError && (
             <Alert severity="error" role="alert">
