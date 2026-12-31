@@ -26,4 +26,21 @@ export const moderationApi = {
     api.post<DecisionResult>(`/admin/reports/${reportId}/decision`, decision).then((r) => r.data),
   restricted: () => api.get<RestrictedAccount[]>('/admin/restricted').then((r) => r.data),
   lift: (userId: number) => api.post<RestrictedAccount>(`/admin/users/${userId}/lift`).then((r) => r.data),
+  securityOverview: () => api.get('/admin/security/overview').then((r) => r.data),
+  securityEvents: (eventType?: string, limit = 50) =>
+    api
+      .get('/admin/security/events', { params: { event_type: eventType || undefined, limit } })
+      .then((r) => r.data),
+  auditLogs: (limit = 50) => api.get('/admin/security/audit-logs', { params: { limit } }).then((r) => r.data),
+  securityUserAction: (
+    userId: number,
+    payload: {
+      action: 'mark_legitimate' | 'set_trust' | 'warn' | 'restrict' | 'temp_suspend' | 'perm_suspend' | 'restore';
+      reason?: string;
+      days?: number;
+      trust_level?: 'new' | 'regular' | 'trusted';
+    },
+  ) => api.post(`/admin/security/users/${userId}/action`, payload).then((r) => r.data),
+  securityPostAction: (postId: number, payload: { action: 'restore' | 'hide' | 'remove'; reason?: string }) =>
+    api.post(`/admin/security/posts/${postId}/action`, payload).then((r) => r.data),
 };

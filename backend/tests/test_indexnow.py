@@ -59,18 +59,18 @@ def test_publishing_editing_and_deleting_tell_the_engines(client, make_user, mak
     assert first["keyLocation"] == f"{base}/{indexnow.key()}.txt"
     assert first["host"] == urlsplit(base).hostname
     assert first["urlList"] == [
-        f"{base}/posts/{post['id']}",
+        f"{base}/posts/{post['public_id']}",
         f"{base}/u/layla",
         f"{base}/tags/databases",
         f"{base}/tags/python",
         f"{base}/",
     ]
 
-    client.put(f"{API}/posts/{post['id']}", json={"content_html": "<p>Edited</p>"}, headers=author.headers)
-    assert f"{base}/posts/{post['id']}" in sent[-1]["urlList"]
+    client.put(f"{API}/posts/{post['public_id']}", json={"content_html": "<p>Edited</p>"}, headers=author.headers)
+    assert f"{base}/posts/{post['public_id']}" in sent[-1]["urlList"]
 
-    client.delete(f"{API}/posts/{post['id']}", headers=author.headers)
-    assert sent[-1]["urlList"][0] == f"{base}/posts/{post['id']}"
+    client.delete(f"{API}/posts/{post['public_id']}", headers=author.headers)
+    assert sent[-1]["urlList"][0] == f"{base}/posts/{post['public_id']}"
     assert len(sent) == 3
 
 
@@ -105,13 +105,13 @@ def test_sitemap_dates_follow_writing_and_editing_not_likes(client, make_user, m
     post = make_post(make_user("layla"))
     written = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
     # A like or a comment moves updated_at; the sitemap must not treat that as a change.
-    liked_later = datetime(2026, 10, 18, tzinfo=UTC)
+    liked_later = datetime(2026, 10, 18, 12, 0, tzinfo=UTC)
     db.execute(update(Post).where(Post.id == post["id"]).values(created_at=written, updated_at=liked_later))
     db.commit()
 
     base = settings.frontend_url.rstrip("/")
     sitemap = client.get("/sitemap.xml").text
-    assert f"/posts/{post['id']}</loc><lastmod>2026-09-20</lastmod>" in sitemap
+    assert f"/posts/{post['public_id']}</loc><lastmod>2026-09-20</lastmod>" in sitemap
     assert f"<loc>{base}/</loc><lastmod>2026-09-20</lastmod>" in sitemap
     assert f"<loc>{base}/about</loc><changefreq>" in sitemap  # no made-up date
 

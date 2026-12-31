@@ -22,6 +22,13 @@ export interface ProfilePayload {
   bio: string | null;
   location: string | null;
   website: string | null;
+  github_url?: string | null;
+  linkedin_url?: string | null;
+  twitter_url?: string | null;
+  skills?: string[];
+  availability?: string | null;
+  banner_color?: string | null;
+  banner_preset?: string | null;
 }
 
 export interface BookmarkFilters {
@@ -57,6 +64,24 @@ export const usersApi = {
   sessions: () => api.get<SignedInSession[]>('/users/me/sessions').then((r) => r.data),
   endSession: (id: number) => api.delete(`/users/me/sessions/${id}`),
   endOtherSessions: () => api.post<{ detail: string }>('/users/me/sessions/revoke-others').then((r) => r.data),
+  identities: () =>
+    api.get<import('@/types/api').ConnectedIdentity[]>('/users/me/identities').then((r) => r.data),
+  disconnectIdentity: (provider: 'github' | 'google') => api.delete(`/users/me/identities/${provider}`),
+  skills: () => api.get<string[]>('/users/skills').then((r) => r.data),
+  githubShowcase: (username: string, year?: number) =>
+    api
+      .get<import('@/types/api').GitHubShowcaseData | null>(`/users/${encodeURIComponent(username)}/github`, {
+        params: year ? { year } : undefined,
+      })
+      .then((r) => r.data),
+  syncGitHub: () =>
+    api.post<import('@/types/api').GitHubShowcaseData>('/users/me/github/sync').then((r) => r.data),
+  updateGitHubPreferences: (payload: {
+    show_on_profile?: boolean;
+    show_contributions?: boolean;
+    selected_repos?: string[];
+  }) =>
+    api.patch<import('@/types/api').GitHubShowcaseData>('/users/me/github/preferences', payload).then((r) => r.data),
   exportData: () => api.get('/users/me/export', { responseType: 'blob' }).then((r) => r.data as Blob),
   updateInterests: (interest_ids: number[]) => api.put<Me>('/users/me/interests', { interest_ids }).then((r) => r.data),
   updateSettings: (payload: Partial<UserSettings>) =>
@@ -74,6 +99,12 @@ export const usersApi = {
       .then((r) => r.data);
   },
   removeAvatar: () => api.delete<Me>('/users/me/avatar').then((r) => r.data),
+  uploadBanner: async (file: File) => {
+    const form = new FormData();
+    form.append('file', await fitForUpload(file));
+    return api.post<Me>('/users/me/banner', form).then((r) => r.data);
+  },
+  removeBanner: () => api.delete<Me>('/users/me/banner').then((r) => r.data),
   deleteAccount: (password: string) => api.delete('/users/me', { data: { password } }),
   bookmarks: (page: number, filters: BookmarkFilters = {}) =>
     api.get<Page<Post>>('/users/me/bookmarks', { params: { page, ...filters } }).then((r) => r.data),

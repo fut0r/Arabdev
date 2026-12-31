@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 from app.models.types import ID, UTCDateTime
+from app.utils.ids import generate_public_id
 from app.utils.time import utcnow
 
 if TYPE_CHECKING:
@@ -19,9 +20,11 @@ class Post(Base):
     __table_args__ = (Index("ix_posts_author_id_created_at", "author_id", "created_at"),)
 
     id: Mapped[int] = mapped_column(ID, primary_key=True, autoincrement=True)
+    public_id: Mapped[str] = mapped_column(String(16), unique=True, index=True, default=generate_public_id)
     author_id: Mapped[int] = mapped_column(ID, ForeignKey("users.id", ondelete="CASCADE"), index=True)
     title: Mapped[str | None] = mapped_column(String(200), nullable=True)
     kind: Mapped[str] = mapped_column(String(12), default="article", server_default="article", index=True)
+    project_status: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
     language: Mapped[str] = mapped_column(String(8), default="auto", server_default="auto", index=True)
     repository_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     demo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
@@ -60,6 +63,7 @@ class Draft(Base):
     author_id: Mapped[int] = mapped_column(ID, ForeignKey("users.id", ondelete="CASCADE"), index=True)
     title: Mapped[str | None] = mapped_column(String(200), nullable=True)
     kind: Mapped[str] = mapped_column(String(12), default="article", server_default="article")
+    project_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
     language: Mapped[str] = mapped_column(String(8), default="auto", server_default="auto")
     repository_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     demo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)

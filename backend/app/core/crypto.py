@@ -1,9 +1,10 @@
-"""Encryption for the few secrets the server has to read back, such as authenticator keys.
+"""Encryption for the few secrets the server has to read back, such as authenticator keys
+and optional OAuth access tokens.
 
 Passwords and codes are hashed, never encrypted; this is only for values that must be used
-again. The key is derived from SECRET_KEY, so a copy of the database alone is not enough to
-read them. Changing SECRET_KEY makes them unreadable: authenticator sign-in then stops working
-until people set it up again (recovery codes, being hashes, keep working).
+again. For OAuth tokens, a dedicated TOKEN_ENCRYPTION_KEY is used when configured so token
+encryption can be rotated independently of JWT signing; otherwise the key is derived from
+SECRET_KEY via domain-separated HMAC-SHA256.
 """
 
 import base64
@@ -16,7 +17,12 @@ from app.core.config import settings
 
 
 def _fernet(purpose: str) -> Fernet:
-    key = hmac.new(settings.secret_key.encode(), f"arabdev:{purpose}:v1".encode(), hashlib.sha256).digest()
+    master = (
+        settings.token_encryption_key
+        if purpose.startswith("oauth_") and settings.token_encryption_key
+        else settings.secret_key
+    )
+    key = hmac.new(master.encode(), f"arabdev:{purpose}:v1".encode(), hashlib.sha256).digest()
     return Fernet(base64.urlsafe_b64encode(key))
 
 

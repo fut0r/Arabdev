@@ -24,14 +24,14 @@ FeedTab = Literal["for_you", "following", "latest"]
 # ---------------------------------------------------------------- reading
 
 
-def get_post_or_404(db: Session, post_id: int) -> Post:
-    post = posts_repo.get(db, post_id)
+def get_post_or_404(db: Session, post_id: int | str) -> Post:
+    post = posts_repo.get_by_ref(db, post_id)
     if post is None:
         raise NotFound("This post doesn't exist or was deleted", "post_not_found")
     return post
 
 
-def get_visible_post_or_404(db: Session, post_id: int, viewer: User | None) -> Post:
+def get_visible_post_or_404(db: Session, post_id: int | str, viewer: User | None) -> Post:
     """A post as this viewer may see it: one hidden for review stays reachable for its author and
     the moderators only, and a suspended author's posts for the moderators only."""
     post = get_post_or_404(db, post_id)
@@ -43,7 +43,7 @@ def get_visible_post_or_404(db: Session, post_id: int, viewer: User | None) -> P
     return post
 
 
-def get_post(db: Session, post_id: int, viewer: User | None) -> PostOut:
+def get_post(db: Session, post_id: int | str, viewer: User | None) -> PostOut:
     post = get_visible_post_or_404(db, post_id, viewer)
     return presenters.post_outs(db, [post], viewer.id if viewer else None)[0]
 
@@ -162,8 +162,10 @@ def _apply_metadata(db: Session, user: User, target: Post | Draft, data) -> None
         series = db.get(Series, data.series_id)
         if series is None or series.author_id != user.id:
             raise Forbidden("Choose one of your own series", "series_not_owned")
-    for field in ("kind", "language", "repository_url", "demo_url", "series_id", "series_order"):
+    for field in ("kind", "project_status", "language", "repository_url", "demo_url", "series_id", "series_order"):
         setattr(target, field, getattr(data, field))
+    if target.kind != "project":
+        target.project_status = None
     if isinstance(target, Post):
         spam_guard.check_links(
             user,
@@ -173,13 +175,24 @@ def _apply_metadata(db: Session, user: User, target: Post | Draft, data) -> None
                 extra=(data.link_url or "", data.repository_url or "", data.demo_url or ""),
             ),
             "content_html",
+            db=db,
         )
 
 
 def create_post(db: Session, author: User, data: PostCreate) -> PostOut:
+    from app.services import security_events
+
     ensure_can_publish(author)
     content_html, content_text = _prepare_content(data.content_html)
-    spam_guard.check_new_post(db, author, html=content_html, text=content_text, link_url=data.link_url)
+    assessment = spam_guard.check_new_post(
+        db,
+        author,
+        title=data.title,
+        html=content_html,
+        text=content_text,
+        link_url=data.link_url,
+        extra_links=(data.repository_url or "", data.demo_url or ""),
+    )
     post = Post(
         author_id=author.id,
         title=data.title,
@@ -188,6 +201,7 @@ def create_post(db: Session, author: User, data: PostCreate) -> PostOut:
         link_url=data.link_url,
         image_media_id=_attach_image(db, author, data.image_media_id),
         tags=tags_repo.get_or_create(db, data.tags),
+        hidden_at=utcnow() if assessment.action == "review" else None,
     )
     _apply_metadata(db, author, post, data)
     post.language = content_language(content_text, data.language)
@@ -195,6 +209,18 @@ def create_post(db: Session, author: User, data: PostCreate) -> PostOut:
     post.search_text = normalize_search(content_text)
     db.add(post)
     db.flush()
+
+    if assessment.action in ("monitor", "review"):
+        security_events.record_event(
+            db,
+            event_type="spam_post_quarantined" if assessment.action == "review" else "spam_post_monitored",
+            severity="high" if assessment.action == "review" else "medium",
+            score=assessment.score,
+            user_id=author.id,
+            post_id=post.id,
+            domain=assessment.primary_domain,
+            reasons=assessment.reasons,
+        )
 
     if data.draft_id is not None:
         draft = db.get(Draft, data.draft_id)
@@ -210,7 +236,8 @@ def create_post(db: Session, author: User, data: PostCreate) -> PostOut:
         elif draft is not None and draft.author_id == author.id:
             db.delete(draft)
 
-    notification_service.notify_mentions(db, text=content_text, actor_id=author.id, post_id=post.id)
+    if post.hidden_at is None:
+        notification_service.notify_mentions(db, text=content_text, actor_id=author.id, post_id=post.id)
     db.commit()
     db.refresh(post)
     return presenters.post_outs(db, [post], author.id)[0]
@@ -221,11 +248,23 @@ def _ensure_author(post: Post, user: User) -> None:
         raise Forbidden("You can only change your own posts", "not_post_author")
 
 
-def update_post(db: Session, user: User, post_id: int, data: PostUpdate) -> PostOut:
+def update_post(db: Session, user: User, post_id: int | str, data: PostUpdate) -> PostOut:
+    from app.services import security_events
+
     post = get_post_or_404(db, post_id)
     _ensure_author(post, user)
     ensure_can_publish(user)
     content_html, content_text = _prepare_content(data.content_html)
+    assessment = spam_guard.check_updated_post(
+        db,
+        user,
+        post.id,
+        title=data.title,
+        html=content_html,
+        text=content_text,
+        link_url=data.link_url,
+        extra_links=(data.repository_url or "", data.demo_url or ""),
+    )
     post.search_title = normalize_search(data.title)
     post.search_text = normalize_search(content_text)
     previous_image = post.image_media_id
@@ -239,6 +278,19 @@ def update_post(db: Session, user: User, post_id: int, data: PostUpdate) -> Post
     post.image_media_id = _attach_image(db, user, data.image_media_id)
     post.tags = tags_repo.get_or_create(db, data.tags)
     post.edited_at = utcnow()
+    if assessment.action == "review" and post.hidden_at is None:
+        post.hidden_at = utcnow()
+    if assessment.action in ("monitor", "review"):
+        security_events.record_event(
+            db,
+            event_type="spam_edit_quarantined" if assessment.action == "review" else "spam_edit_monitored",
+            severity="high" if assessment.action == "review" else "medium",
+            score=assessment.score,
+            user_id=user.id,
+            post_id=post.id,
+            domain=assessment.primary_domain,
+            reasons=assessment.reasons,
+        )
     db.flush()
     if previous_image != post.image_media_id:
         media_service.delete_if_orphaned(db, previous_image)
@@ -247,7 +299,7 @@ def update_post(db: Session, user: User, post_id: int, data: PostUpdate) -> Post
     return presenters.post_outs(db, [post], user.id)[0]
 
 
-def delete_post(db: Session, user: User, post_id: int) -> None:
+def delete_post(db: Session, user: User, post_id: int | str) -> None:
     post = get_post_or_404(db, post_id)
     if post.author_id != user.id and not is_admin(user):
         raise Forbidden("You can only delete your own posts", "not_post_author")

@@ -47,7 +47,7 @@ def trending(
 
 
 @router.get("/{post_id}", response_model=PostOut, summary="A single post")
-def get_post(post_id: int, db: DbSession, viewer: OptionalUser) -> PostOut:
+def get_post(post_id: str, db: DbSession, viewer: OptionalUser) -> PostOut:
     return post_service.get_post(db, post_id, viewer)
 
 
@@ -64,23 +64,29 @@ def get_post(post_id: int, db: DbSession, viewer: OptionalUser) -> PostOut:
 def create_post(data: PostCreate, db: DbSession, user: CurrentUser, background: BackgroundTasks) -> PostOut:
     post = post_service.create_post(db, user, data)
     # After the response: search engines hear about the post without the author waiting.
-    background.add_task(indexnow.submit, indexnow.post_paths(post.id, user, db, (t.slug for t in post.tags)))
+    if not post.under_review:
+        background.add_task(
+            indexnow.submit, indexnow.post_paths(post.public_id or post.id, user, db, (t.slug for t in post.tags))
+        )
     return post
 
 
 @router.put("/{post_id}", response_model=PostOut, summary="Edit your post", dependencies=[RequireHuman])
 def update_post(
-    post_id: int, data: PostUpdate, db: DbSession, user: CurrentUser, background: BackgroundTasks
+    post_id: str, data: PostUpdate, db: DbSession, user: CurrentUser, background: BackgroundTasks
 ) -> PostOut:
     post = post_service.update_post(db, user, post_id, data)
-    background.add_task(indexnow.submit, indexnow.post_paths(post.id, user, db, (t.slug for t in post.tags)))
+    if not post.under_review:
+        background.add_task(
+            indexnow.submit, indexnow.post_paths(post.public_id or post.id, user, db, (t.slug for t in post.tags))
+        )
     return post
 
 
 @router.delete(
     "/{post_id}", status_code=status.HTTP_204_NO_CONTENT, summary="Delete your post", dependencies=[RequireHuman]
 )
-def delete_post(post_id: int, db: DbSession, user: CurrentUser, background: BackgroundTasks) -> Response:
+def delete_post(post_id: str, db: DbSession, user: CurrentUser, background: BackgroundTasks) -> Response:
     post_service.delete_post(db, user, post_id)
     # The address now answers 404, which is how the engines learn to drop it.
     background.add_task(indexnow.submit, indexnow.post_paths(post_id, user, db))
@@ -126,7 +132,7 @@ def unrepost(post_id: int, db: DbSession, user: CurrentUser) -> PostCounters:
 
 
 @comments.get("/posts/{post_id}/comments", response_model=Page[CommentOut], summary="Comments on a post, oldest first")
-def list_comments(post_id: int, db: DbSession, viewer: OptionalUser, params: Pagination) -> Page[CommentOut]:
+def list_comments(post_id: str, db: DbSession, viewer: OptionalUser, params: Pagination) -> Page[CommentOut]:
     return comment_service.list_for_post(db, post_id, viewer, params)
 
 
@@ -140,7 +146,7 @@ def list_comments(post_id: int, db: DbSession, viewer: OptionalUser, params: Pag
         Depends(turnstile_service.guard("comment")),
     ],
 )
-def create_comment(post_id: int, data: CommentCreate, db: DbSession, user: CurrentUser) -> CommentOut:
+def create_comment(post_id: str, data: CommentCreate, db: DbSession, user: CurrentUser) -> CommentOut:
     return comment_service.create(db, user, post_id, data)
 
 

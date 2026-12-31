@@ -8,20 +8,20 @@ export const postsApi = {
   feed: (params: { tab: FeedTab; page: number; tag?: string }) =>
     api.get<Page<Post>>('/posts', { params }).then((r) => r.data),
   trending: (page: number) => api.get<Page<Post>>('/posts/trending', { params: { page } }).then((r) => r.data),
-  get: (id: number) => api.get<Post>(`/posts/${id}`).then((r) => r.data),
+  get: (id: number | string) => api.get<Post>(`/posts/${id}`).then((r) => r.data),
   create: (payload: PostInput, turnstileToken?: string | null) =>
     api.post<Post>('/posts', payload, { headers: turnstileHeaders(turnstileToken) }).then((r) => r.data),
-  update: (id: number, payload: PostInput) => api.put<Post>(`/posts/${id}`, payload).then((r) => r.data),
-  remove: (id: number) => api.delete(`/posts/${id}`),
+  update: (id: number | string, payload: PostInput) => api.put<Post>(`/posts/${id}`, payload).then((r) => r.data),
+  remove: (id: number | string) => api.delete(`/posts/${id}`),
 
   interact: (id: number, kind: Interaction, active: boolean) =>
     (active ? api.post<PostCounters>(`/posts/${id}/${kind}`) : api.delete<PostCounters>(`/posts/${id}/${kind}`)).then(
       (r) => r.data,
     ),
 
-  comments: (id: number, page: number) =>
+  comments: (id: number | string, page: number) =>
     api.get<Page<Comment>>(`/posts/${id}/comments`, { params: { page } }).then((r) => r.data),
-  addComment: (id: number, content: string, parentId?: number | null, turnstileToken?: string | null) =>
+  addComment: (id: number | string, content: string, parentId?: number | null, turnstileToken?: string | null) =>
     api
       .post<Comment>(
         `/posts/${id}/comments`,

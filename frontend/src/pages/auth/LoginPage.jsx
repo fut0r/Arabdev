@@ -1,5 +1,6 @@
 import { Alert, Button, Checkbox, Divider, FormControlLabel, Link, Stack, TextField } from '@/ui';
 import { GitHubButton } from '@/features/auth/GitHubButton';
+import { GoogleButton } from '@/features/auth/GoogleButton';
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -72,6 +73,7 @@ export default function LoginPage() {
         {t('auth.signInSubtitle')}
       </p>
 
+      <GoogleButton />
       <GitHubButton />
       <form noValidate onSubmit={onSubmit}>
         <Stack spacing={2.25}>

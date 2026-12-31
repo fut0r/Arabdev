@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
 import { RelativeTime, UserAvatar } from '@/components/common';
 import { MentionText } from '@/features/comments/Comments';
+import { postPath } from '@/utils/post';
 const ICONS = {
   like: { icon: 'thumbs-up', color: 'var(--ad-link)' },
   comment: { icon: 'comment', color: 'var(--ad-info)' },
@@ -13,7 +14,7 @@ const ICONS = {
 };
 export function notificationLink(notification) {
   if (notification.type === 'follow' || !notification.post) return `/u/${notification.actor.username}`;
-  return `/posts/${notification.post.id}${notification.comment_excerpt ? '#comments' : ''}`;
+  return `${postPath(notification.post)}${notification.comment_excerpt ? '#comments' : ''}`;
 }
 /**
  * One notification. Unread items get a tinted background, a bold actor name and a

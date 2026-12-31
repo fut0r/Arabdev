@@ -8,7 +8,8 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useOpenReports } from '@/layouts/navItems';
 import { useSeo } from '@/utils/seo';
 import { CaseList, LinkedCase, RestrictedList } from '@/features/moderation/CaseLists';
-const TABS = ['open', 'resolved', 'restricted'];
+import { SecurityCenter } from '@/features/moderation/SecurityCenter';
+const TABS = ['open', 'resolved', 'restricted', 'security'];
 export default function ModerationPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -46,11 +47,14 @@ export default function ModerationPage() {
         />
         <Tab value="resolved" label={t('moderation.tabResolved')} />
         <Tab value="restricted" label={t('moderation.tabRestricted')} />
+        <Tab value="security" label={t('arabdev2.tabSecurity')} />
       </Tabs>
       {Number.isInteger(linked) && linked > 0 ? (
         <LinkedCase reportId={linked} onDone={() => setParams({})} />
       ) : tab === 'restricted' ? (
         <RestrictedList />
+      ) : tab === 'security' ? (
+        <SecurityCenter />
       ) : (
         <CaseList status={tab} />
       )}

@@ -38,6 +38,7 @@ class ImageRules:
 RULES = {
     "avatar": ImageRules(min_side=96, max_side=8000, output_max=400, square=True),
     "post_image": ImageRules(min_side=64, max_side=10000, output_max=1600, square=False),
+    "banner": ImageRules(min_side=120, max_side=8000, output_max=1600, square=False),
 }
 
 
@@ -148,6 +149,7 @@ def is_referenced(db: Session, media_id: int) -> bool:
         db.scalar(select(Post.id).where(Post.image_media_id == media_id).limit(1))
         or db.scalar(select(Draft.id).where(Draft.image_media_id == media_id).limit(1))
         or db.scalar(select(Profile.user_id).where(Profile.avatar_media_id == media_id).limit(1))
+        or db.scalar(select(Profile.user_id).where(Profile.banner_media_id == media_id).limit(1))
     )
 
 

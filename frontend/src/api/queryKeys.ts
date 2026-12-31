@@ -5,8 +5,8 @@ import type { FeedTab, SearchType } from '@/types/api';
 export const queryKeys = {
   feed: (tab: FeedTab, page: number) => ['feed', tab, page] as const,
   trending: (page: number) => ['trending', page] as const,
-  post: (id: number) => ['post', id] as const,
-  comments: (postId: number, page: number) => ['comments', postId, page] as const,
+  post: (id: number | string) => ['post', id] as const,
+  comments: (postId: number | string, page: number) => ['comments', postId, page] as const,
   tag: (slug: string) => ['tag', slug] as const,
   tagPosts: (slug: string, page: number) => ['tag-posts', slug, page] as const,
   profile: (username: string) => ['profile', username] as const,

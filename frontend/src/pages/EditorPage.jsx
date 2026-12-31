@@ -24,6 +24,7 @@ import { TurnstileWidget, useTurnstile } from '@/features/security/Turnstile';
 import { useSeo } from '@/utils/seo';
 import { layout } from '@/theme/tokens';
 import { isEditorEmpty } from '@/utils/html';
+import { postPath } from '@/utils/post';
 const BLANK = { metadata: EMPTY_METADATA, title: '', html: '', tags: [], linkUrl: '', image: null };
 /**
  * Recovery entries are wrapped in an envelope with a save time and expire after 7 days, so an
@@ -86,11 +87,12 @@ function readRecovery(key) {
 /** One page for writing a new post, continuing a draft, or editing a published post. */
 export default function EditorPage() {
   const params = useParams();
-  const postId = params.postId ? Number(params.postId) : null;
+  const rawPostId = params.postId ? String(params.postId).trim() : null;
+  const postId = rawPostId && /^[0-9a-zA-Z]{1,16}$/.test(rawPostId) ? rawPostId : null;
   const draftId = params.draftId ? Number(params.draftId) : null;
   const { t } = useTranslation();
   const postQuery = useQuery({
-    queryKey: queryKeys.post(postId ?? 0),
+    queryKey: ['post', postId ?? ''],
     queryFn: () => postsApi.get(postId),
     enabled: postId !== null,
   });
@@ -323,6 +325,7 @@ function EditorWorkspace({ initial, postId, draftId }) {
             await turnstile.getToken(),
           );
       queryClient.setQueryData(queryKeys.post(post.id), post);
+      if (post.public_id) queryClient.setQueryData(['post', post.public_id], post);
       for (const root of [
         'feed',
         'user-posts',
@@ -342,7 +345,7 @@ function EditorWorkspace({ initial, postId, draftId }) {
       } catch {
         /* unavailable */
       }
-      navigate(`/posts/${post.id}`, { replace: true });
+      navigate(postPath(post), { replace: true });
     } catch (error) {
       if (apiErrorBody(error)?.code === 'draft_conflict') setSaveError(t('editor.conflict'));
       handleServerError(error);

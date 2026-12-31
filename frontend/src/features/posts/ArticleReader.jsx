@@ -1,4 +1,4 @@
-import { Button, Stack } from '@/ui';
+import { Button } from '@/ui';
 
 import { useMemo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -100,15 +100,15 @@ export function ArticleReader({ html, isArticle = true }) {
           className="article-index u-bgcolor-sunken u-border-radius-4 u-p-16 u-mb-24"
         >
           <p className="ad-body1 u-mb-8 u-font-weight-700">{t('community.toc')}</p>
-          <Stack component="ol" className="u-m-0 u-padding-inline-start-24">
+          <ol style={{ margin: 0, paddingInlineStart: 24, textAlign: 'start' }}>
             {article.headings.map((h) => (
               <li key={h.id} className={h.nested ? 'nested' : undefined}>
-                <a href={`#${h.id}`}>
-                  <bdi>{h.title}</bdi>
+                <a href={`#${h.id}`} dir="auto" style={{ unicodeBidi: 'isolate' }}>
+                  {h.title}
                 </a>
               </li>
             ))}
-          </Stack>
+          </ol>
         </nav>
       )}
       <div

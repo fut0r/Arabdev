@@ -23,6 +23,16 @@ export const authApi = {
       .then((r) => r.data),
   githubComplete: (code: string, state: string) =>
     api.post<AuthResult>('/auth/github/complete', { code, state }, { skipAuthRefresh: true }).then((r) => r.data),
+  googleStart: (language: string, password?: string | null, token?: string | null, link = false) =>
+    api
+      .post<{ url: string }>(
+        '/auth/google/start',
+        { language, link, password: password ?? undefined },
+        { headers: turnstileHeaders(token) },
+      )
+      .then((r) => r.data),
+  googleComplete: (code: string, state: string) =>
+    api.post<AuthResult>('/auth/google/complete', { code, state }, { skipAuthRefresh: true }).then((r) => r.data),
   /** The Turnstile site key and whether emailed codes are in use. Safe to cache. */
   config: () => api.get<PublicConfig>('/auth/config').then((r) => r.data),
 

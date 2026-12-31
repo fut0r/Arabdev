@@ -206,8 +206,11 @@ def test_health_and_docs(client):
 
 def test_errors_never_leak_internals(client):
     response = client.get(f"{API}/posts/not-a-number")
-    assert response.status_code == 422
-    assert set(response.json()) == {"detail", "code", "errors"}
+    assert response.status_code == 404
+    assert response.json()["code"] == "post_not_found"
+    bad_page = client.get(f"{API}/posts?page=not-a-number")
+    assert bad_page.status_code == 422
+    assert set(bad_page.json()) == {"detail", "code", "errors"}
     assert client.get(f"{API}/nope").json() == {"detail": "Not Found", "code": "not_found"}
 
 

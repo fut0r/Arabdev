@@ -98,3 +98,78 @@ def restricted(db: DbSession, _admin: AdminUser) -> list[RestrictedAccount]:
 )
 def lift(user_id: int, db: DbSession, _admin: AdminUser) -> RestrictedAccount:
     return report_service.lift(db, user_id)
+
+
+# ------------------------------------------------------------ Security & Abuse Center
+
+from pydantic import BaseModel, Field  # noqa: E402
+
+from app.services import security_admin_service  # noqa: E402
+
+
+class SecurityUserActionIn(BaseModel):
+    action: Literal["mark_legitimate", "set_trust", "warn", "restrict", "temp_suspend", "perm_suspend", "restore"]
+    reason: str | None = Field(default=None, max_length=500)
+    days: int = Field(default=7, ge=1, le=365)
+    trust_level: Literal["new", "regular", "trusted"] | None = None
+
+
+class SecurityPostActionIn(BaseModel):
+    action: Literal["restore", "hide", "remove"]
+    reason: str | None = Field(default=None, max_length=500)
+
+
+@admin.get("/security/overview", summary="Flagged accounts, suspicious posts, repeated domains and event counts")
+def security_overview(db: DbSession, _admin: AdminUser) -> dict:
+    return security_admin_service.overview(db)
+
+
+@admin.get("/security/events", summary="Recent anti-abuse security events timeline")
+def security_events_list(
+    db: DbSession,
+    _admin: AdminUser,
+    event_type: str | None = None,
+    limit: int = 50,
+) -> list[dict]:
+    return security_admin_service.list_events(db, event_type=event_type, limit=limit)
+
+
+@admin.get("/security/audit-logs", summary="Moderation and security audit trail")
+def security_audit_logs(db: DbSession, _admin: AdminUser, limit: int = 50) -> list[dict]:
+    return security_admin_service.list_audit_logs(db, limit=limit)
+
+
+@admin.post(
+    "/security/users/{user_id}/action",
+    summary="Take an audited security action on an account",
+    dependencies=[RequireHuman],
+)
+def security_user_action(
+    user_id: int, data: SecurityUserActionIn, db: DbSession, moderator: AdminUser
+) -> dict:
+    return security_admin_service.user_action(
+        db,
+        moderator,
+        user_id,
+        action=data.action,
+        reason=data.reason,
+        days=data.days,
+        trust_level=data.trust_level,
+    )
+
+
+@admin.post(
+    "/security/posts/{post_id}/action",
+    summary="Take an audited security action on a post",
+    dependencies=[RequireHuman],
+)
+def security_post_action(
+    post_id: int, data: SecurityPostActionIn, db: DbSession, moderator: AdminUser
+) -> dict:
+    return security_admin_service.post_action(
+        db,
+        moderator,
+        post_id,
+        action=data.action,
+        reason=data.reason,
+    )

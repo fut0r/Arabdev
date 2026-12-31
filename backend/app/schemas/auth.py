@@ -58,6 +58,7 @@ class AuthResultOut(BaseModel):
     status: Literal["authenticated", "verification_required"]
     tokens: TokenOut | None = None
     challenge: ChallengeOut | None = None
+    linked: bool = False
 
 
 class PasswordChangeOut(BaseModel):
@@ -74,6 +75,7 @@ class PublicConfigOut(BaseModel):
     turnstile_site_key: str | None = None
     email_codes: bool
     github_enabled: bool = False
+    google_enabled: bool = False
     weekly_digest_enabled: bool = False
 
 

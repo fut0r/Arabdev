@@ -1,19 +1,25 @@
-import { InputBase } from '@/ui';
+import { Alert, InputBase } from '@/ui';
 
 import { EditorContent } from '@tiptap/react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { layout } from '@/theme/tokens';
 import { headingFont } from '@/theme/typography';
 import { useArabDevEditor } from './editorConfig';
 import { EditorToolbar } from './EditorToolbar';
+const RAW_MARKDOWN_PATTERN = /(```|<p>#{1,4}\s)/;
 /** Title + toolbar + rich text body. The toolbar sticks under the app bar on long posts. */
 export function PostEditor({ title, onTitleChange, initialHtml, onHtmlChange, contentError }) {
   const { t } = useTranslation();
+  const [markdownHint, setMarkdownHint] = useState(() => RAW_MARKDOWN_PATTERN.test(initialHtml ?? ''));
   const editor = useArabDevEditor({
     content: initialHtml,
     placeholder: t('editor.bodyPlaceholder'),
     label: t('editor.bodyLabel'),
-    onChange: onHtmlChange,
+    onChange: (html) => {
+      setMarkdownHint(RAW_MARKDOWN_PATTERN.test(html));
+      onHtmlChange(html);
+    },
   });
   return (
     <div
@@ -34,6 +40,11 @@ export function PostEditor({ title, onTitleChange, initialHtml, onHtmlChange, co
         <div className="u-position-sticky u-z-index-2" style={{ top: layout.appBarHeight }}>
           <EditorToolbar editor={editor} />
         </div>
+      )}
+      {markdownHint && (
+        <Alert severity="info" className="u-mx-16 u-sm-mx-24 u-mt-12">
+          {t('arabdev2.markdownPasteHint')}
+        </Alert>
       )}
       <div className="ad-prose u-px-16 u-sm-px-24 u-py-16">
         <EditorContent editor={editor} />

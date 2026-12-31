@@ -15,6 +15,33 @@ from app.utils.validators import (
 
 DisplayName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)]
 
+# Reject deceptive verification-badge glyphs (e.g. combining enclosing circle U+20DD or checkmarks).
+_DECEPTIVE_BADGE_CHARS = frozenset({"\u20dd", "\u20de", "\u2713", "\u2714", "\u2611", "\u2705"})
+
+BannerPreset = Literal["crimson", "slate", "midnight", "grid", "dots", "sunset"]
+Availability = Literal["open_to_work", "freelance", "open_source", "mentoring", "busy"]
+TrustLevel = Literal["new", "regular", "trusted"]
+
+ALLOWED_SKILLS = frozenset(
+    {
+        "python", "javascript", "typescript", "cpp", "c", "csharp", "java", "kotlin", "swift",
+        "go", "rust", "php", "ruby", "dart", "sql", "bash", "html", "css",
+        "react", "nextjs", "vue", "angular", "svelte", "nodejs", "express", "nestjs",
+        "django", "fastapi", "flask", "laravel", "dotnet", "spring", "flutter", "react-native",
+        "postgresql", "mysql", "mongodb", "redis", "sqlite", "graphql", "rest-api",
+        "docker", "kubernetes", "linux", "git", "aws", "cloudflare", "vercel", "ci-cd",
+        "ai-ml", "cybersecurity", "testing", "devops",
+    }
+)  # fmt: skip
+
+
+def _clean_display_name(value: str) -> str:
+    if any(ch in _DECEPTIVE_BADGE_CHARS for ch in value):
+        raise PydanticCustomError(
+            "display_name_invalid", "Display names cannot contain checkmark or verification badge symbols"
+        )
+    return value
+
 
 class InterestOut(ORMModel):
     id: int
@@ -41,6 +68,16 @@ class UserCard(UserSummary):
 class ProfileOut(UserCard):
     location: str | None = None
     website: str | None = None
+    github_url: str | None = None
+    linkedin_url: str | None = None
+    twitter_url: str | None = None
+    skills: list[str] = []
+    availability: Availability | None = None
+    banner_url: str | None = None
+    banner_color: str | None = None
+    banner_preset: BannerPreset | None = None
+    trust_level: TrustLevel = "regular"
+    has_github_showcase: bool = False
     created_at: datetime
     following_count: int = 0
     posts_count: int = 0
@@ -119,11 +156,21 @@ class MeOut(BaseModel):
     bio: str | None = None
     location: str | None = None
     website: str | None = None
+    github_url: str | None = None
+    linkedin_url: str | None = None
+    twitter_url: str | None = None
+    skills: list[str] = []
+    availability: Availability | None = None
+    banner_url: str | None = None
+    banner_color: str | None = None
+    banner_preset: BannerPreset | None = None
     avatar_url: str | None = None
     interests: list[InterestOut] = []
     onboarding_completed: bool
     email_verified: bool = False
+    has_password: bool = True
     is_admin: bool
+    trust_level: TrustLevel = "regular"
     # While set, the account can read but not post, comment or repost.
     restricted_until: datetime | None = None
     restriction_reason: str | None = None
@@ -140,13 +187,47 @@ class ProfileUpdate(BaseModel):
     bio: str | None = Field(default=None, max_length=280)
     location: str | None = Field(default=None, max_length=60)
     website: str | None = None
+    github_url: str | None = None
+    linkedin_url: str | None = None
+    twitter_url: str | None = None
+    skills: list[str] | None = Field(default=None, max_length=15)
+    availability: Availability | None = None
+    banner_color: AccentColor | None = None
+    banner_preset: BannerPreset | None = None
 
     _clean_bio = field_validator("bio", "location")(clean_optional_text)
+    _check_display_name = field_validator("display_name")(_clean_display_name)
 
-    @field_validator("website")
+    @field_validator("website", "github_url", "linkedin_url", "twitter_url")
     @classmethod
-    def _website(cls, value: str | None) -> str | None:
+    def _urls(cls, value: str | None) -> str | None:
         return normalize_http_url(value, max_length=200, add_scheme=True)
+
+    @field_validator("skills")
+    @classmethod
+    def _skills(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        cleaned: list[str] = []
+        for item in value:
+            slug = item.strip().lower()
+            if slug in ALLOWED_SKILLS and slug not in cleaned:
+                cleaned.append(slug)
+        return cleaned[:15]
+
+
+class IdentityOut(BaseModel):
+    provider: Literal["github", "google"]
+    provider_username: str | None = None
+    provider_email: str | None = None
+    created_at: datetime
+    last_verified_at: datetime
+
+
+class GitHubPreferencesIn(BaseModel):
+    show_on_profile: bool | None = None
+    show_contributions: bool | None = None
+    selected_repos: list[str] | None = Field(default=None, max_length=12)
 
 
 class UsernameUpdate(BaseModel):

@@ -20,10 +20,13 @@ from app.schemas.security import (
     TwoFactorSetupOut,
 )
 from app.schemas.user import (
+    ALLOWED_SKILLS,
     AccountDelete,
     EmailChangeOut,
     EmailUpdate,
     FollowState,
+    GitHubPreferencesIn,
+    IdentityOut,
     InterestsUpdate,
     MeOut,
     PasswordUpdate,
@@ -40,6 +43,8 @@ from app.services import (
     auth_service,
     block_service,
     comment_service,
+    github_profile_service,
+    identity_service,
     media_service,
     post_service,
     presenters,
@@ -335,6 +340,79 @@ def remove_avatar(db: DbSession, user: CurrentUser) -> MeOut:
     return presenters.me_out(db, user_service.remove_avatar(db, user))
 
 
+@router.post(
+    "/me/banner",
+    response_model=MeOut,
+    summary="Upload a profile banner image (JPEG/PNG/WebP/GIF, max 5 MB)",
+    dependencies=[RequireHuman, Depends(rate_limit("upload", limit=20, window=600))],
+)
+async def upload_banner(db: DbSession, user: CurrentUser, file: UploadFile = File(...)) -> MeOut:
+    raw = await media_service.read_upload(file)
+    return presenters.me_out(db, user_service.set_banner(db, user, raw))
+
+
+@router.delete("/me/banner", response_model=MeOut, summary="Remove the profile banner", dependencies=[RequireHuman])
+def remove_banner(db: DbSession, user: CurrentUser) -> MeOut:
+    return presenters.me_out(db, user_service.remove_banner(db, user))
+
+
+@router.get("/me/identities", response_model=list[IdentityOut], summary="Connected OAuth sign-in providers")
+def list_identities(db: DbSession, user: CurrentUser) -> list[IdentityOut]:
+    rows = identity_service.list_identities(db, user)
+    return [
+        IdentityOut(
+            provider=row.provider,  # type: ignore[arg-type]
+            provider_username=row.provider_username,
+            provider_email=row.provider_email,
+            created_at=row.created_at,
+            last_verified_at=row.last_verified_at,
+        )
+        for row in rows
+    ]
+
+
+@router.delete(
+    "/me/identities/{provider}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Disconnect a linked OAuth provider (blocked if it is your only sign-in method)",
+    dependencies=[RequireHuman],
+)
+def disconnect_identity(provider: str, db: DbSession, user: CurrentUser) -> Response:
+    identity_service.disconnect(db, user, provider)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/me/github/sync",
+    summary="Sync public GitHub profile, repositories, and contribution calendar",
+    dependencies=[RequireHuman, Depends(rate_limit("github_sync", limit=15, window=600))],
+)
+def sync_github(db: DbSession, user: CurrentUser) -> dict:
+    github_profile_service.sync_profile(db, user)
+    return github_profile_service.public_showcase(db, user, include_hidden=True) or {}
+
+
+@router.patch(
+    "/me/github/preferences",
+    summary="Update which GitHub repositories and sections appear on your profile",
+    dependencies=[RequireHuman],
+)
+def update_github_preferences(data: GitHubPreferencesIn, db: DbSession, user: CurrentUser) -> dict:
+    github_profile_service.update_preferences(
+        db,
+        user,
+        show_on_profile=data.show_on_profile,
+        show_contributions=data.show_contributions,
+        selected_repos=data.selected_repos,
+    )
+    return github_profile_service.public_showcase(db, user, include_hidden=True) or {}
+
+
+@router.get("/skills", response_model=list[str], summary="Curated list of supported developer skill slugs")
+def list_skills() -> list[str]:
+    return sorted(ALLOWED_SKILLS)
+
+
 @router.delete(
     "/me",
     status_code=status.HTTP_204_NO_CONTENT,
@@ -372,6 +450,18 @@ def recommended(db: DbSession, viewer: OptionalUser, limit: Annotated[int, Query
 @router.get("/{username}", response_model=ProfileOut, summary="Public profile")
 def profile(username: str, db: DbSession, viewer: OptionalUser) -> ProfileOut:
     return user_service.public_profile(db, username, viewer)
+
+
+@router.get("/{username}/github", summary="Public GitHub showcase and contribution activity")
+def user_github(
+    username: str,
+    db: DbSession,
+    viewer: OptionalUser,
+    year: Annotated[int | None, Query(ge=2015, le=2035)] = None,
+) -> dict | None:
+    target = user_service.get_by_username_or_404(db, username)
+    is_me = viewer is not None and viewer.id == target.id
+    return github_profile_service.public_showcase(db, target, include_hidden=is_me, year=year)
 
 
 @router.get("/{username}/posts", response_model=Page[PostOut], summary="Posts and reposts by a user")

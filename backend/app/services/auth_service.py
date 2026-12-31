@@ -126,7 +126,9 @@ def complete_registration(db: Session, challenge_id: str, code: str) -> User:
 
 def authenticate(db: Session, email: str, password: str) -> User:
     """Check an email and password. Starting the session is a separate step."""
-    allowed, retry_after = rate_limit.consume("login_email", email, LOGIN_FAILURE_LIMIT, LOGIN_FAILURE_WINDOW)
+    allowed, retry_after = rate_limit.check_identifier(
+        "login_email", email, LOGIN_FAILURE_LIMIT, LOGIN_FAILURE_WINDOW
+    )
     if not allowed:
         raise TooManyRequests(
             "Too many sign-in attempts for this account. Please wait a few minutes.",
@@ -136,11 +138,14 @@ def authenticate(db: Session, email: str, password: str) -> User:
     if user is None:
         # Hash anyway so response time does not reveal whether the email exists.
         hash_password(password)
+        rate_limit.consume("login_email", email, LOGIN_FAILURE_LIMIT, LOGIN_FAILURE_WINDOW)
         raise Unauthorized("Email or password is incorrect", "invalid_credentials")
     if not verify_password(password, user.hashed_password):
+        rate_limit.consume("login_email", email, LOGIN_FAILURE_LIMIT, LOGIN_FAILURE_WINDOW)
         raise Unauthorized("Email or password is incorrect", "invalid_credentials")
     if not user.is_active:
         raise Unauthorized("This account has been deactivated", "account_inactive")
+    rate_limit.reset_identifier("login_email", email)
     if password_needs_rehash(user.hashed_password):
         user.hashed_password = hash_password(password)
         db.commit()

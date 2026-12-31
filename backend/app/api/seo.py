@@ -48,9 +48,12 @@ def sitemap_entries(db: Session) -> list[Entry]:
     changed = func.coalesce(Post.edited_at, Post.created_at)
     # Only what a visitor can open: not posts hidden for review or by suspended accounts.
     posts = db.execute(
-        select(Post.id, changed).where(visible()).order_by(desc(Post.created_at), desc(Post.id)).limit(MAX_POSTS)
+        select(Post.public_id, Post.id, changed)
+        .where(visible())
+        .order_by(desc(Post.created_at), desc(Post.id))
+        .limit(MAX_POSTS)
     ).all()
-    newest = max((when for _, when in posts), default=None)
+    newest = max((when for _, _, when in posts), default=None)
     newest_day = newest.date().isoformat() if newest else None
 
     entries: list[Entry] = [("/", newest_day, "daily", "1.0")]
@@ -59,7 +62,10 @@ def sitemap_entries(db: Session) -> list[Entry]:
         if db.scalar(select(Post.id).where(visible(), Post.kind == "project").limit(1)):
             entries.append(("/projects", None, "daily", "0.7"))
     entries += [(path, None, freq, priority) for path, freq, priority in FIXED_PAGES]
-    entries += [(f"/posts/{post_id}", when.date().isoformat(), "weekly", "0.8") for post_id, when in posts]
+    entries += [
+        (f"/posts/{public_id or post_id}", when.date().isoformat(), "weekly", "0.8")
+        for public_id, post_id, when in posts
+    ]
 
     # A discoverable account still needs something public to read besides a username.
     profiles = db.scalars(

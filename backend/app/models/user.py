@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, ForeignKey, Integer, String, false, text, true
+from sqlalchemy import JSON, Boolean, ForeignKey, Integer, String, false, text, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -20,6 +20,10 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(30), unique=True, index=True)
     email: Mapped[str] = mapped_column(String(254), unique=True, index=True)
     hashed_password: Mapped[str] = mapped_column(String(255))
+    # False for accounts created exclusively via Google/GitHub until they set a local password.
+    has_password: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    # Optional moderator trust override: "new", "regular", or "trusted".
+    trust_override: Mapped[str | None] = mapped_column(String(16), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     onboarding_completed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
@@ -65,6 +69,16 @@ class Profile(Base):
     bio: Mapped[str | None] = mapped_column(String(280), nullable=True)
     location: Mapped[str | None] = mapped_column(String(60), nullable=True)
     website: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    github_url: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    linkedin_url: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    twitter_url: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    skills: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    availability: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    banner_color: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    banner_preset: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    banner_media_id: Mapped[int | None] = mapped_column(
+        ID, ForeignKey("media.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     avatar_media_id: Mapped[int | None] = mapped_column(
         ID, ForeignKey("media.id", ondelete="SET NULL"), nullable=True, index=True
     )
@@ -72,6 +86,7 @@ class Profile(Base):
 
     user: Mapped[User] = relationship(back_populates="profile")
     avatar: Mapped["Media | None"] = relationship(foreign_keys=[avatar_media_id], lazy="joined")
+    banner: Mapped["Media | None"] = relationship(foreign_keys=[banner_media_id], lazy="joined")
 
 
 class UserSettings(Base):

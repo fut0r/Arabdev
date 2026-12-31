@@ -162,7 +162,23 @@ export default function ExplorePage({ projects = false }) {
           query={query}
           page={page}
           onPageChange={(v) => change('page', String(v))}
-          empty={<EmptyState icon={null} compact title={t('community.empty')} />}
+          empty={
+            projects ? (
+              <EmptyState
+                icon={null}
+                compact
+                title={t('arabdev2.emptyProjectsTitle')}
+                description={t('arabdev2.emptyProjectsBody')}
+                action={
+                  <Button component={RouterLink} to="/create" variant="contained">
+                    {t('arabdev2.emptyProjectsAction')}
+                  </Button>
+                }
+              />
+            ) : (
+              <EmptyState icon={null} compact title={t('community.empty')} />
+            )
+          }
         />
       </Surface>
     </Stack>

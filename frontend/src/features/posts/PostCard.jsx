@@ -11,6 +11,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { ReportDialog } from '@/features/moderation/ReportDialog';
 import { useBlockActions } from '@/features/users/BlockControls';
 import { hostnameOf } from '@/utils/format';
+import { postEditPath, postPath } from '@/utils/post';
 import { PostContent } from './PostContent';
 import { PostActions } from './PostActions';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
@@ -35,7 +36,7 @@ export function PostMenu({ post, onDeleted }) {
   const report = () => {
     setAnchor(null);
     if (!user) {
-      navigate('/login', { state: { from: `/posts/${post.id}` } });
+      navigate('/login', { state: { from: postPath(post) } });
       return;
     }
     setReporting(true);
@@ -43,7 +44,7 @@ export function PostMenu({ post, onDeleted }) {
   const copyLink = async () => {
     setAnchor(null);
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/posts/${post.id}`);
+      await navigator.clipboard.writeText(`${window.location.origin}${postPath(post)}`);
       notify(t('common.linkCopied'));
     } catch {
       /* clipboard unavailable */
@@ -73,7 +74,7 @@ export function PostMenu({ post, onDeleted }) {
           <MenuItem
             onClick={() => {
               setAnchor(null);
-              navigate(`/posts/${post.id}/edit`);
+              navigate(postEditPath(post));
             }}
           >
             <ListItemIcon>
@@ -280,7 +281,7 @@ export function PostCard({ post }) {
   const { user } = useAuth();
   const { appearance } = usePreferences();
   const [organizing, setOrganizing] = useState(false);
-  const url = '/posts/' + post.id;
+  const url = postPath(post);
   const compact = appearance.density === 'compact';
   const titleId = useId();
   return (
@@ -312,6 +313,9 @@ export function PostCard({ post }) {
           <PostByline post={post} />
           <div className="post-meta">
             <span>{t('community.' + post.kind)}</span>
+            {post.kind === 'project' && post.project_status && (
+              <Chip size="small" variant="outlined" label={t(`arabdev2.projectStatus_${post.project_status}`)} />
+            )}
             {post.accepted_comment_id && <Chip size="small" color="success" label={t('community.solved')} />}
             <span aria-hidden>·</span>
             <span>{t('post.readTime', { count: post.reading_minutes })}</span>

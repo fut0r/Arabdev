@@ -60,12 +60,32 @@ def get_by_username_or_404(db: Session, username: str) -> User:
 
 
 def update_profile(db: Session, user: User, data: ProfileUpdate) -> User:
-    spam_guard.check_links(user, spam_guard.links_in(text=data.bio or "", extra=(data.website or "",)), "bio")
+    spam_guard.check_links(
+        user,
+        spam_guard.links_in(
+            text=data.bio or "",
+            extra=(data.website or "", data.github_url or "", data.linkedin_url or "", data.twitter_url or ""),
+        ),
+        "bio",
+        db=db,
+    )
     profile = user.profile
     profile.display_name = data.display_name
     profile.bio = data.bio
     profile.location = data.location
     profile.website = data.website
+    provided = data.model_fields_set
+    for field in (
+        "github_url",
+        "linkedin_url",
+        "twitter_url",
+        "skills",
+        "availability",
+        "banner_color",
+        "banner_preset",
+    ):
+        if field in provided:
+            setattr(profile, field, getattr(data, field))
     db.commit()
     return user
 
@@ -182,6 +202,29 @@ def remove_avatar(db: Session, user: User) -> User:
     previous_id = user.profile.avatar_media_id
     user.profile.avatar_media_id = None
     user.profile.avatar = None
+    db.flush()
+    media_service.delete_if_orphaned(db, previous_id)
+    db.commit()
+    return user
+
+
+def set_banner(db: Session, user: User, raw: bytes) -> User:
+    media = media_service.store_image(db, user, raw, "banner")
+    previous_id = user.profile.banner_media_id
+    user.profile.banner_media_id = media.id
+    user.profile.banner = media
+    user.profile.banner_preset = None
+    user.profile.banner_color = None
+    db.flush()
+    media_service.delete_if_orphaned(db, previous_id)
+    db.commit()
+    return user
+
+
+def remove_banner(db: Session, user: User) -> User:
+    previous_id = user.profile.banner_media_id
+    user.profile.banner_media_id = None
+    user.profile.banner = None
     db.flush()
     media_service.delete_if_orphaned(db, previous_id)
     db.commit()

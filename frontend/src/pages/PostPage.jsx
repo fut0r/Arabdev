@@ -24,6 +24,7 @@ import { PostByline, PostImage, PostLink, PostMenu, PostTags } from '@/features/
 import { ArticleReader } from '@/features/posts/ArticleReader';
 import { FollowButton } from '@/features/users/FollowButton';
 import { useSeo, summarise } from '@/utils/seo';
+import { postPath } from '@/utils/post';
 import { headingFont } from '@/theme/typography';
 import { HOME_PATH, SITE_URL } from '@/site';
 /** Follow state comes from the author's profile (a post only carries a summary of its author). */
@@ -43,14 +44,15 @@ export default function PostPage() {
   const { t } = useTranslation();
   const { direction, appearance } = usePreferences();
   const navigate = useNavigate();
-  const postId = Number(useParams().postId);
-  const validId = Number.isSafeInteger(postId) && postId > 0;
+  const rawPostId = String(useParams().postId ?? '').trim();
+  const validId = /^[0-9a-zA-Z]{1,16}$/.test(rawPostId);
   const query = useQuery({
-    queryKey: queryKeys.post(postId),
-    queryFn: () => postsApi.get(postId),
+    queryKey: ['post', rawPostId],
+    queryFn: () => postsApi.get(rawPostId),
     enabled: validId,
   });
   const post = query.data;
+  const canonicalPath = post ? postPath(post) : validId ? `/posts/${rawPostId}` : null;
   const code = errorCode(query.error);
   const unavailable = !validId || code === 'post_not_found' || code === 'post_under_review';
   const noindex = unavailable || Boolean(post?.under_review);
@@ -59,9 +61,9 @@ export default function PostPage() {
   const notify = useNotify();
   const [organizing, setOrganizing] = useState(false);
   const feature = useMutation({
-    mutationFn: () => communityApi.feature(postId, !post?.featured),
+    mutationFn: () => communityApi.feature(post?.id ?? rawPostId, !post?.featured),
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: queryKeys.post(postId) });
+      void client.invalidateQueries({ queryKey: ['post', rawPostId] });
       void client.invalidateQueries({ queryKey: ['browse'] });
     },
     onError: (e) => notify(errorMessage(e, t), 'error'),
@@ -71,7 +73,7 @@ export default function PostPage() {
     title: post?.title ?? (post ? t('post.by', { name: post.author.display_name }) : null),
     description: post ? summarise(plainText) : null,
     noindex,
-    canonical: validId ? `/posts/${postId}` : null,
+    canonical: canonicalPath,
     type: 'article',
     image: post?.image?.url ? new URL(post.image.url, SITE_URL).href : null,
     publishedAt: post?.created_at,
@@ -86,7 +88,7 @@ export default function PostPage() {
             datePublished: post.created_at,
             dateModified: post.edited_at ?? post.created_at,
             author: { '@type': 'Person', name: post.author.display_name, url: `${SITE_URL}/u/${post.author.username}` },
-            url: `${SITE_URL}/posts/${post.id}`,
+            url: `${SITE_URL}${postPath(post)}`,
             keywords: post.tags.map((tag) => tag.name).join(', '),
             commentCount: post.comments_count,
             interactionStatistic: {
@@ -182,6 +184,9 @@ export default function PostPage() {
 
             <Stack direction="row" className="u-gap-8 u-flex-wrap-wrap u-mb-16">
               <Chip label={t(`community.${post.kind}`)} />
+              {post.kind === 'project' && post.project_status && (
+                <Chip variant="outlined" label={t(`arabdev2.projectStatus_${post.project_status}`)} />
+              )}
               {post.accepted_comment_id && <Chip color="success" label={t('community.solved')} />}
               {post.featured && <Chip label={t('community.featured')} />}
             </Stack>

@@ -4,7 +4,7 @@
   --shell-gap: 18px;
   --shell-inset: 20px;
   --shell-side: clamp(216px, 19%, 268px);
-  --shell-context: clamp(292px, 25%, 352px);
+  --shell-context: clamp(306px, 26%, 364px);
 }
 
 .site-shell {
@@ -384,6 +384,7 @@
   top: calc(var(--shell-header) + var(--shell-gap));
   max-height: calc(100vh - var(--shell-header) - var(--shell-gap) - 6px);
   overflow-y: auto;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   padding-bottom: 3px;
 }

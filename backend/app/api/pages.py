@@ -55,8 +55,17 @@ def _respond(build: Callable[[], Page | None]) -> HTMLResponse:
     return HTMLResponse(html, status_code=status, headers=headers)
 
 
+from fastapi.responses import HTMLResponse, RedirectResponse  # noqa: E402
+
+from app.repositories import posts as posts_repo  # noqa: E402
+
+
 @router.api_route("/posts/{post_id}", methods=["GET", "HEAD"])
-def post(post_id: int, db: DbSession) -> HTMLResponse:
+def post(post_id: str, db: DbSession):
+    if post_id.isdigit():
+        legacy = posts_repo.get_by_ref(db, post_id)
+        if legacy is not None and legacy.public_id and legacy.hidden_at is None and legacy.author.is_active:
+            return RedirectResponse(url=f"/posts/{legacy.public_id}", status_code=301)
     return _respond(lambda: page_service.post_page(db, post_id))
 
 

@@ -40,7 +40,7 @@ export default function GitHubCallbackPage() {
           setAppearance(result.tokens.user.settings);
           setLanguage(result.tokens.user.settings.language);
           setMode(result.tokens.user.settings.theme);
-          navigate('/dashboard', { replace: true });
+          navigate(result.linked ? '/settings/connected-accounts' : '/dashboard', { replace: true });
         } else setChallenge(result.challenge);
       })
       .catch((e) => setError(errorMessage(e, t)));

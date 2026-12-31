@@ -31,9 +31,24 @@ export interface UserCard extends UserSummary {
   follows_you: boolean;
 }
 
+export type BannerPreset = 'crimson' | 'slate' | 'midnight' | 'grid' | 'dots' | 'sunset';
+export type Availability = 'open_to_work' | 'freelance' | 'open_source' | 'mentoring' | 'busy';
+export type TrustLevel = 'new' | 'regular' | 'trusted';
+export type ProjectStatus = 'in_development' | 'active' | 'completed' | 'archived';
+
 export interface Profile extends UserCard {
   location: string | null;
   website: string | null;
+  github_url?: string | null;
+  linkedin_url?: string | null;
+  twitter_url?: string | null;
+  skills?: string[];
+  availability?: Availability | null;
+  banner_url?: string | null;
+  banner_color?: string | null;
+  banner_preset?: BannerPreset | null;
+  trust_level?: TrustLevel;
+  has_github_showcase?: boolean;
   created_at: string;
   following_count: number;
   posts_count: number;
@@ -80,11 +95,21 @@ export interface Me {
   bio: string | null;
   location: string | null;
   website: string | null;
+  github_url?: string | null;
+  linkedin_url?: string | null;
+  twitter_url?: string | null;
+  skills?: string[];
+  availability?: Availability | null;
+  banner_url?: string | null;
+  banner_color?: string | null;
+  banner_preset?: BannerPreset | null;
   avatar_url: string | null;
   interests: Interest[];
   onboarding_completed: boolean;
   email_verified: boolean;
+  has_password?: boolean;
   is_admin: boolean;
+  trust_level?: TrustLevel;
   /** Set while the moderators have stopped this account from publishing. */
   restricted_until: string | null;
   restriction_reason: string | null;
@@ -117,6 +142,7 @@ export interface AuthResult {
   status: 'authenticated' | 'verification_required';
   tokens: TokenResponse | null;
   challenge: Challenge | null;
+  linked?: boolean;
 }
 
 export interface EmailChangeResult {
@@ -135,7 +161,58 @@ export interface PublicConfig {
   turnstile_site_key: string | null;
   email_codes: boolean;
   github_enabled: boolean;
+  google_enabled?: boolean;
   weekly_digest_enabled: boolean;
+}
+
+export interface ConnectedIdentity {
+  provider: 'github' | 'google';
+  provider_username: string | null;
+  provider_email: string | null;
+  created_at: string;
+  last_verified_at: string;
+}
+
+export interface GitHubRepo {
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  fork: boolean;
+  archived: boolean;
+  updated_at: string | null;
+}
+
+export interface GitHubContributionDay {
+  date: string;
+  contributionCount: number;
+  color: string;
+  contributionLevel: string;
+}
+
+export interface GitHubShowcaseData {
+  username: string;
+  avatar_url: string | null;
+  bio: string | null;
+  profile_url: string;
+  public_repos_count: number;
+  followers_count: number;
+  show_on_profile: boolean;
+  show_contributions: boolean;
+  selected_repos: string[];
+  repos: GitHubRepo[];
+  all_repos?: GitHubRepo[];
+  contributions: {
+    year: number;
+    total_contributions: number;
+    weeks: { contributionDays: GitHubContributionDay[] }[];
+  } | null;
+  available_years: number[];
+  synced_at: string | null;
+  has_contribution_data: boolean;
 }
 
 export interface SignedInSession {
@@ -177,6 +254,7 @@ export type PostKind = 'article' | 'question' | 'project' | 'note';
 export type ContentLanguage = 'auto' | 'ar' | 'en' | 'mul';
 export interface ContentMetadata {
   kind: PostKind;
+  project_status?: ProjectStatus | null;
   language: ContentLanguage;
   repository_url: string | null;
   demo_url: string | null;
@@ -192,6 +270,7 @@ export interface Post extends ContentMetadata {
   bookmark_collection_id: number | null;
   bookmark_note: string | null;
   id: number;
+  public_id?: string;
   title: string | null;
   content_html: string;
   link_url: string | null;
@@ -247,6 +326,7 @@ export interface Draft extends ContentMetadata {
 
 export interface PostRef {
   id: number;
+  public_id?: string;
   title: string | null;
   excerpt: string;
   author_username: string;

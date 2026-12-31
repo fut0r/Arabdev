@@ -4,6 +4,7 @@ import { AppLayout } from '@/layouts/AppLayout';
 import { HOME_PATH } from '@/site';
 import { GuestOnly, RequireAuth, RootRoute } from './guards';
 const GitHubCallbackPage = lazy(() => import('@/pages/auth/GitHubCallbackPage'));
+const GoogleCallbackPage = lazy(() => import('@/pages/auth/GoogleCallbackPage'));
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'));
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
         ),
       },
       { path: '/auth/github/callback', element: <GitHubCallbackPage /> },
+      { path: '/auth/google/callback', element: <GoogleCallbackPage /> },
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
       {

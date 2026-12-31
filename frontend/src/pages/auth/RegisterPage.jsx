@@ -1,4 +1,6 @@
 import { Alert, Button, CircularProgress, Divider, InputAdornment, Link, Stack, TextField, Icon } from '@/ui';
+import { GitHubButton } from '@/features/auth/GitHubButton';
+import { GoogleButton } from '@/features/auth/GoogleButton';
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -105,17 +107,19 @@ export default function RegisterPage() {
         {t('register.subtitle')}
       </p>
 
+      <GoogleButton />
+      <GitHubButton />
       <form noValidate onSubmit={onSubmit}>
-        {/* A trap for bots that fill in every field: people never see it or tab into it, and the
-            server refuses a sign-up that has it filled in (backend/app/services/spam_guard.py). */}
+        {/* A trap for bots that fill in every field: hidden from people and screen readers,
+            with non-autofill autocomplete so browsers never trigger false positives. */}
         <div
-          aria-hidden
+          aria-hidden="true"
           className="u-position-absolute u-width-1 u-height-1 u-overflow-hidden u-opacity-0"
-          style={{ clipPath: 'inset(50%)' }}
+          style={{ clipPath: 'inset(50%)', pointerEvents: 'none' }}
         >
           <label>
-            Homepage
-            <input type="text" tabIndex={-1} autoComplete="off" {...register('homepage')} />
+            Leave this field empty
+            <input type="text" tabIndex={-1} autoComplete="new-password" {...register('homepage')} />
           </label>
         </div>
         <Stack spacing={2.25}>

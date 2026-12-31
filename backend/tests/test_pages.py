@@ -62,9 +62,13 @@ def test_a_post_page_carries_its_own_title_and_text(client, make_user, make_post
         content="<h2>Why</h2><p>Allocating a String per field was slow.</p><pre><code>fn main() {}</code></pre>",
         tags=["rust"],
     )
-    client.post(f"{API}/posts/{post['id']}/comments", json={"content": "Great write-up"}, headers=author.headers)
+    client.post(f"{API}/posts/{post['public_id']}/comments", json={"content": "Great write-up"}, headers=author.headers)
 
-    response = client.get(f"/posts/{post['id']}")
+    legacy = client.get(f"/posts/{post['id']}", follow_redirects=False)
+    assert legacy.status_code == 301
+    assert legacy.headers["location"] == f"/posts/{post['public_id']}"
+
+    response = client.get(f"/posts/{post['public_id']}")
     html = response.text
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
@@ -74,7 +78,7 @@ def test_a_post_page_carries_its_own_title_and_text(client, make_user, make_post
 
     assert "<title>Borrowed slices in Rust · ArabDev</title>" in html
     assert 'name="description"\n      content="Why Allocating a String per field was slow.' in html
-    assert f'<link rel="canonical" href="https://arabdev.site/posts/{post["id"]}" />' in html
+    assert f'<link rel="canonical" href="https://arabdev.site/posts/{post["public_id"]}" />' in html
     assert '<meta property="og:type" content="article" />' in html
     assert '<meta property="og:title" content="Borrowed slices in Rust · ArabDev" />' in html
     assert '"@type": "DiscussionForumPosting"' in html
@@ -88,7 +92,7 @@ def test_a_post_page_carries_its_own_title_and_text(client, make_user, make_post
     assert '<a href="/u/layla">' in html and '<a href="/tags/rust">' in html
     # The app still starts from the same shell.
     assert '<script type="module" src="/assets/app-abc123.js"></script>' in html
-    assert client.head(f"/posts/{post['id']}").status_code == 200
+    assert client.head(f"/posts/{post['public_id']}").status_code == 200
 
 
 def test_text_is_escaped_not_trusted(client, make_user, make_post, db):
@@ -98,7 +102,7 @@ def test_text_is_escaped_not_trusted(client, make_user, make_post, db):
     db.execute(update(Post).where(Post.id == post["id"]).values(content_text='<img src=x onerror="alert(2)">'))
     db.commit()
 
-    html = client.get(f"/posts/{post['id']}").text
+    html = client.get(f"/posts/{post['public_id']}").text
     assert "<script>alert(1)</script>" not in html
     assert "&lt;script&gt;alert(1)&lt;/script&gt; &amp; co" in html
     assert "<img src=x" not in html and "&lt;img src=x" in html
@@ -116,7 +120,7 @@ def test_source_links_and_code_survive_without_trusting_stored_html(client, make
     unsafe = content.replace("<p>", '<p onclick="bad()">') + "<script>bad()</script>"
     db.execute(update(Post).where(Post.id == post["id"]).values(content_html=unsafe, link_url="javascript:bad()"))
     db.commit()
-    html = client.get(f"/posts/{post['id']}").text
+    html = client.get(f"/posts/{post['public_id']}").text
     assert 'href="https://example.org/guide"' in html
     assert 'rel="noopener noreferrer nofollow ugc"' in html
     assert 'dir="ltr"><code>if ready:\n    run()</code>' in html
@@ -135,13 +139,13 @@ def test_missing_hidden_and_suspended_posts_are_not_found(client, make_user, mak
 
     db.execute(update(Post).where(Post.id == post["id"]).values(hidden_at=utcnow()))
     db.commit()
-    hidden = client.get(f"/posts/{post['id']}")
+    hidden = client.get(f"/posts/{post['public_id']}")
     assert hidden.status_code == 404 and "Secret words" not in hidden.text
 
     db.execute(update(Post).where(Post.id == post["id"]).values(hidden_at=None))
     db.execute(update(User).where(User.id == author.id).values(is_active=False))
     db.commit()
-    suspended = client.get(f"/posts/{post['id']}")
+    suspended = client.get(f"/posts/{post['public_id']}")
     assert suspended.status_code == 404 and "Secret words" not in suspended.text
     assert "/posts/" not in client.get("/sitemap.xml").text
 
@@ -159,7 +163,7 @@ def test_explore_profile_and_tag_pages_list_posts(client, make_user, make_post):
     explore = client.get("/explore")
     assert explore.status_code == 200
     assert "<title>استكشاف · ArabDev</title>" in explore.text
-    assert f'<a href="/posts/{first["id"]}">Indexes explained</a>' in explore.text
+    assert f'<a href="/posts/{first["public_id"]}">Indexes explained</a>' in explore.text
     assert '<a href="/tags/databases">#databases</a>' in explore.text
 
     profile = client.get("/u/layla")

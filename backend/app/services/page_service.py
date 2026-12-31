@@ -321,9 +321,10 @@ def _post_links(post: Post) -> str:
 
 
 def _post_item(post: Post) -> str:
+    slug = post.public_id or post.id
     return (
         "<article>"
-        f'<h2 dir="auto"><a href="/posts/{post.id}">{escape(_post_title(post))}</a></h2>'
+        f'<h2 dir="auto"><a href="/posts/{slug}">{escape(_post_title(post))}</a></h2>'
         f"<p>{_author_link(post.author)} · {_time(post.created_at)}</p>"
         f'<p dir="auto">{escape(excerpt(post.content_text, 280))}</p>'
         "</article>"
@@ -359,15 +360,19 @@ def not_found(path: str, title: str = "هذه الصفحة غير موجودة")
     )
 
 
-def post_page(db: Session, post_id: int) -> Page:
+def post_page(db: Session, post_id: int | str) -> Page:
     path = f"/posts/{post_id}"
     try:
-        if not 0 < post_id <= MAX_ID:
+        if isinstance(post_id, int) and not 0 < post_id <= MAX_ID:
+            raise NotFound("This post doesn't exist or was deleted", "post_not_found")
+        if isinstance(post_id, str) and post_id.isdigit() and not 0 < int(post_id) <= MAX_ID:
             raise NotFound("This post doesn't exist or was deleted", "post_not_found")
         # Nobody is signed in here, so a post hidden for review or by a suspended author is "not found".
         post = get_visible_post_or_404(db, post_id, None)
     except NotFound:
         return not_found(path, "هذا المنشور غير موجود أو حُذف")
+    if post.public_id:
+        path = f"/posts/{post.public_id}"
 
     author = post.author
     title = _post_title(post)

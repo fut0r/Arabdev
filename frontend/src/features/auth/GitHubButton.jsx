@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { authApi } from '@/api/auth';
 import { errorMessage } from '@/api/errors';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { TurnstileWidget, useTurnstile, usePublicConfig } from '@/features/security/Turnstile';
 import { API_ORIGIN } from '@/site';
@@ -29,12 +30,15 @@ function isSafeGitHubStartUrl(raw) {
 export function GitHubButton({ link = false }) {
   const { t } = useTranslation();
   const { language } = usePreferences();
+  const { user } = useAuth();
   const [password, setPassword] = useState('');
   const [startBlocked, setStartBlocked] = useState(false);
   const config = usePublicConfig();
   const check = useTurnstile({ action: 'github_start', mode: 'invisible' });
+  const needsPassword = link && user?.has_password !== false;
   const start = useMutation({
-    mutationFn: async () => authApi.githubStart(language, link ? password : undefined, await check.getToken()),
+    mutationFn: async () =>
+      authApi.githubStart(language, needsPassword ? password : undefined, await check.getToken()),
     onSettled: () => check.reset(),
     onSuccess: (data) => {
       if (!isSafeGitHubStartUrl(data.url)) {
@@ -46,8 +50,8 @@ export function GitHubButton({ link = false }) {
   });
   if (!config.data?.github_enabled) return null;
   return (
-    <Stack spacing={2} className="u-my-16">
-      {link && (
+    <Stack spacing={2} className="u-my-8">
+      {needsPassword && (
         <TextField
           type="password"
           autoComplete="current-password"
@@ -61,9 +65,10 @@ export function GitHubButton({ link = false }) {
       {startBlocked && <Alert severity="error">{t('errors.generic')}</Alert>}
       <Button
         variant="outlined"
+        color="inherit"
         startIcon={<Icon name="github" />}
         loading={start.isPending}
-        disabled={link && !password}
+        disabled={needsPassword && !password}
         onClick={() => {
           setStartBlocked(false);
           start.mutate();

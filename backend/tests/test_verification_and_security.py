@@ -309,6 +309,7 @@ def test_config_endpoint_publishes_only_the_site_key(client, monkeypatch):
         "turnstile_site_key": "0xSITE",
         "email_codes": settings.email_codes_required,
         "github_enabled": False,
+        "google_enabled": False,
         "weekly_digest_enabled": False,
     }
 
@@ -326,7 +327,7 @@ def test_sitemap_lists_posts_and_findable_profiles(client, make_user, make_post)
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/xml")
     body = response.text
-    assert f"/posts/{post['id']}</loc>" in body
+    assert f"/posts/{post['public_id']}</loc>" in body
     assert "/u/layla</loc>" in body
     assert "/tags/python</loc>" not in body
     assert client.get("/tags/python").headers["x-robots-tag"] == "noindex"

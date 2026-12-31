@@ -160,10 +160,13 @@ def test_new_accounts_get_two_links_for_their_first_day(client, make_user, db):
 def test_new_accounts_cannot_link_to_programs_or_bare_ips(client, make_user, db, url):
     newcomer = make_user("layla")
     risky = client.post(f"{API}/posts", json={"content_html": f"<p>Get it: {url}</p>"}, headers=newcomer.headers)
+    assert risky.status_code == 422
     assert risky.json()["code"] == "risky_link"
+    # Even established non-admin accounts cannot link directly to raw executables or bare IPs.
     age(db, newcomer, days=2)
     later = client.post(f"{API}/posts", json={"content_html": f"<p>Get it: {url}</p>"}, headers=newcomer.headers)
-    assert later.status_code == 201
+    assert later.status_code == 422
+    assert later.json()["code"] == "risky_link"
 
 
 def test_a_link_to_a_page_about_a_program_is_fine(client, make_user):
@@ -176,11 +179,12 @@ def test_a_link_to_a_page_about_a_program_is_fine(client, make_user):
 def test_new_accounts_post_at_most_five_times_an_hour(client, make_user, monkeypatch):
     monkeypatch.setattr(settings, "rate_limit_enabled", True)
     newcomer = make_user("layla")
-    for number in range(5):
+    for number in range(2):
         response = client.post(f"{API}/posts", json={"content_html": f"<p>Post {number}</p>"}, headers=newcomer.headers)
         assert response.status_code == 201
-    sixth = client.post(f"{API}/posts", json={"content_html": "<p>Post 6</p>"}, headers=newcomer.headers)
-    assert sixth.status_code == 429
+    third = client.post(f"{API}/posts", json={"content_html": "<p>Post 3</p>"}, headers=newcomer.headers)
+    assert third.status_code == 429
+    assert "retry-after" in third.headers
 
 
 def test_the_same_text_twice_is_refused(client, make_user, make_post):

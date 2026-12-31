@@ -35,13 +35,13 @@ export function RightSidebar({ adTargetRef }) {
           <PopularTags limit={10} />
         </section>
       )}
-      <footer className="sidebar-footer">
+      <div className="sidebar-footer" role="note">
         <DocLinks />
         <span dir="ltr">© {CURRENT_YEAR} ArabDev</span> ·{' '}
         <a href={API_ORIGIN + '/api/docs'} target="_blank" rel="noopener">
           {t('nav.apiDocs')}
         </a>
-      </footer>
+      </div>
     </aside>
   );
 }

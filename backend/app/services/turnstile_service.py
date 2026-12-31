@@ -95,7 +95,8 @@ def _valid_host(hostname: object) -> bool:
     if allowed:
         return hostname.lower() in {host.lower() for host in allowed}
     if settings.environment == "production":
-        return hostname.lower() == urllib.parse.urlparse(settings.frontend_url).hostname
+        expected = (urllib.parse.urlparse(settings.frontend_url).hostname or "").lower()
+        return bool(expected) and hostname.lower() == expected
     return True
 
 

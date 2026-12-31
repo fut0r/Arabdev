@@ -137,6 +137,15 @@ class Settings(BaseSettings):
     weekly_digest_enabled: bool = False
     github_client_id: str | None = None
     github_client_secret: str | None = None
+    github_redirect_uri: str | None = None
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_redirect_uri: str | None = None
+    # Optional dedicated encryption key for stored OAuth provider tokens (falls back to HKDF/HMAC from SECRET_KEY).
+    token_encryption_key: str | None = None
+    # When True in production and Redis is unavailable, critical auth/publish limits fail closed (503)
+    # instead of silently falling back to per-instance process memory.
+    rate_limit_fail_closed: bool = True
     media_root: Path = BASE_DIR / "media"
     media_url: str = "/media"
     max_upload_bytes: int = 5 * 1024 * 1024
@@ -215,6 +224,18 @@ class Settings(BaseSettings):
     @property
     def github_configured(self) -> bool:
         return bool(self.github_client_id and self.github_client_secret)
+
+    @property
+    def google_configured(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
+
+    @property
+    def resolved_github_redirect_uri(self) -> str:
+        return (self.github_redirect_uri or (self.frontend_url.rstrip("/") + "/auth/github/callback")).strip()
+
+    @property
+    def resolved_google_redirect_uri(self) -> str:
+        return (self.google_redirect_uri or (self.frontend_url.rstrip("/") + "/auth/google/callback")).strip()
 
     @model_validator(mode="after")
     def _check_storage(self) -> "Settings":

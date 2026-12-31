@@ -14,6 +14,8 @@ import { Pagination } from '@/components/Pagination';
 import { CommentText } from '@/features/comments/Comments';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { PagedPosts } from '@/features/posts/PagedPosts';
+import { GitHubShowcase } from '@/features/profile/GitHubShowcase';
+import { ProfileBanner } from '@/features/profile/ProfileBanner';
 import { BlockedNotice } from '@/features/users/BlockControls';
 import { FollowButton } from '@/features/users/FollowButton';
 import { ProfileMenu } from '@/features/users/ProfileMenu';
@@ -22,7 +24,9 @@ import { usePageParam } from '@/hooks';
 import { useSeo, summarise } from '@/utils/seo';
 import { displayFont } from '@/theme/typography';
 import { formatCount, formatMonthYear, hostnameOf } from '@/utils/format';
+import { postPath } from '@/utils/post';
 import { HOME_PATH, SITE_URL } from '@/site';
+
 function Stat({ value, label, to }) {
   const { language } = usePreferences();
   const content = (
@@ -41,113 +45,171 @@ function Stat({ value, label, to }) {
     <span>{content}</span>
   );
 }
+
 function ProfileHeader({ profile }) {
   const { t } = useTranslation();
   const { language } = usePreferences();
   const base = `/u/${profile.username}`;
+  const hasBanner = Boolean(profile.banner_url || profile.banner_color || profile.banner_preset);
   return (
-    <div className="u-px-16 u-sm-px-24 u-pt-24 u-pb-20">
-      <Stack direction="row" spacing={2} className="u-align-items-flex-start u-justify-content-space-between">
-        <UserAvatar
-          name={profile.display_name}
-          src={profile.avatar_url}
-          size={96}
-          className="u-border-1 u-border-color-border"
-        />
-        <div className="u-pt-8">
-          {profile.is_me ? (
-            <Button
-              component={RouterLink}
-              to="/profile/edit"
-              variant="outlined"
-              color="inherit"
-              startIcon={<Icon name="pencil" />}
-            >
-              {t('profile.editProfile')}
-            </Button>
-          ) : (
-            <Stack direction="row" spacing={1}>
-              {!profile.blocked && (
-                <FollowButton
-                  userId={profile.id}
-                  username={profile.username}
-                  following={profile.is_following}
-                  size="medium"
-                />
-              )}
-              <ProfileMenu profile={profile} />
-            </Stack>
-          )}
-        </div>
-      </Stack>
-
-      <h1 className="ad-h2 u-mt-16 u-line-height-1-3">{profile.display_name.trim() || profile.username}</h1>
-      <Stack direction="row" spacing={1} className="u-align-items-center">
-        <p className="ad-body1" data-color="text.secondary" dir="ltr">
-          @{profile.username}
-        </p>
-        {profile.follows_you && <Chip size="small" label={t('profile.followsYou')} />}
-      </Stack>
-
-      {profile.bio && (
-        <p dir="auto" className="ad-body1 u-mt-12 u-white-space-pre-wrap u-max-width-560">
-          {profile.bio}
-        </p>
-      )}
-
-      <Stack direction="row" className="u-flex-wrap-wrap u-column-gap-20 u-row-gap-4 u-mt-12 u-color-muted">
-        {profile.location && (
-          <Stack direction="row" spacing={0.5} className="u-align-items-center">
-            <Icon name="map-marker" fontSize="small" aria-label={t('profile.location')} />
-            <p className="ad-body2">{profile.location}</p>
-          </Stack>
-        )}
-        {profile.website && (
-          <Stack direction="row" spacing={0.5} className="u-align-items-center">
-            <Icon name="link" fontSize="small" aria-label={t('profile.website')} />
-            <Link href={profile.website} target="_blank" rel="noopener noreferrer nofollow" variant="body2">
-              {hostnameOf(profile.website)}
-            </Link>
-          </Stack>
-        )}
-        <Stack direction="row" spacing={0.5} className="u-align-items-center">
-          <Icon name="calendar" fontSize="small" aria-hidden />
-          <p className="ad-body2">{t('profile.joined', { date: formatMonthYear(profile.created_at, language) })}</p>
+    <>
+      <ProfileBanner
+        bannerUrl={profile.banner_url}
+        bannerColor={profile.banner_color}
+        bannerPreset={profile.banner_preset}
+      />
+      <div className="u-px-16 u-sm-px-24 u-pb-20" style={{ paddingTop: hasBanner ? 16 : 24 }}>
+        <Stack direction="row" spacing={2} className="u-align-items-flex-start u-justify-content-space-between">
+          <div style={{ marginTop: hasBanner ? -56 : 0 }}>
+            <UserAvatar
+              name={profile.display_name}
+              src={profile.avatar_url}
+              size={96}
+              className="u-border-1 u-border-color-border"
+              style={{ borderWidth: hasBanner ? 3 : 1, borderColor: 'var(--ad-paper)' }}
+            />
+          </div>
+          <div className="u-pt-8">
+            {profile.is_me ? (
+              <Button
+                component={RouterLink}
+                to="/profile/edit"
+                variant="outlined"
+                color="inherit"
+                startIcon={<Icon name="pencil" />}
+              >
+                {t('profile.editProfile')}
+              </Button>
+            ) : (
+              <Stack direction="row" spacing={1}>
+                {!profile.blocked && (
+                  <FollowButton
+                    userId={profile.id}
+                    username={profile.username}
+                    following={profile.is_following}
+                    size="medium"
+                  />
+                )}
+                <ProfileMenu profile={profile} />
+              </Stack>
+            )}
+          </div>
         </Stack>
-      </Stack>
 
-      <Stack direction="row" className="u-flex-wrap-wrap u-gap-20 u-mt-16">
-        <Stat
-          value={profile.following_count}
-          label={t('profile.following')}
-          to={profile.follow_lists_visible ? `${base}/following` : undefined}
-        />
-        <Stat
-          value={profile.followers_count}
-          label={t('profile.followers')}
-          to={profile.follow_lists_visible ? `${base}/followers` : undefined}
-        />
-        <Stat value={profile.posts_count} label={t('profile.posts')} />
-      </Stack>
-
-      {profile.interests.length > 0 && (
-        <Stack direction="row" className="u-flex-wrap-wrap u-gap-6 u-mt-16" aria-label={t('profile.interests')}>
-          {profile.interests.map((interest) => (
+        <Stack direction="row" spacing={1} className="u-align-items-center u-flex-wrap-wrap u-mt-16">
+          <h1 className="ad-h2 u-line-height-1-3">{profile.display_name.trim() || profile.username}</h1>
+          {profile.trust_level === 'trusted' && (
+            <Chip size="small" color="success" label={t('arabdev2.trustedContributor')} />
+          )}
+          {profile.availability && (
             <Chip
-              key={interest.id}
-              label={interestName(interest, language)}
               size="small"
               variant="outlined"
-              component={RouterLink}
-              to={`/tags/${interest.slug}`}
-              clickable
+              color="primary"
+              label={t(`arabdev2.availability_${profile.availability}`)}
             />
-          ))}
+          )}
         </Stack>
-      )}
-    </div>
+        <Stack direction="row" spacing={1} className="u-align-items-center">
+          <p className="ad-body1" data-color="text.secondary" dir="ltr">
+            @{profile.username}
+          </p>
+          {profile.follows_you && <Chip size="small" label={t('profile.followsYou')} />}
+        </Stack>
+
+        {profile.bio && (
+          <p dir="auto" className="ad-body1 u-mt-12 u-white-space-pre-wrap u-max-width-560">
+            {profile.bio}
+          </p>
+        )}
+
+        <Stack direction="row" className="u-flex-wrap-wrap u-column-gap-20 u-row-gap-4 u-mt-12 u-color-muted">
+          {profile.location && (
+            <Stack direction="row" spacing={0.5} className="u-align-items-center">
+              <Icon name="map-marker" fontSize="small" aria-label={t('profile.location')} />
+              <p className="ad-body2">{profile.location}</p>
+            </Stack>
+          )}
+          {profile.website && (
+            <Stack direction="row" spacing={0.5} className="u-align-items-center">
+              <Icon name="link" fontSize="small" aria-label={t('profile.website')} />
+              <Link href={profile.website} target="_blank" rel="noopener noreferrer nofollow" variant="body2">
+                {hostnameOf(profile.website)}
+              </Link>
+            </Stack>
+          )}
+          {profile.github_url && (
+            <Stack direction="row" spacing={0.5} className="u-align-items-center">
+              <Icon name="github" fontSize="small" aria-label="GitHub" />
+              <Link href={profile.github_url} target="_blank" rel="noopener noreferrer nofollow" variant="body2" dir="ltr">
+                GitHub
+              </Link>
+            </Stack>
+          )}
+          {profile.linkedin_url && (
+            <Stack direction="row" spacing={0.5} className="u-align-items-center">
+              <Icon name="linkedin-square" fontSize="small" aria-label="LinkedIn" />
+              <Link href={profile.linkedin_url} target="_blank" rel="noopener noreferrer nofollow" variant="body2" dir="ltr">
+                LinkedIn
+              </Link>
+            </Stack>
+          )}
+          {profile.twitter_url && (
+            <Stack direction="row" spacing={0.5} className="u-align-items-center">
+              <Icon name="twitter" fontSize="small" aria-label="X / Twitter" />
+              <Link href={profile.twitter_url} target="_blank" rel="noopener noreferrer nofollow" variant="body2" dir="ltr">
+                Twitter/X
+              </Link>
+            </Stack>
+          )}
+          <Stack direction="row" spacing={0.5} className="u-align-items-center">
+            <Icon name="calendar" fontSize="small" aria-hidden />
+            <p className="ad-body2">{t('profile.joined', { date: formatMonthYear(profile.created_at, language) })}</p>
+          </Stack>
+        </Stack>
+
+        <Stack direction="row" className="u-flex-wrap-wrap u-gap-20 u-mt-16">
+          <Stat
+            value={profile.following_count}
+            label={t('profile.following')}
+            to={profile.follow_lists_visible ? `${base}/following` : undefined}
+          />
+          <Stat
+            value={profile.followers_count}
+            label={t('profile.followers')}
+            to={profile.follow_lists_visible ? `${base}/followers` : undefined}
+          />
+          <Stat value={profile.posts_count} label={t('profile.posts')} />
+        </Stack>
+
+        {profile.skills && profile.skills.length > 0 && (
+          <Stack direction="row" className="u-flex-wrap-wrap u-gap-6 u-mt-16" aria-label={t('arabdev2.skills')}>
+            {profile.skills.map((skill) => (
+              <Chip key={skill} label={skill} size="small" color="primary" variant="outlined" />
+            ))}
+          </Stack>
+        )}
+
+        {profile.interests.length > 0 && (
+          <Stack direction="row" className="u-flex-wrap-wrap u-gap-6 u-mt-12" aria-label={t('profile.interests')}>
+            {profile.interests.map((interest) => (
+              <Chip
+                key={interest.id}
+                label={interestName(interest, language)}
+                size="small"
+                variant="outlined"
+                component={RouterLink}
+                to={`/tags/${interest.slug}`}
+                clickable
+              />
+            ))}
+          </Stack>
+        )}
+      </div>
+    </>
   );
 }
+
 function RepliesTab({ username }) {
   const { t } = useTranslation();
   const [page, setPage] = usePageParam();
@@ -175,7 +237,7 @@ function RepliesTab({ username }) {
           <div className="u-px-16 u-py-14">
             <p data-color="text.secondary" className="ad-caption u-mb-4">
               <RelativeTime iso={reply.created_at} /> ·{' '}
-              <Link component={RouterLink} to={`/posts/${reply.post.id}#comments`} dir="auto">
+              <Link component={RouterLink} to={`${postPath(reply.post)}#comments`} dir="auto">
                 {t('comments.onPost', { title: reply.post.title || reply.post.excerpt })}
               </Link>
             </p>
@@ -188,6 +250,7 @@ function RepliesTab({ username }) {
     </>
   );
 }
+
 function PostsTab({ profile }) {
   const { t } = useTranslation();
   const [page, setPage] = usePageParam();
@@ -216,6 +279,7 @@ function PostsTab({ profile }) {
     />
   );
 }
+
 function SavedTab() {
   const { t } = useTranslation();
   const [page, setPage] = usePageParam();
@@ -239,6 +303,7 @@ function SavedTab() {
     />
   );
 }
+
 export default function ProfilePage() {
   const { t } = useTranslation();
   const username = (useParams().username ?? '').toLowerCase();
@@ -270,7 +335,8 @@ export default function ProfilePage() {
       : null,
   });
   const requested = params.get('tab');
-  const tabs = profile?.is_me ? ['posts', 'replies', 'saved'] : ['posts', 'replies'];
+  const showGithubTab = Boolean(profile?.has_github_showcase || profile?.is_me);
+  const tabs = ['posts', 'replies', ...(showGithubTab ? ['github'] : []), ...(profile?.is_me ? ['saved'] : [])];
   const tab = requested && tabs.includes(requested) ? requested : 'posts';
   if (query.isPending) {
     return (
@@ -308,13 +374,15 @@ export default function ProfilePage() {
         <ProfileTabs
           profile={query.data}
           tab={tab}
+          showGithubTab={showGithubTab}
           onChange={(value) => setParams(value === 'posts' ? {} : { tab: value })}
         />
       )}
     </Surface>
   );
 }
-function ProfileTabs({ profile, tab, onChange }) {
+
+function ProfileTabs({ profile, tab, showGithubTab, onChange }) {
   const { t } = useTranslation();
   return (
     <>
@@ -326,10 +394,12 @@ function ProfileTabs({ profile, tab, onChange }) {
       >
         <Tab value="posts" label={t('profile.posts')} />
         <Tab value="replies" label={t('profile.replies')} />
+        {showGithubTab && <Tab value="github" label="GitHub" />}
         {profile.is_me && <Tab value="saved" label={t('profile.bookmarks')} />}
       </Tabs>
       {tab === 'posts' && <PostsTab profile={profile} />}
       {tab === 'replies' && <RepliesTab username={profile.username} />}
+      {tab === 'github' && <GitHubShowcase username={profile.username} isMe={profile.is_me} />}
       {tab === 'saved' && <SavedTab />}
     </>
   );

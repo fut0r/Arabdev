@@ -8,7 +8,19 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.permissions import is_admin, is_restricted
-from app.models import AcceptedAnswer, Block, Bookmark, Comment, Draft, Media, Notification, Post, Series, User
+from app.models import (
+    AcceptedAnswer,
+    Block,
+    Bookmark,
+    Comment,
+    Draft,
+    GitHubProfile,
+    Media,
+    Notification,
+    Post,
+    Series,
+    User,
+)
 from app.repositories import posts as posts_repo
 from app.repositories import users as users_repo
 from app.schemas.comment import CommentOut, ReplyOut
@@ -16,7 +28,7 @@ from app.schemas.misc import MediaOut
 from app.schemas.notification import NotificationOut
 from app.schemas.post import DraftOut, ImageOut, PostOut, PostRef, TagOut
 from app.schemas.user import InterestOut, MeOut, ProfileOut, SettingsOut, UserCard, UserSummary
-from app.services import block_service, two_factor_service
+from app.services import block_service, trust_service, two_factor_service
 from app.services.media_service import media_url
 from app.utils.html import excerpt, reading_minutes
 from app.utils.search import content_language
@@ -24,6 +36,10 @@ from app.utils.search import content_language
 
 def avatar_url(user: User) -> str | None:
     return media_url(user.profile.avatar) if user.profile else None
+
+
+def banner_url(user: User) -> str | None:
+    return media_url(user.profile.banner) if user.profile and user.profile.banner else None
 
 
 def user_summary(user: User) -> UserSummary:
@@ -57,10 +73,23 @@ def profile_out(db: Session, user: User, viewer: User | None) -> ProfileOut:
     card = user_cards(db, [user], viewer_id)[0]
     settings = users_repo.get_settings(db, user)
     is_me = viewer_id == user.id
+    profile = user.profile
+    gh = db.get(GitHubProfile, user.id)
+    trust = trust_service.assess(db, user)
     return ProfileOut(
         **card.model_dump(),
-        location=user.profile.location if user.profile else None,
-        website=user.profile.website if user.profile else None,
+        location=profile.location if profile else None,
+        website=profile.website if profile else None,
+        github_url=profile.github_url if profile else None,
+        linkedin_url=profile.linkedin_url if profile else None,
+        twitter_url=profile.twitter_url if profile else None,
+        skills=list(profile.skills or []) if profile else [],
+        availability=profile.availability if profile else None,
+        banner_url=banner_url(user),
+        banner_color=profile.banner_color if profile else None,
+        banner_preset=profile.banner_preset if profile else None,
+        trust_level=trust.level,
+        has_github_showcase=bool(gh and (gh.show_on_profile or is_me)),
         created_at=user.created_at,
         following_count=users_repo.following_counts(db, [user.id]).get(user.id, 0),
         posts_count=users_repo.post_counts(db, [user.id]).get(user.id, 0),
@@ -73,6 +102,7 @@ def profile_out(db: Session, user: User, viewer: User | None) -> ProfileOut:
 def me_out(db: Session, user: User) -> MeOut:
     settings = users_repo.get_settings(db, user)
     profile = user.profile
+    trust = trust_service.assess(db, user)
     return MeOut(
         id=user.id,
         username=user.username,
@@ -81,11 +111,21 @@ def me_out(db: Session, user: User) -> MeOut:
         bio=profile.bio if profile else None,
         location=profile.location if profile else None,
         website=profile.website if profile else None,
+        github_url=profile.github_url if profile else None,
+        linkedin_url=profile.linkedin_url if profile else None,
+        twitter_url=profile.twitter_url if profile else None,
+        skills=list(profile.skills or []) if profile else [],
+        availability=profile.availability if profile else None,
+        banner_url=banner_url(user),
+        banner_color=profile.banner_color if profile else None,
+        banner_preset=profile.banner_preset if profile else None,
         avatar_url=avatar_url(user),
         interests=interests_out(user),
         onboarding_completed=user.onboarding_completed,
         email_verified=user.email_verified_at is not None,
+        has_password=bool(user.has_password),
         is_admin=is_admin(user),
+        trust_level=trust.level,
         restricted_until=user.restricted_until if is_restricted(user) else None,
         restriction_reason=user.restriction_reason if is_restricted(user) else None,
         two_factor_enabled=two_factor_service.is_enabled(user),
@@ -156,10 +196,12 @@ def post_outs(
         result.append(
             PostOut(
                 id=post.id,
+                public_id=post.public_id or "",
                 title=post.title,
                 content_html=post.content_html,
                 excerpt=excerpt(post.content_text, 230),
                 kind=post.kind,
+                project_status=post.project_status,
                 language=content_language(post.content_text, post.language),
                 repository_url=post.repository_url,
                 demo_url=post.demo_url,
@@ -194,6 +236,7 @@ def post_outs(
 def post_ref(post: Post) -> PostRef:
     return PostRef(
         id=post.id,
+        public_id=post.public_id or "",
         title=post.title,
         excerpt=excerpt(post.content_text, 120),
         author_username=post.author.username,
@@ -236,6 +279,7 @@ def draft_out(draft: Draft) -> DraftOut:
         title=draft.title,
         content_html=draft.content_html,
         kind=draft.kind,
+        project_status=draft.project_status,
         language=draft.language,
         repository_url=draft.repository_url,
         demo_url=draft.demo_url,

@@ -8,12 +8,14 @@ import { useSeo } from '@/utils/seo';
 import { layout } from '@/theme/tokens';
 import { AccountSection } from '@/features/settings/AccountSection';
 import { AppearanceSection } from '@/features/settings/AppearanceSection';
+import { ConnectedAccountsSection } from '@/features/settings/ConnectedAccountsSection';
 import { NotificationsSection } from '@/features/settings/NotificationsSection';
 import { PrivacySection } from '@/features/settings/PrivacySection';
 import { SecuritySection } from '@/features/settings/SecuritySection';
 const SECTIONS = [
   { key: 'account', icon: <Icon name="id-card-o" /> },
   { key: 'profile', icon: <Icon name="user-o" /> },
+  { key: 'connected-accounts', icon: <Icon name="plug" /> },
   { key: 'security', icon: <Icon name="shield" /> },
   { key: 'appearance', icon: <Icon name="paint-brush" /> },
   { key: 'privacy', icon: <Icon name="lock" /> },
@@ -38,8 +40,14 @@ export default function SettingsPage() {
             >
               {item.icon}
               <span>
-                <strong>{t(`settings.${item.key}`)}</strong>
-                <small>{t(`settings.${item.key}Desc`)}</small>
+                <strong>
+                  {item.key === 'connected-accounts' ? t('arabdev2.connectedAccounts') : t(`settings.${item.key}`)}
+                </strong>
+                <small>
+                  {item.key === 'connected-accounts'
+                    ? t('arabdev2.connectedAccountsShort')
+                    : t(`settings.${item.key}Desc`)}
+                </small>
               </span>
             </RouterLink>
           ))}
@@ -55,7 +63,7 @@ export default function SettingsPage() {
             <Tab
               key={item.key}
               value={item.key}
-              label={t(`settings.${item.key}`)}
+              label={item.key === 'connected-accounts' ? t('arabdev2.connectedAccounts') : t(`settings.${item.key}`)}
               component={RouterLink}
               to={`/settings/${item.key}`}
             />
@@ -66,6 +74,7 @@ export default function SettingsPage() {
       <Surface className="u-p-16 u-sm-p-24">
         {section === 'account' && <AccountSection />}
         {section === 'profile' && <ProfileEditor />}
+        {section === 'connected-accounts' && <ConnectedAccountsSection />}
         {section === 'security' && <SecuritySection />}
         {section === 'appearance' && <AppearanceSection />}
         {section === 'privacy' && <PrivacySection />}

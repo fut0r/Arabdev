@@ -14,6 +14,27 @@ def get(db: Session, post_id: int) -> Post | None:
     return db.get(Post, post_id)
 
 
+def get_by_public_id(db: Session, public_id: str) -> Post | None:
+    return db.scalar(select(Post).where(Post.public_id == public_id))
+
+
+def get_by_ref(db: Session, ref: int | str) -> Post | None:
+    if isinstance(ref, int):
+        return db.get(Post, ref)
+    cleaned = str(ref).strip()
+    if cleaned.isdigit():
+        try:
+            num = int(cleaned)
+        except ValueError:
+            return None
+        if 0 < num <= 2**31 - 1:
+            return db.get(Post, num)
+        return None
+    if 8 <= len(cleaned) <= 16 and cleaned.isalnum():
+        return get_by_public_id(db, cleaned.lower())
+    return None
+
+
 def get_many(db: Session, ids: Iterable[int]) -> dict[int, Post]:
     ids = list(set(ids))
     if not ids:

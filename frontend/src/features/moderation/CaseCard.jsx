@@ -5,6 +5,7 @@ import { Link as RouterLink } from 'react-router';
 import { RelativeTime, UserAvatar } from '@/components/common';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { formatFullDate } from '@/utils/format';
+import { postPath } from '@/utils/post';
 import { DecisionForm } from './DecisionForm';
 export function Person({ user, fallback }) {
   if (!user) {
@@ -107,7 +108,7 @@ export function CaseCard({ item, onDecided }) {
 
       <h2 dir="auto" className="ad-h5 u-font-size-1-0625rem u-font-weight-700">
         {item.post ? (
-          <Link component={RouterLink} to={`/posts/${item.post.id}`} color="inherit" underline="hover">
+          <Link component={RouterLink} to={postPath(item.post)} color="inherit" underline="hover">
             {title || t('post.by', { name: item.post.author.display_name })}
           </Link>
         ) : (
@@ -150,7 +151,7 @@ export function CaseCard({ item, onDecided }) {
       {item.post && (
         <Button
           component={RouterLink}
-          to={`/posts/${item.post.id}`}
+          to={postPath(item.post)}
           target="_blank"
           size="small"
           endIcon={<Icon name="external-link" fontSize="small" />}

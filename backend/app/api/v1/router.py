@@ -9,6 +9,7 @@ from app.api.v1 import (
     discovery,
     drafts,
     github,
+    google,
     internal,
     media,
     moderation,
@@ -56,3 +57,4 @@ def health(db: DbSession) -> dict:
 api_router.include_router(digest.router)
 
 api_router.include_router(github.router)
+api_router.include_router(google.router)

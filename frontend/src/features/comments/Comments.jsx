@@ -116,7 +116,10 @@ function CommentItem({ comment, parent, onReply, onDelete, accepted, onAccept, a
     </Stack>
   );
 }
-export const CommentComposer = forwardRef(function CommentComposer({ postId, replyTo, onCancelReply, onPosted }, ref) {
+export const CommentComposer = forwardRef(function CommentComposer(
+  { postId, returnPath, replyTo, onCancelReply, onPosted },
+  ref,
+) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const notify = useNotify();
@@ -144,7 +147,7 @@ export const CommentComposer = forwardRef(function CommentComposer({ postId, rep
         <p className="ad-body1" data-color="text.secondary">
           {t('comments.signInPrompt')}
         </p>
-        <Button component={RouterLink} to="/login" state={{ from: `/posts/${postId}` }} variant="contained">
+        <Button component={RouterLink} to="/login" state={{ from: returnPath ?? `/posts/${postId}` }} variant="contained">
           {t('common.signIn')}
         </Button>
       </Stack>
@@ -200,7 +203,7 @@ export const CommentComposer = forwardRef(function CommentComposer({ postId, rep
 });
 /** Discussion under a post: composer, then comments oldest-first, 20 per page. */
 export function CommentsSection({ post }) {
-  const { id: postId, comments_count: commentsCount } = post;
+  const { id: postId, public_id: publicId, comments_count: commentsCount } = post;
   const { user } = useAuth();
   const { t } = useTranslation();
   const notify = useNotify();
@@ -214,13 +217,17 @@ export function CommentsSection({ post }) {
     queryFn: () => postsApi.comments(postId, page),
     placeholderData: keepPreviousData,
   });
+  const invalidatePost = () => {
+    void queryClient.invalidateQueries({ queryKey: queryKeys.post(postId) });
+    if (publicId) void queryClient.invalidateQueries({ queryKey: ['post', publicId] });
+  };
   const removal = useMutation({
     mutationFn: (comment) => postsApi.deleteComment(comment.id),
     onSuccess: () => {
       setDeleting(null);
       notify(t('comments.deleted'));
       void queryClient.invalidateQueries({ queryKey: ['comments', postId] });
-      void queryClient.invalidateQueries({ queryKey: queryKeys.post(postId) });
+      invalidatePost();
     },
     onError: (error) => notify(errorMessage(error, t), 'error'),
   });
@@ -233,7 +240,7 @@ export function CommentsSection({ post }) {
     mutationFn: (commentId) =>
       communityApi.acceptAnswer(postId, post.accepted_comment_id === commentId ? null : commentId),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.post(postId) });
+      invalidatePost();
       void queryClient.invalidateQueries({ queryKey: ['browse'] });
     },
     onError: (e) => notify(errorMessage(e, t), 'error'),
@@ -248,6 +255,7 @@ export function CommentsSection({ post }) {
       <CommentComposer
         ref={setComposer}
         postId={postId}
+        returnPath={publicId ? `/posts/${publicId}` : `/posts/${postId}`}
         replyTo={replyTo}
         onCancelReply={() => setReplyTo(null)}
         onPosted={() => void onPosted()}

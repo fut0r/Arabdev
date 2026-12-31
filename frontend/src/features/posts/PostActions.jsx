@@ -6,6 +6,7 @@ import { useNotify } from '@/components/Notifier';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { usePreferences } from '@/features/preferences/PreferencesProvider';
 import { formatCount } from '@/utils/format';
+import { postPath } from '@/utils/post';
 import { useInteraction } from './usePostMutations';
 function Action({ icon, label, count, kind, pressed, onClick, disabled }) {
   const { language } = usePreferences();
@@ -33,16 +34,17 @@ export function PostActions({ post, onComment }) {
   const notify = useNotify();
   const interaction = useInteraction();
   const isOwn = user?.id === post.author.id;
+  const href = postPath(post);
   const requireAuth = (action) => () => {
     if (!user) {
       notify(t('post.signInToInteract'), 'info');
-      navigate('/login', { state: { from: `/posts/${post.id}` } });
+      navigate('/login', { state: { from: href } });
       return;
     }
     action();
   };
   const share = async () => {
-    const url = `${window.location.origin}/posts/${post.id}`;
+    const url = `${window.location.origin}${href}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: post.title ?? 'ArabDev', url });
@@ -60,7 +62,7 @@ export function PostActions({ post, onComment }) {
         icon={<Icon name="comment-o" />}
         label={t('post.comment')}
         count={post.comments_count}
-        onClick={onComment ?? (() => navigate(`/posts/${post.id}#comments`))}
+        onClick={onComment ?? (() => navigate(`${href}#comments`))}
       />
       <Action
         icon={<Icon name="retweet" />}

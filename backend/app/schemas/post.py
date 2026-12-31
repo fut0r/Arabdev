@@ -9,11 +9,13 @@ from app.utils.validators import clean_optional_text, normalize_http_url
 MAX_TAGS = 5
 MAX_CONTENT_HTML = 200_000
 PostKind = Literal["article", "question", "project", "note"]
+ProjectStatus = Literal["in_development", "active", "completed", "archived"]
 ContentLanguage = Literal["auto", "ar", "en", "mul"]
 
 
 class ContentMetadata(BaseModel):
     kind: PostKind = "article"
+    project_status: ProjectStatus | None = None
     language: ContentLanguage = "auto"
     repository_url: str | None = None
     demo_url: str | None = None
@@ -50,6 +52,7 @@ class PostOut(ContentMetadata):
     bookmark_collection_id: int | None = None
     bookmark_note: str | None = None
     id: int
+    public_id: str = ""
     title: str | None
     content_html: str
     link_url: str | None
@@ -75,6 +78,7 @@ class PostOut(ContentMetadata):
 
 class PostRef(BaseModel):
     id: int
+    public_id: str = ""
     title: str | None
     excerpt: str
     author_username: str

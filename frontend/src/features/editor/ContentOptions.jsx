@@ -8,6 +8,7 @@ import { errorMessage } from '@/api/errors';
 import { useNotify } from '@/components/Notifier';
 export const EMPTY_METADATA = {
   kind: 'article',
+  project_status: null,
   language: 'auto',
   repository_url: null,
   demo_url: null,
@@ -15,8 +16,8 @@ export const EMPTY_METADATA = {
   series_order: 1,
 };
 export function metadataOf(value) {
-  const { kind, language, repository_url, demo_url, series_id, series_order } = value;
-  return { kind, language, repository_url, demo_url, series_id, series_order };
+  const { kind, project_status, language, repository_url, demo_url, series_id, series_order } = value;
+  return { kind, project_status: kind === 'project' ? (project_status ?? null) : null, language, repository_url, demo_url, series_id, series_order };
 }
 export function ContentOptions({ value, onChange }) {
   const { t } = useTranslation();
@@ -66,6 +67,20 @@ export function ContentOptions({ value, onChange }) {
       </Stack>
       {value.kind === 'project' && (
         <>
+          <TextField
+            select
+            fullWidth
+            label={t('arabdev2.projectStatus')}
+            value={value.project_status ?? ''}
+            onChange={(e) => patch({ project_status: e.target.value || null })}
+          >
+            <MenuItem value="">{t('arabdev2.projectStatusNone')}</MenuItem>
+            {['in_development', 'active', 'completed', 'archived'].map((status) => (
+              <MenuItem key={status} value={status}>
+                {t(`arabdev2.projectStatus_${status}`)}
+              </MenuItem>
+            ))}
+          </TextField>
           <TextField
             label={t('community.repository')}
             type="url"

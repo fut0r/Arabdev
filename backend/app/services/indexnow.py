@@ -44,7 +44,7 @@ def is_key(name: str) -> bool:
     return bool(KEY_PATTERN.match(name)) and hmac.compare_digest(name, key())
 
 
-def post_paths(post_id: int, author: User, db: Session, tag_slugs: Iterable[str] = ()) -> list[str]:
+def post_paths(post_id: int | str, author: User, db: Session, tag_slugs: Iterable[str] = ()) -> list[str]:
     """The pages that change when a post does: the post, its author's profile, its tags, the homepage.
 
     The profile is left out for accounts that turned off "Show me in search and suggestions",

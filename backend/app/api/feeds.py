@@ -35,7 +35,7 @@ def _site(path: str = "") -> str:
 
 
 def _item(post: Post) -> str:
-    url = _site(f"/posts/{post.id}")
+    url = _site(f"/posts/{post.public_id or post.id}")
     title = post.title or f"{post.author.display_name} on ArabDev"
     categories = "".join(f"<category>{escape(tag.slug)}</category>" for tag in post.tags)
     return (
