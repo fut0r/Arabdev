@@ -1,4 +1,4 @@
-import { Alert, Button, Stack, TextField, Icon } from '@/ui';
+import { Alert, Button, TextField, Icon } from '@/ui';
 
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -27,7 +27,7 @@ function isSafeGitHubStartUrl(raw) {
     return false;
   }
 }
-export function GitHubButton({ link = false }) {
+export function GitHubButton({ link = false, mode = 'login', size, fullWidth, className = '' }) {
   const { t } = useTranslation();
   const { language } = usePreferences();
   const { user } = useAuth();
@@ -38,7 +38,7 @@ export function GitHubButton({ link = false }) {
   const needsPassword = link && user?.has_password !== false;
   const start = useMutation({
     mutationFn: async () =>
-      authApi.githubStart(language, needsPassword ? password : undefined, await check.getToken()),
+      authApi.githubStart(language, needsPassword ? password : undefined, await check.getToken(), link),
     onSettled: () => check.reset(),
     onSuccess: (data) => {
       if (!isSafeGitHubStartUrl(data.url)) {
@@ -49,23 +49,40 @@ export function GitHubButton({ link = false }) {
     },
   });
   if (!config.data?.github_enabled) return null;
+  const labelKey = link
+    ? 'community.linkGitHub'
+    : mode === 'register'
+      ? 'arabdev2.registerGitHub'
+      : 'arabdev2.loginGitHub';
   return (
-    <Stack spacing={2} className="u-my-8">
+    <div className={className}>
       {needsPassword && (
-        <TextField
-          type="password"
-          autoComplete="current-password"
-          label={t('auth.password')}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className="u-mb-12">
+          <TextField
+            type="password"
+            autoComplete="current-password"
+            label={t('auth.password')}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            fullWidth
+          />
+        </div>
       )}
-      <TurnstileWidget handle={check} />
-      {start.isError && <Alert severity="error">{errorMessage(start.error, t)}</Alert>}
-      {startBlocked && <Alert severity="error">{t('errors.generic')}</Alert>}
+      {start.isError && (
+        <Alert severity="error" className="u-mb-12">
+          {errorMessage(start.error, t)}
+        </Alert>
+      )}
+      {startBlocked && (
+        <Alert severity="error" className="u-mb-12">
+          {t('errors.generic')}
+        </Alert>
+      )}
       <Button
         variant="outlined"
         color="inherit"
+        size={size}
+        fullWidth={fullWidth}
         startIcon={<Icon name="github" />}
         loading={start.isPending}
         disabled={needsPassword && !password}
@@ -74,8 +91,9 @@ export function GitHubButton({ link = false }) {
           start.mutate();
         }}
       >
-        {t(link ? 'community.linkGitHub' : 'community.githubLogin')}
+        {t(labelKey)}
       </Button>
-    </Stack>
+      <TurnstileWidget handle={check} />
+    </div>
   );
 }

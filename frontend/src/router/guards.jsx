@@ -31,7 +31,9 @@ function SessionGate() {
   const { status, user } = useAuth();
   const { pathname } = useLocation();
   // OAuth must finish with the new credentials, never race the old refresh.
-  if (pathname === '/auth/github/callback' && status === 'loading') return <SessionNotice />;
+  if ((pathname === '/auth/github/callback' || pathname === '/auth/google/callback') && status === 'loading') {
+    return <SessionNotice />;
+  }
   return (
     <Suspense fallback={<LoadingState minHeight={400} />}>
       <Outlet key={user?.id ?? 'public'} />

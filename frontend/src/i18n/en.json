@@ -1069,6 +1069,11 @@
   },
   "arabdev2": {
     "continueGoogle": "Continue with Google",
+    "loginGoogle": "Sign in with Google",
+    "loginGitHub": "Sign in with GitHub",
+    "registerGoogle": "Create account with Google",
+    "registerGitHub": "Create account with GitHub",
+    "orWithEmail": "or continue with email",
     "linkGoogle": "Link Google account",
     "googleCancelled": "Google sign-in was cancelled or expired.",
     "connectedAccounts": "Connected Accounts",

@@ -1103,6 +1103,11 @@
   },
   "arabdev2": {
     "continueGoogle": "المتابعة باستخدام Google",
+    "loginGoogle": "تسجيل الدخول باستخدام \u2066Google\u2069",
+    "loginGitHub": "تسجيل الدخول باستخدام \u2066GitHub\u2069",
+    "registerGoogle": "إنشاء حساب باستخدام \u2066Google\u2069",
+    "registerGitHub": "إنشاء حساب باستخدام \u2066GitHub\u2069",
+    "orWithEmail": "أو عبر البريد الإلكتروني",
     "linkGoogle": "ربط حساب Google",
     "googleCancelled": "تم إلغاء تسجيل الدخول عبر Google أو انتهت صلاحيته.",
     "connectedAccounts": "الحسابات المرتبطة",

@@ -13,11 +13,11 @@ export interface RegisterPayload {
 }
 
 export const authApi = {
-  githubStart: (language: string, password?: string, token?: string | null) =>
+  githubStart: (language: string, password?: string, token?: string | null, link?: boolean) =>
     api
       .post<{ url: string }>(
         '/auth/github/start',
-        { language, link: password !== undefined, password },
+        { language, link: link ?? password !== undefined, password },
         { headers: turnstileHeaders(token) },
       )
       .then((r) => r.data),

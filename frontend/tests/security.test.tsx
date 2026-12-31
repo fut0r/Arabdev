@@ -80,14 +80,19 @@ it('replaces an expired challenge, surfaces failure and allows a fresh attempt',
 it('uses dedicated tokens for GitHub login and password reset', async () => {
   const requests = [];
   api.defaults.adapter = async (config) => {
-    requests.push([config.url, config.headers['X-Turnstile-Token']]);
+    const body = typeof config.data === 'string' ? JSON.parse(config.data) : config.data;
+    requests.push([config.url, config.headers['X-Turnstile-Token'], body?.link]);
     return { config, status: 200, statusText: 'OK', data: {}, headers: {} };
   };
   await authApi.githubStart('ar', undefined, 'oauth-check');
+  await authApi.githubStart('ar', undefined, 'link-github', true);
+  await authApi.googleStart('ar', null, 'link-google', true);
   await authApi.resetPassword({ token: 'reset-link', password: 'new', password_confirm: 'new' }, 'reset-check');
   expect(requests).toEqual([
-    ['/auth/github/start', 'oauth-check'],
-    ['/auth/reset-password', 'reset-check'],
+    ['/auth/github/start', 'oauth-check', false],
+    ['/auth/github/start', 'link-github', true],
+    ['/auth/google/start', 'link-google', true],
+    ['/auth/reset-password', 'reset-check', undefined],
   ]);
 });
 

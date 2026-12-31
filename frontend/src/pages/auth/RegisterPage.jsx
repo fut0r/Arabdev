@@ -1,6 +1,5 @@
 import { Alert, Button, CircularProgress, Divider, InputAdornment, Link, Stack, TextField, Icon } from '@/ui';
-import { GitHubButton } from '@/features/auth/GitHubButton';
-import { GoogleButton } from '@/features/auth/GoogleButton';
+import { OAuthButtons } from '@/features/auth/OAuthButtons';
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -107,8 +106,7 @@ export default function RegisterPage() {
         {t('register.subtitle')}
       </p>
 
-      <GoogleButton />
-      <GitHubButton />
+      <OAuthButtons mode="register" />
       <form noValidate onSubmit={onSubmit}>
         {/* A trap for bots that fill in every field: hidden from people and screen readers,
             with non-autofill autocomplete so browsers never trigger false positives. */}
