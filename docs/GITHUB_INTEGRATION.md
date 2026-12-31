@@ -4,9 +4,9 @@ GitHub developer showcase integration is decoupled from GitHub sign-in: users ca
 
 ## Permissions & Privacy
 
-- Requests **read-only public profile scope** (`read:user`).
-- Does **not** request private repository access (`repo`), write scopes, or private email access.
-- Access tokens are encrypted at rest on the backend using Fernet (`backend/app/core/crypto.py`) and are never exposed to the browser or stored in `localStorage`.
+- Requests **read-only public profile and email scopes** (`read:user user:email`).
+- Does **not** request private repository access (`repo`) or any write scopes.
+- Access tokens are encrypted at rest on the backend using Fernet (`backend/app/core/crypto.py`) and are never exposed to the browser or stored in `localStorage`. In the GitHub OAuth App settings, keep **Expire user access tokens** unchecked because ArabDev does not rotate GitHub `refresh_token` values.
 - Disconnecting GitHub removes the `user_identities` link and clears the encrypted token.
 
 ## Data Model & Caching

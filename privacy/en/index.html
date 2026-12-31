@@ -44,6 +44,7 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="Sections of the policy">
   <h2 class="nav-heading">On this page</h2>
   <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#release-21-privacy">ArabDev 2.1: OAuth, GitHub &amp; trust</a></li>
     <li><a class="list-group-item nav-link" href="#release-14-privacy">Personalization and bookmarks</a></li>
     <li><a class="list-group-item nav-link" href="#introduction">Introduction and scope</a></li>
     <li><a class="list-group-item nav-link" href="#who-we-are">Who we are</a></li>
@@ -80,7 +81,7 @@
 <article class="panel panel-default surface">
 <header class="panel-heading page-header" id="top">
 <h1 class="page-title">Privacy policy</h1>
-<p class="page-lead">This policy explains how ArabDev 1.5 handles your data and what you can control in your account settings.</p>
+<p class="page-lead">This policy (version 2.1) explains how ArabDev 2.1 handles your data, including optional Google and GitHub sign-in, encrypted GitHub showcase sync, trust tiers, and moderation appeals.</p>
 </header>
 <div class="panel-body prose">
 <section class="summary" aria-labelledby="summary-title">
@@ -94,6 +95,16 @@
 </section>
 
 
+<section class="policy-section" id="release-21-privacy" aria-labelledby="release-21-privacy-title">
+  <h2 id="release-21-privacy-title">ArabDev 2.1: OAuth, GitHub showcase, anti-abuse &amp; privacy controls</h2>
+  <p class="in-short">You can now sign in with Google or GitHub, connect a read-only public GitHub showcase, control profile field visibility, and appeal moderation decisions.</p>
+  <ul>
+    <li><strong>Google Sign-In (OIDC + PKCE):</strong> receives your immutable Google subject ID (<code>sub</code>), name, and email address. Matching emails never merge accounts automatically.</li>
+    <li><strong>GitHub OAuth &amp; public showcase:</strong> requests read-only <code>read:user user:email</code> scopes (no <code>repo</code> or write permissions). An encrypted token is stored on the backend (Fernet) solely to refresh your public profile, selected repositories, and official GraphQL contribution calendar. It is never sent to the browser and is deleted immediately when you disconnect GitHub.</li>
+    <li><strong>Anti-abuse &amp; appeals:</strong> we store temporary Redis sliding-window counters, explainable account trust tiers, spam-scoring signals, hashed-IP security events, and moderation audit logs. Authors may submit appeals for quarantined posts directly in the app.</li>
+    <li><strong>Profile controls &amp; public post URLs:</strong> you control visibility for your location, social links, and GitHub showcase. Posts use random public identifiers (<code>/posts/{public_id}</code>) with <code>301</code> redirects from legacy numeric URLs. Profile banners are re-encoded to WebP with EXIF metadata stripped.</li>
+  </ul>
+</section>
 <section class="policy-section" id="release-14-privacy" aria-labelledby="release-14-privacy-title"><h2 id="release-14-privacy-title">Reading, bookmarks and appearance</h2>
   <p>We use the collection, sort order and note filter you select to list your bookmarks. Collections and notes belong to your account and are part of your data export.</p><h3 id="site-width">Display preferences</h3>
   <p>The browser remembers your site width, font, colours and display size. When you save preferences while signed in, we store them with your account. See <a href="#storage-list">browser storage</a>.</p>
@@ -186,7 +197,8 @@
 
   <h3 id="provide-account">Account details</h3>
   <p>For email registration we ask for a unique public username, an email address, a password and the interface language. We use email for access, verification and account notices. Your email is hidden from other members. We store an Argon2id password hash.</p>
-  <p>If you choose GitHub sign-in or linking, GitHub supplies an account identifier, name and verified email. We use these to create or identify the account. The identity link is kept with your account. A matching email alone does not link two accounts. We do not keep the GitHub access token.</p>
+  <p>If you choose <strong>GitHub</strong> sign-in or linking, GitHub supplies your numeric user ID, username, public profile metadata, and email (read-only <code>read:user user:email</code> scope; no private repositories or write access). We store the identity link in <code>user_identities</code> and keep the GitHub access token Fernet-encrypted on the server solely to sync your optional public GitHub showcase and GraphQL contribution calendar. It is never exposed to the browser and is deleted when you disconnect GitHub. A matching email alone never links two accounts.</p>
+  <p>If you choose <strong>Google</strong> sign-in or linking (OpenID Connect with <code>S256</code> PKCE and <code>nonce</code>), Google supplies your immutable <code>sub</code> identifier, name, and email address (<code>openid email profile</code>). We store the identity link in <code>user_identities</code>. A matching email alone never links two accounts.</p>
 
   <h3 id="provide-profile">Profile details (optional)</h3>
   <p>
@@ -532,7 +544,8 @@
           <td>30 days with <em>Keep me signed in</em>; otherwise until you close the browser (and at most 12 hours)</td>
           <td>Strictly necessary</td>
         </tr>
-        <tr><td><code>arabdev_github</code></td><td>HttpOnly cookie that links a GitHub authorization response to the browser that initiated it.</td><td>Up to 10 minutes. Removed on successful completion.</td><td>Needed for GitHub sign-in or linking</td></tr>
+        <tr><td><code>arabdev_github</code></td><td>HttpOnly cookie that links a GitHub authorization response to the browser that initiated it.</td><td>Up to 10 minutes. Removed on completion.</td><td>Needed for GitHub sign-in or linking</td></tr>
+        <tr><td><code>arabdev_google</code></td><td>HttpOnly cookie carrying CSRF state, PKCE verifier and nonce for Google OpenID Connect sign-in or linking.</td><td>Up to 10 minutes. Removed on completion.</td><td>Needed for Google sign-in or linking</td></tr>
       </tbody>
     </table>
   </div>
@@ -791,7 +804,8 @@
         <tr><td>GitHub</td><td>Hosts the wiki, this policy and the patch notes, which contain no personal information.</td><td>GitHub's network</td></tr>
         <tr><td>Have I Been Pwned</td><td>Checks new passwords using only a five-character hash prefix.</td><td>External API</td></tr>
         <tr><td>IndexNow</td><td>Receives public URLs when configured.</td><td>Participating search engines</td></tr>
-        <tr><td>GitHub OAuth</td><td>Optional authorization for account creation, sign-in or linking.</td><td>GitHub network</td></tr>
+        <tr><td>GitHub OAuth &amp; API</td><td>Optional authorization (<code>read:user user:email</code>) for account creation, sign-in, linking, and public repository/contribution showcase.</td><td>GitHub network</td></tr>
+        <tr><td>Google Identity (OIDC)</td><td>Optional authorization (<code>openid email profile</code>) for account creation, sign-in or linking.</td><td>Google network</td></tr>
       </tbody>
     </table>
   </div>
@@ -916,6 +930,7 @@
     <table class="table table-striped">
       <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Summary</th></tr></thead>
       <tbody>
+        <tr><td>2.1</td><td>31 December 2026</td><td>Documents ArabDev 2.0/2.1: Google Sign-In (OIDC + PKCE + <code>arabdev_google</code> cookie), Fernet-encrypted read-only GitHub tokens (deleted on disconnect), public GitHub showcase caching, profile banners/privacy toggles, random public post IDs, sliding-window Redis rate limits, trust tiers, hashed-IP security events, and moderation appeals.</td></tr>
         <tr><td>1.8</td><td>16 December 2026</td><td>Clarifies local article summaries, draft recovery, human verification and password checks in ArabDev 1.5. Updates support response times and explains Google AdSense, older ad counts and local text inspection.</td></tr>
         <tr><td>1.7</td><td>18 October 2026</td><td>Says that the Turnstile check also runs in the background while you are signed in, and describes the new protections against spam accounts.</td></tr>
         <tr><td>1.6</td><td>18 October 2026</td><td>Says that the addresses of new, edited and deleted posts are sent to search engines through IndexNow.</td></tr>
@@ -1008,9 +1023,9 @@
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">Details</h2>
     <dl class="facts">
-    <div><dt>Published policy</dt><dd>1.8</dd></div>
+    <div><dt>Published policy</dt><dd>2.1</dd></div>
     <div><dt>In effect since</dt><dd>19 Sep 2026</dd></div>
-    <div><dt>Last updated</dt><dd>16 Dec 2026</dd></div>
+    <div><dt>Last updated</dt><dd>31 Dec 2026</dd></div>
     <div><dt>Covers</dt><dd><span dir="ltr">arabdev.site</span></dd></div>
     </dl>
     <div class="panel-body surface-body"><p><a href="#changes">What changed in each version</a></p></div>

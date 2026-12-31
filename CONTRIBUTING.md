@@ -14,7 +14,7 @@ hi@arabdev.site.
   first so we can agree on the approach before you spend the time.
 - **Security problems**: never in a public issue. See [SECURITY.md](SECURITY.md).
 
-Setup takes about five minutes; the [README](README.md#run-it-locally) has the steps.
+Setup takes about five minutes; the [README](README.md#getting-started) has the steps.
 
 ## The rules that matter most
 

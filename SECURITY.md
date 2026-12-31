@@ -13,5 +13,6 @@ We'll confirm we received your report, keep you updated while we fix it, and cre
 
 ## Supported versions
 
-Only the version running at [arabdev.site](https://arabdev.site), built from the `main` branch, gets
-security fixes.
+Only the latest release (**ArabDev 2.1.0**) running at [arabdev.site](https://arabdev.site), built from the `main` branch, receives security fixes.
+
+For details on our layered anti-abuse controls, sliding-window Redis rate limiting, Cloudflare Turnstile server-side verification, OAuth/OIDC security, and moderation audit trail, see [`docs/SECURITY.md`](docs/SECURITY.md) and [`docs/AUTHENTICATION.md`](docs/AUTHENTICATION.md).

@@ -56,9 +56,16 @@ Both `complete` endpoints clear the transient OAuth cookie inside a `finally` bl
 
 ### GitHub OAuth App
 1. Create a **GitHub OAuth App**.
-2. Set Authorization callback URL:
+2. Set Authorization callback URLs (Redirect URIs):
    - Production: `https://arabdev.site/auth/github/callback`
    - Local dev: `http://localhost:5173/auth/github/callback`
-3. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and (optionally) `GITHUB_REDIRECT_URI` in Vercel / local `.env`.
+3. Uncheck **Expire user access tokens** (ArabDev stores only the Fernet-encrypted `access_token` without `refresh_token` rotation).
+4. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and (optionally) `GITHUB_REDIRECT_URI` and `TOKEN_ENCRYPTION_KEY` in Vercel / local `.env`.
 
-> When a provider's env vars are missing, `/auth/config` reports `*_enabled: false`, and the UI cleanly shows "Not configured" in Connected Accounts rather than broken login buttons.
+### Sign-In / Sign-Up UX (`OAuthButtons`)
+- **`/login`** renders full-width `Sign in with Google` and `Sign in with GitHub` buttons (`تسجيل الدخول باستخدام Google / GitHub`) above an `or continue with email` (`أو عبر البريد الإلكتروني`) divider.
+- **`/register`** renders full-width `Create account with Google` and `Create account with GitHub` buttons (`إنشاء حساب باستخدام Google / GitHub`) above the divider.
+- `authApi.githubStart` accepts an explicit `link` boolean so passwordless Google-only users can safely link GitHub from **Settings → Connected Accounts**.
+- `frontend/src/router/guards.jsx` pauses session restoration on both `/auth/github/callback` and `/auth/google/callback` so OAuth completion never races token refresh.
+
+> When a provider's env vars are missing, `/auth/config` reports `*_enabled: false`, and the UI cleanly hides the OAuth section/divider on auth pages and shows "Not configured" in Connected Accounts. On production `arabdev.site`, both `github_enabled` and `google_enabled` are active.

@@ -1,4 +1,4 @@
-# Launching ArabDev 1.4 / إطلاق المجتمع
+# Launching ArabDev 2.1 / إطلاق المجتمع
 
 Start with useful, authentic content. Do not seed fictional members, reactions or testimonials into production.
 ابدأ بمحتوى حقيقي ومفيد؛ لا تضف حسابات وهمية أو تفاعلات أو شهادات مصطنعة إلى الإنتاج.

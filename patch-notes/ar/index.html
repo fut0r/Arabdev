@@ -46,9 +46,11 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="الإصدارات">
   <h2 class="nav-heading">الإصدارات</h2>
   <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#v2-1"><span>ArabDev 2.1</span><span class="count">31 ديسمبر 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v2-0"><span>ArabDev 2.0</span><span class="count">31 ديسمبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-5"><span>ArabDev 1.5</span><span class="count">16 ديسمبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 نوفمبر 2026</span></a></li>
-    <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 أكتوبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-3-2"><span>1.3.2</span><span class="count">18 أكتوبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-3-1"><span>1.3.1</span><span class="count">18 أكتوبر 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-3-0"><span>1.3.0</span><span class="count">17 أكتوبر 2026</span></a></li>
@@ -79,8 +81,94 @@
 <p class="filter-status" data-filter-status role="status" hidden></p>
 <div class="no-results alert alert-info" data-no-results hidden>لا توجد تغييرات تطابق عوامل التصفية. جرّب كلمة أخرى، أو اعرض كل التغييرات.</div>
 
+<article class="panel panel-default release surface" id="v2-1" aria-labelledby="v2-1-title">
+  <header class="panel-heading release-header"><h2 id="v2-1-title">ArabDev 2.1.0</h2><span class="label chip primary">الأحدث</span><time datetime="2026-12-31">31 ديسمبر 2026</time></header>
+  <div class="panel-body prose">
+    <p class="release-summary" data-hide-when-filtered>
+      يُكمل إصدار ArabDev 2.1 ترقية الجيل الثاني بتفعيل تسجيل الدخول وإنشاء الحساب عبر Google وGitHub، والطعون داخل التطبيق، ومركز الأمان ومكافحة الإساءة الكامل، وتثبيت المنشورات، وخيارات خصوصية الملف الشخصي، والمساهمين في المشاريع، وتحسين ترتيب البحث النصي في PostgreSQL، وإصلاحات RTL وOAuth.
+    </p>
+    <section class="area" id="v21-added" aria-labelledby="v21-added-title">
+      <h3 id="v21-added-title">جديد<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>الدخول وإنشاء الحساب عبر Google أو GitHub:</strong> تعرض صفحتا <code>/login</code> و<code>/register</code> أزرارًا كاملة العرض بنصوص واضحة مخصّصة لكل صفحة (<em>تسجيل الدخول باستخدام Google/GitHub</em> و<em>إنشاء حساب باستخدام Google/GitHub</em>) مع فاصل <em>أو عبر البريد الإلكتروني</em>.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>الطعون على قرارات الإشراف:</strong> يستطيع الكاتب تقديم طعن من داخل التطبيق للمنشورات المحجوزة للمراجعة، ويراجع المشرفون الطعون مباشرةً من مركز الأمان ومكافحة الإساءة.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>مركز الأمان ومكافحة الإساءة:</strong> لوحة كاملة تحت <code>/admin/reports?tab=security</code> تعرض ملخص أحداث الأمان لآخر 7 أيام، والحسابات المشبوهة، والنطاقات الخارجية المتكررة، والمنشورات المحجوزة، وطلبات الطعن، وسجل التدقيق.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>تثبيت المنشورات وخصوصية الملف الشخصي:</strong> ثبّت أفضل منشوراتك في أعلى ملفك، وتحكّم في إظهار أو إخفاء الموقع والروابط الاجتماعية وقسم GitHub.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>المساهمون في المشاريع ومستودعات GitHub المثبّتة:</strong> أضف حسابات المشاركين في المشروع، واختر حتى 12 مستودعًا عامًا من GitHub لإبرازها في ملفك الشخصي.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-improved" aria-labelledby="v21-improved-title">
+      <h3 id="v21-improved-title">تحسينات<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تحسين ترتيب نتائج البحث عبر PostgreSQL Full-Text Search للمحتوى العربي والإنجليزي (مع بقاء التوافق الكامل مع SQLite في الاختبارات).</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">توحيد ارتفاع الأزرار (<code>44px</code>) والمسافات في صفحات الدخول والتسجيل، وإزالة الفراغ الناتج عن حاوية Turnstile المخفية.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">تحديث ملفات التوثيق كافة: README، والويكي، وسياسة الخصوصية (الإصدار 2.1)، وملاحظات الإصدار بالعربية والإنجليزية.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-fixed" aria-labelledby="v21-fixed-title">
+      <h3 id="v21-fixed-title">إصلاحات<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text"><strong>ربط GitHub للحسابات بلا كلمة مرور:</strong> صار <code>authApi.githubStart</code> يمرّر معامل <code>link</code> صريحًا حتى تتمكن الحسابات المنشأة عبر Google من ربط GitHub من الإعدادات ← الحسابات المرتبطة.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text"><strong>حراسة مسار عودة Google:</strong> يتوقف استرجاع الجلسة على <code>/auth/google/callback</code> كما في <code>/auth/github/callback</code> لمنع سباق تحديث الرموز.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">إصلاح استعلام المنشورات المثبّتة في <code>backend/app/api/v1/users.py</code>، وإزالة التمرير الأفقي الناتج عن حقل المصيدة في RTL، وتصحيح محاذاة فهرس المقال ووسوم المؤلفين في مركز الأمان.</span></li>
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">إغلاق تنبيهات الاعتماديات في الواجهة عبر <code>npm audit fix</code> (دون أي ثغرات معروفة).</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-dev" aria-labelledby="v21-dev-title">
+      <h3 id="v21-dev-title">للمطوّرين<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">تم تفعيل متغيرات OAuth الإنتاجية في Vercel (<code>GITHUB_CLIENT_*</code> و<code>GOOGLE_CLIENT_*</code> و<code>TOKEN_ENCRYPTION_KEY</code>)، ويعيد <code>/api/v1/auth/config</code> القيمتين <code>github_enabled: true</code> و<code>google_enabled: true</code>.</span></li>
+        <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">هجرتا Alembic (<code>ad20261231</code> و<code>ad20261232</code>) متوافقتان مع السجلات الحالية وجرى التحقق من الترقية والتراجع.</span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
+<article class="panel panel-default release surface" id="v2-0" aria-labelledby="v2-0-title">
+  <header class="panel-heading release-header"><h2 id="v2-0-title">ArabDev 2.0.0</h2><time datetime="2026-12-31">31 ديسمبر 2026</time></header>
+  <div class="panel-body prose">
+    <p class="release-summary" data-hide-when-filtered>
+      قدّم إصدار ArabDev 2.0 نظام حماية متعدد الطبقات ضد الإساءة، وتسجيل الدخول عبر Google (OIDC) وربط GitHub المطوّر، وعرض GitHub العام، وخلفيات الملفات الشخصية والمهارات، وحالات المشاريع، والروابط العشوائية العامة للمنشورات مع الحفاظ على جميع الحسابات والمنشورات الحالية وهوية المنصة.
+    </p>
+    <section class="area" id="v20-security" aria-labelledby="v20-security-title">
+      <h3 id="v20-security-title">الأمان ومكافحة الإساءة<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">حدود استخدام دائمة عبر النافذة المنزلقة في Redis (Lua sorted-set) مع وضع الفشل الآمن في الإنتاج (<code>RATE_LIMIT_FAIL_CLOSED=true</code>) الذي يُعيد <code>503</code> عند تعذر الاتصال بـ Redis بدل التراجع الصامت إلى الذاكرة المحلية.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">مستويات ثقة متعددة الإشارات للحسابات (<code>new</code> و<code>regular</code> و<code>trusted</code>) بأسباب واضحة وإمكانية التجاوز من المشرفين.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">نظام تقييم للروابط ورسائل SEO المزعجة (تطبيع النطاقات، تكرار الروابط، كثافة وسوم UTM والإحالة، منع التنزيلات التنفيذية وعناوين IP المباشرة) وفحص تشابه المحتوى.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">سجل أحداث أمنية بعنوان IP مجزّأ (<code>SecurityEvent</code>)، وسجل تدقيق إداري (<code>ModerationAuditLog</code>)، ورفض محارف انتحال الشارات (مثل <code>U+20DD</code>)، وتشديد تحقق Turnstile.</span></li>
+        <li data-type="security"><span class="tag security">أمان</span><span class="text">لا يُحتسب عدّاد محاولات الدخول الفاشلة إلا عند إدخال كلمة مرور خاطئة، ويُصفَّر عند نجاح الدخول.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-added" aria-labelledby="v20-added-title">
+      <h3 id="v20-added-title">جديد<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>الدخول عبر Google (OIDC + PKCE + nonce):</strong> تحقق خادمي من توقيع RS256 JWKS دون دمج تلقائي للحسابات بناءً على تطابق البريد الإلكتروني وحده.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>الحسابات المرتبطة (<code>/settings/connected-accounts</code>):</strong> إدارة ربط Google وGitHub عبر جدول <code>user_identities</code> مع منع فصل وسيلة الدخول الوحيدة (<code>409</code>).</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>عرض GitHub العام:</strong> تبويب اختياري في الملف الشخصي يعرض الصورة والنبذة والإحصاءات والمستودعات المختارة وتقويم المساهمات الرسمي عبر GraphQL مع تخزين مؤقت في Redis.</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>تخصيص الملف الشخصي وحالة المشروع:</strong> خلفيات مخصصة أو جاهزة أو مرفوعة (WebP)، والمهارات المطبَّعة، والروابط الاجتماعية، وحالة التفرّغ، وحالات المشاريع (<code>in_development</code> و<code>active</code> و<code>completed</code> و<code>archived</code>).</span></li>
+        <li data-type="new"><span class="tag new">جديد</span><span class="text"><strong>معرّفات عامة عشوائية للمنشورات:</strong> روابط من 10 محارف عشوائية (<code>/posts/{public_id}</code>) في الخريطة وRSS وIndexNow مع تحويل دائم <code>301</code> من الروابط الرقمية القديمة.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-fixed" aria-labelledby="v20-fixed-title">
+      <h3 id="v20-fixed-title">إصلاحات وتحسينات<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">إصلاح</span><span class="text">إصلاح اقتصاص الأسماء الطويلة في الشريط الجانبي، وتكرار مَعلم <code>contentinfo</code>، وترتيب BiDi في فهرس المقال، وأسماء خصائص <code>ConfirmDialog</code> في الحسابات المرتبطة ومركز الأمان.</span></li>
+        <li data-type="improved"><span class="tag improved">تحسين</span><span class="text">إضافة حالة فارغة عملية في <code>/projects</code>، وتلميح خفيف عند لصق Markdown في المحرر، وتقوية حقل المصيدة في التسجيل.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-dev" aria-labelledby="v20-dev-title">
+      <h3 id="v20-dev-title">للمطوّرين<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">دعم مفتاح التشفير المستقل <code>TOKEN_ENCRYPTION_KEY</code> في <code>app/core/crypto.py</code> (مع اشتقاق HMAC-SHA256 من <code>SECRET_KEY</code> عند غيابه).</span></li>
+        <li data-type="developer"><span class="tag developer">للمطوّرين</span><span class="text">إضافة حزمة توثيق هندسي شاملة تحت <code>docs/</code> تغطي المراجعة الأمنية، والتنفيذ، والمصادقة، وتكامل GitHub، والهجرات، والمتغيرات، والنشر، وسياسة الإشراف.</span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
 <article class="panel panel-default release surface" id="v1-5" aria-labelledby="unreleased-title">
-  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><span class="label chip primary">الأحدث</span><time datetime="2026-12-16">16 ديسمبر 2026</time></header>
+  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><time datetime="2026-12-16">16 ديسمبر 2026</time></header>
   <div class="panel-body prose">
     <section class="area" id="v15-added" aria-labelledby="v15-added-title">
       <h3 id="v15-added-title">جديد<span class="area-count"></span></h3>

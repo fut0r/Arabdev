@@ -50,6 +50,15 @@ All existing internal integer primary keys, user accounts, posts, comments, rela
 - Fixed `ConfirmDialog` prop names (`pending` / `onClose`) in `ConnectedAccountsSection.jsx` and `SecurityCenter.jsx`.
 - Resolved `npm audit` vulnerabilities in frontend (`axios`, `parse5`, `entities` → 0 vulnerabilities).
 
+### 7. ArabDev 2.1 & OAuth UX Completion
+- **Moderation appeals**: in-app appeal submission for quarantined posts and moderator appeal review queue inside the Admin Security & Abuse Center (`/admin/reports?tab=security`).
+- **Pinned posts & profile privacy**: pin favorite posts to profiles, toggle visibility for location/social links/GitHub showcase, and select pinned GitHub repositories.
+- **Project contributors & PG full-text search**: contributor handles on project posts and PostgreSQL full-text search ranking boost (with SQLite fallback in tests).
+- **OAuth sign-in/sign-up UX (`20709df`)**: reusable `OAuthButtons` component with clear page-specific Arabic/English labels (`Sign in with Google/GitHub` on `/login`, `Create account with Google/GitHub` on `/register`), `44px` buttons, `or continue with email` divider, removal of phantom invisible-Turnstile spacing, explicit `link` flag on `authApi.githubStart` for passwordless Google accounts, and `/auth/google/callback` session-restore guard.
+- **Bug fixes**: fixed `posts_repo.visible()` query in `backend/app/api/v1/users.py`, RTL honeypot horizontal overflow, RTL article TOC alignment, and LTR author/score captions in `SecurityCenter`.
+- **Production OAuth live**: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_REDIRECT_URI`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, and `TOKEN_ENCRYPTION_KEY` configured in Vercel (`github_enabled: true`, `google_enabled: true`).
+
+
 ## Verification Scope
 See the companion docs for exact setup, policy, migration, and deployment instructions:
 - [`ARABDEV_2_0_AUDIT.md`](./ARABDEV_2_0_AUDIT.md)

@@ -50,6 +50,7 @@
     <li><a class="list-group-item nav-link" href="#getting-started">Getting started</a></li>
     <li><a class="list-group-item nav-link" href="#faq">Frequently asked questions</a></li>
     <li><a class="list-group-item nav-link" href="#glossary">Glossary</a></li>
+    <li><a class="list-group-item nav-link" href="#release-21">ArabDev 2.1 guide</a></li>
     <li><a class="list-group-item nav-link" href="#release-15">ArabDev 1.5 guide</a></li>
     <li><a class="list-group-item nav-link" href="#release-141">Sorting and filtering bookmarks (1.4.1)</a></li>
     <li><a class="list-group-item nav-link" href="#release-14">What is new in 1.4</a></li>
@@ -102,10 +103,10 @@
 <article class="panel panel-default wiki-article surface" id="main-page" data-title="Main page">
 <header class="panel-heading page-header">
 <h1 class="page-title">ArabDev Wiki</h1>
-<p class="page-lead">Reading, writing and managing your account in ArabDev 1.5.</p>
+<p class="page-lead">Reading, writing and managing your account in ArabDev 2.1.</p>
 </header>
 <div class="panel-body prose">
-<p>Open the <a href="#release-15">1.5 guide</a> for changes to articles, profiles and sign-in. To find an action, press <kbd>/</kbd> and search for its label. Select a heading in the contents to link directly to those instructions.</p>
+<p>Open the <a href="#release-21">2.1 guide</a> for Google &amp; GitHub sign-in, the public GitHub showcase, profile banners, random post URLs, trust tiers and moderation appeals. To find an action, press <kbd>/</kbd> and search for its label. Select a heading in the contents to link directly to those instructions.</p>
 
 <h2 id="main-page-start">If you're new</h2>
 <ul class="row-list list-group">
@@ -167,7 +168,7 @@
   <li>Enter the new password twice. Complete the <a href="#account-security-bots">security check</a> and submit the form.</li>
   <li>If prompted, enter the six-digit code sent to your inbox. Your account is created when the verification succeeds. The welcome email is separate from the code.</li>
 </ol>
-<p>If <strong>Continue with GitHub</strong> is available, authorize ArabDev and return to the same browser. Already use the same email address here? Sign in first, then choose <strong>Settings → Security → Link GitHub account</strong> and confirm your password. A matching address alone cannot link accounts.</p>
+<p>You can also choose <strong>Sign in with Google / GitHub</strong> on <a href="https://arabdev.site/login">Sign in</a> or <strong>Create account with Google / GitHub</strong> on <a href="https://arabdev.site/register">Create account</a>. Already have an ArabDev account with the same email? Sign in first, then open <strong>Settings → Connected Accounts</strong> to link either provider. Matching email addresses never merge accounts automatically.</p>
 
 <h3 id="getting-started-username-rules">Username rules</h3>
 <ul>
@@ -1552,6 +1553,28 @@
 </dl>
 </div>
 <p class="article-footer">ArabDev 1.5 guide</p>
+</article>
+
+<article class="panel panel-default wiki-article surface" id="release-21" data-title="ArabDev 2.1 guide">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">Main page</a></li><li>Start here</li></ol>
+<h1 class="page-title">ArabDev 2.1 guide</h1>
+<p class="page-lead">Overview of the features, security controls and fixes introduced across ArabDev 2.0 and 2.1.</p>
+</header>
+<div class="panel-body prose">
+  <h2 id="release-21-oauth">Google &amp; GitHub sign-in and Connected Accounts</h2>
+  <p>ArabDev supports email/password, <strong>Google OpenID Connect (PKCE + nonce)</strong>, and <strong>GitHub OAuth (PKCE + state)</strong>. Sign in or create an account from <a href="https://arabdev.site/login">/login</a> and <a href="https://arabdev.site/register">/register</a>. Manage linked providers from <strong>Settings → Connected Accounts</strong>. Disconnecting your only remaining sign-in method is blocked until you set a password or link another provider.</p>
+  <h2 id="release-21-github">Public GitHub showcase</h2>
+  <p>Connecting GitHub requests read-only scopes (<code>read:user user:email</code>) with no private repository or write access. Tokens are Fernet-encrypted on the backend and deleted on disconnect. On your profile's <strong>GitHub</strong> tab, choose up to 12 public repositories to showcase alongside your official GraphQL contribution calendar (cached in Redis).</p>
+  <h2 id="release-21-profiles">Profiles, pins, banners &amp; projects</h2>
+  <p>Customize your profile header with solid colors, ArabDev CSS presets, or an uploaded banner (re-encoded to WebP with metadata stripped). Add skills, social links, availability, pinned posts, and toggle visibility for location, social links, and your GitHub showcase. Project posts support statuses (<code>in_development</code>, <code>active</code>, <code>completed</code>, <code>archived</code>) and contributor handles.</p>
+  <h2 id="release-21-urls">Random public post URLs</h2>
+  <p>Public articles use 10-character random identifiers (<code>/posts/{public_id}</code>) instead of sequential numbers in URLs, canonical tags, sitemaps, RSS feeds, and notifications. Existing numeric links permanently redirect (<code>301</code>) to the new URL.</p>
+  <h2 id="release-21-security">Anti-abuse, trust tiers &amp; appeals</h2>
+  <p>ArabDev enforces permanent sliding-window Redis rate limits (failing closed with <code>503</code> in production if Redis is unavailable), multi-signal account trust tiers (<code>new</code>, <code>regular</code>, <code>trusted</code>), link/SEO spam scoring, and deterministic similarity checks. Quarantined posts are sent to human review inside the audited <strong>Security &amp; Abuse Center</strong> (<code>/admin/reports?tab=security</code>), and authors can submit in-app appeals.</p>
+  <h2 id="release-21-search">Search relevance</h2>
+  <p>Discovery uses PostgreSQL full-text search ranking boosts across posts, people, projects and tags for both Arabic and English content.</p>
+</div>
 </article>
 
 <article class="panel panel-default wiki-article surface" id="release-15" data-title="ArabDev 1.5 guide">

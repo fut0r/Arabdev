@@ -12,7 +12,7 @@
 [![GitHub Actions](https://github.com/fut0r/Arabdev/actions/workflows/ci.yml/badge.svg)](https://github.com/fut0r/Arabdev/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/package-json/v/fut0r/Arabdev?filename=frontend%2Fpackage.json&label=version&color=205747)](https://patch.arabdev.site)
 [![GPL v3](https://img.shields.io/badge/code-GPL_3.0_or_later-205747)](LICENSE)
-[![Local checks](https://img.shields.io/badge/local_checks-Backend_%C2%B7_Frontend_%C2%B7_E2E-205747)](docs/release-1.5.md)
+[![Local checks](https://img.shields.io/badge/checks-Backend_%C2%B7_Frontend_%C2%B7_Security-205747)](docs/ARABDEV_2_0_IMPLEMENTATION.md)
 [![Build targets](https://img.shields.io/badge/targets-Web_%C2%B7_Vercel_%C2%B7_Docker-526259)](README.md#deployment)
 [![Website](https://img.shields.io/badge/website-arabdev.site-205747)](https://arabdev.site)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
@@ -49,56 +49,67 @@ of it is open source, so you can check what it does.
 
 - **Writing.** A TipTap editor with headings, lists, quotes, tables, links, code blocks, three
   fonts, six sizes and five colours that stay readable in dark mode. Drafts, a preview, an attached
-  image and link, and up to five tags per post. Markdown-style shortcuts such as `##` for a heading.
+  image and link, project status (`in_development`, `active`, `completed`, `archived`), contributor
+  handles, and up to five tags per post. Markdown-style shortcuts such as `##` for a heading, and
+  random public post URLs (`/posts/{public_id}`) with `301` redirects from legacy numeric IDs.
 - **Text direction inspector.** [Check pasted text or code](https://arabdev.site/tools/bidi) for invisible
   characters and bidirectional controls. The tool works in browser memory without uploading the input.
 - **Feeds.** _For you_ ranks recent posts by who you follow, the interests you picked, who you
   interact with, how much discussion a post starts and how new it is, and spreads authors out.
   _Following_ and _Latest_ are newest first. Every feed has 20 posts a page and numbered pages, never
   endless scrolling. _Trending_ ranks the week by how fast posts gather reactions.
-- **People.** Profiles with a bio, interests, posts, replies and saved posts; follow lists that can
-  be hidden; suggestions based on interests; mentions with `@username`, with a setting for who may
-  mention you; blocking, which stops all contact both ways.
-- **Discovery.** Search across posts, people and tags, tag pages, popular tags, and RSS feeds for
-  the whole site, every tag and every profile.
+- **People & GitHub showcase.** Profiles with custom or preset banners, bio, skills, social links,
+  availability, privacy toggles, pinned posts, replies and saved posts; an optional read-only public
+  GitHub showcase (up to 12 selected public repositories and GraphQL contribution calendar); follow
+  lists that can be hidden; suggestions based on interests; mentions with `@username`; blocking.
+- **Discovery.** PostgreSQL full-text search ranking across posts, people, projects and tags, tag
+  pages, popular tags, and RSS feeds for the whole site, every tag and every profile.
 - **Notifications** for likes, comments, follows, reposts and mentions, each with its own switch, and
   emails only for things that matter to your account.
-- **Moderation.** Any post can be reported with a reason. Three reports from different people hide
-  it until a moderator decides to keep it, remove it, stop its author publishing for a while, or
-  suspend the account. Everyone involved is emailed, and authors never learn who reported them.
-- **Accounts.** Sign-in with an emailed six-digit code or an authenticator app (with ten one-time
-  recovery codes), a list of signed-in devices that can be signed out one by one, alerts about
-  account changes, a download of everything your account holds, and deletion that removes it.
+- **Moderation & appeals.** Any post can be reported with a reason. Three reports from different
+  verified accounts hide it until a moderator reviews it in the audited **Security & Abuse Center**
+  (`/admin/reports?tab=security`). Authors can submit in-app appeals for quarantined posts, everyone
+  involved is emailed, and authors never learn who reported them.
+- **Accounts & OAuth.** Sign in or create an account with **email/password**, **Google (OIDC + PKCE)**,
+  or **GitHub OAuth**; link or unlink providers in **Settings → Connected Accounts** (with last-method
+  lockout protection and no silent email merging). Includes emailed six-digit codes or authenticator
+  app 2FA (with ten one-time recovery codes), active device management, security alerts, full data
+  export, and account deletion.
 - **Arabic and English**, switchable at any time, with correct Arabic plural forms and a fully
   mirrored layout. Light, dark and system themes, and a reduced-motion setting.
 - **Readable everywhere.** Public pages arrive with their title and text already in the HTML, so
   search engines, link previews and readers without JavaScript see the real page.
-- **Documentation**: a 25-article wiki, a privacy policy in 28 sections and patch notes for every
-  release, all in Arabic and English, in plain HTML that GitHub Pages can serve.
+- **Documentation**: a 30-article wiki, a privacy policy (v2.1) in 29 sections and patch notes for
+  every release up to 2.1.0, all in Arabic and English, in plain HTML served via GitHub Pages.
 
 ## Security and privacy
 
 - **Passwords** are hashed with Argon2id. A local blocklist rejects common choices. The server then sends
   only the first five hexadecimal characters of a SHA-1 hash to Have I Been Pwned and compares
   the remaining characters locally. An unavailable check returns 503 so the visitor can retry.
-- **Sessions.** The access token lives only in memory for 15 minutes. The refresh token sits in an
+- **Sessions & OAuth.** The access token lives only in memory for 15 minutes. The refresh token sits in an
   `httpOnly` cookie scoped to `/api/v1/auth`, is stored hashed and rotates on every use, so a
-  replayed one ends the whole session. Changing the password signs every other device out.
-- **Bots.** Cloudflare Turnstile checks sign-up, sign-in, password resets, account changes,
-  publishing and commenting. Profile and post edits, follows, uploads, drafts, account exports
-  and moderation use a separate human pass bound to the account and browser session for up to
+  replayed one ends the whole session. Changing the password signs every other device out. Google
+  sign-in uses Authorization Code + `S256` PKCE + `nonce` + RS256 JWKS verification; GitHub OAuth uses
+  `state` + PKCE and Fernet-encrypted read-only tokens (`read:user user:email`) stored only on the
+  backend. Matching emails never auto-merge accounts.
+- **Bots.** Cloudflare Turnstile checks sign-up, sign-in, OAuth start, password resets, account
+  changes, publishing and commenting. Profile and post edits, follows, uploads, drafts, account
+  exports and moderation use a separate human pass bound to the account and browser session for up to
   30 minutes. Production requires both Turnstile keys and restricts challenges to the frontend
   hostname or the exact names in `TURNSTILE_HOSTNAMES`. Protected actions fail closed.
-- **Spam.** During its first day an account can publish 5 posts and 20 comments an hour, with at most
-  2 links each and none straight to a program download or a bare IP address. The same post twice in
-  a day is refused, and so are throwaway inboxes (`services/spam_guard.py`).
+- **Spam & trust tiers.** Permanent sliding-window Redis rate limits apply per account trust tier
+  (`new`, `regular`, `trusted`), failing closed (`503`) in production if Redis is unavailable
+  (`RATE_LIMIT_FAIL_CLOSED=true`). A multi-signal spam guard checks normalized URLs/domains,
+  affiliate/UTM density, risky downloads or bare IPs, repeated external domains, disposable email
+  inboxes, honeypot fields, and deterministic content similarity.
 - **Content.** Every post is cleaned on the server with nh3 against an allow-list that mirrors the
-  toolbar, and again in the browser with DOMPurify. Uploaded images are checked, size-limited and
-  re-encoded to WebP, which also strips location data and anything hidden in the file.
+  toolbar, and again in the browser with DOMPurify. Uploaded images and banners are checked,
+  size-limited and re-encoded to WebP, which also strips location data and anything hidden in the file.
 - **Database.** Every query goes through SQLAlchemy with bound parameters, and search patterns are
   escaped. Tests send SQL injection attempts to search, sign-in, profiles and feeds.
 - **Limits and headers.** Sensitive actions are rate limited per network address and per account,
-  with counters shared through Redis and local limits if Redis is unavailable. Pages are sent with HSTS, frame and content-type protection
+  with counters shared through Redis. Pages are sent with HSTS, frame and content-type protection
   and a permissions policy; API answers and images with a policy that lets them run nothing.
 - **Ads.** The website uses Google AdSense only. [Placement rules](frontend/src/features/ads/placements.jsx)
   limit ad requests to selected public lists and articles. Empty slots close without a fallback.
@@ -180,7 +191,13 @@ all of them.
 | `MAIL_FROM`                                                | `ArabDev <noreply@arabdev.site>` | Sender of every email                                                                 |
 | `EMAIL_CODES_ENABLED`                                      | on in production                 | SMTP is required for email challenges. Set `false` for local testing only.                     |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`               | unset                            | Both keys are required for protected production operations.                      |
-| `PWNED_PASSWORDS_ENABLED`                                  | `true`                           | Leaked-password checks are mandatory in production.                                                             |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`                 | unset                            | Optional GitHub OAuth sign-in & read-only public GitHub showcase (`read:user user:email`) |
+| `GITHUB_REDIRECT_URI`                                      | `<FRONTEND_URL>/auth/github/callback` | Authorized GitHub OAuth redirect URI                                             |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                 | unset                            | Optional Google OpenID Connect sign-in & linking (`openid email profile`)        |
+| `GOOGLE_REDIRECT_URI`                                      | `<FRONTEND_URL>/auth/google/callback` | Authorized Google OAuth redirect URI                                             |
+| `TOKEN_ENCRYPTION_KEY`                                     | derived from `SECRET_KEY`        | Dedicated Fernet key for encrypting stored OAuth provider tokens                 |
+| `RATE_LIMIT_FAIL_CLOSED`                                   | `true`                           | In production, return `503` if Redis is down instead of using in-process memory  |
+| `PWNED_PASSWORDS_ENABLED`                                  | `true`                           | Leaked-password checks are mandatory in production.                              |
 | `INDEXNOW_ENABLED`                                         | on in production                 | Announce new, edited and deleted posts to the IndexNow engines                        |
 | `ADMIN_USERNAMES`                                          | unset                            | Comma-separated moderators, besides accounts with the admin flag                      |
 | `MODERATION_EMAIL`                                         | the support address              | Where new reports are emailed                                                         |
@@ -255,7 +272,7 @@ Tajawal, Alexandria and Anton carry the body text, headings and wordmark. Reader
 colour scheme, accent, font, density and widths. The feed uses three columns on wide screens and
 bottom navigation on phones. Icons come from Font Awesome 4.7 and Glyphicons.
 The standalone documentation sites load their own Bootstrap 3.4.1 styles, collapse plugin and jQuery
-from local files. See [the migration report](FRONTEND-MIGRATION.md) for verification and rollback.
+from local files. See [the ArabDev 2.0/2.1 implementation guide](docs/ARABDEV_2_0_IMPLEMENTATION.md) for verification and architecture notes.
 
 ## Credits
 
@@ -292,11 +309,19 @@ Designed by Malek Ahmed - <https://github.com/GHOSTY-00>
 Secured by Sobihi - <https://github.com/Masrofii>
 
 
-## ArabDev 2.0
+## ArabDev 2.1.0
+
+[Patch notes](https://patch.arabdev.site) · [Wiki](https://wiki.arabdev.site) · [Privacy policy (v2.1)](https://privacy.arabdev.site) · [Implementation guide](docs/ARABDEV_2_0_IMPLEMENTATION.md)
+
+ArabDev 2.1.0 completes the upgrade with full-width **Sign in with Google / GitHub** on `/login` and **Create account with Google / GitHub** on `/register` (with an `or continue with email` divider and live production OAuth enabled), explicit `link` flag support for passwordless Google accounts linking GitHub, `/auth/google/callback` session-restore guarding, in-app moderation appeals, the full **Admin Security & Abuse Center** (`/admin/reports?tab=security`), pinned posts on profiles, profile privacy toggles, project contributors, PostgreSQL full-text search ranking, GitHub pinned repository selection, RTL/BiDi layout fixes, and zero `npm audit` vulnerabilities.
+
+أكمل إصدار **ArabDev 2.1.0** الترقية بإضافة أزرار واضحة لتسجيل الدخول وإنشاء الحساب عبر **Google** و**GitHub** في صفحتي الدخول والتسجيل، وإصلاح ربط GitHub للحسابات بلا كلمة مرور وحراسة مسار عودة Google، وإتاحة الطعون داخل التطبيق، ومركز الأمان ومكافحة الإساءة، وتثبيت المنشورات، وخيارات خصوصية الملف الشخصي، والمساهمين في المشاريع، وتحسين البحث النصي في PostgreSQL.
+
+## ArabDev 2.0.0
 
 [Audit](docs/ARABDEV_2_0_AUDIT.md) · [Implementation](docs/ARABDEV_2_0_IMPLEMENTATION.md) · [Security](docs/SECURITY.md) · [Authentication](docs/AUTHENTICATION.md) · [GitHub Integration](docs/GITHUB_INTEGRATION.md) · [Migrations](docs/DATABASE_MIGRATIONS.md) · [Environment Variables](docs/ENVIRONMENT_VARIABLES.md) · [Deployment](docs/DEPLOYMENT.md) · [Moderation Policy](docs/MODERATION_POLICY.md) · [Competitor Research](docs/COMPETITOR_RESEARCH.md)
 
-ArabDev 2.0 adds sliding-window Redis rate limiting (fail-closed in production), multi-signal account trust tiers, link/SEO spam scoring, an audited Admin Security & Abuse Center with in-app moderation appeals, Google OIDC + PKCE and upgraded GitHub OAuth account linking, a read-only public GitHub showcase (pinned repos + GraphQL contribution calendar), profile banners/skills/privacy controls/pinned posts, project status & contributors, PostgreSQL full-text search ranking boost, and random public post URLs (`/posts/{public_id}`) with 301 redirects from legacy numeric IDs.
+ArabDev 2.0.0 introduced sliding-window Redis rate limiting (fail-closed in production), multi-signal account trust tiers, link/SEO spam scoring, Google OIDC + PKCE and upgraded GitHub OAuth account linking (`user_identities`), a read-only public GitHub showcase (repos + GraphQL contribution calendar with Fernet-encrypted backend tokens), profile banners and skills, project statuses, and random public post URLs (`/posts/{public_id}`) with `301` redirects from legacy numeric IDs.
 
 ## ArabDev 1.5
 
@@ -318,8 +343,8 @@ The homepage, navigation and feed use a wide layout by default. Choose standard,
 
 ### Features introduced in 1.4
 
-Personal appearance (colors, fonts, size, backgrounds and reading width), explicit discovery filters, developers and projects, question answers, series, followed topics, private reading collections, autosave/recovery, and accessible article tools. Optional GitHub sign-in, weekly digests and S3 media remain disabled until configured.
+Personal appearance (colors, fonts, size, backgrounds and reading width), explicit discovery filters, developers and projects, question answers, series, followed topics, private reading collections, autosave/recovery, and accessible article tools.
 
-تخصيص الألوان والخطوط والخلفيات، استكشاف أوضح، دليل المطورين والمشاريع، الأسئلة المحلولة والسلاسل، متابعة الوسوم، مجموعات قراءة خاصة، حفظ تلقائي واستعادة الكتابة وأدوات قراءة محسنة. تكاملات GitHub والنشرة والتخزين الخارجي تحتاج إعدادًا منفصلًا.
+تخصيص الألوان والخطوط والخلفيات، استكشاف أوضح، دليل المطورين والمشاريع، الأسئلة المحلولة والسلاسل، متابعة الوسوم، مجموعات قراءة خاصة، حفظ تلقائي واستعادة الكتابة وأدوات قراءة محسنة.
 
-See [deployment and optional services](DEPLOYMENT-1.4.md), [release verification](RELEASE-1.4.md), and the [community launch plan](COMMUNITY-LAUNCH.md).
+See the [patch notes](https://patch.arabdev.site) and the [community launch plan](COMMUNITY-LAUNCH.md).

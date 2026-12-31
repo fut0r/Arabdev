@@ -50,6 +50,7 @@
     <li><a class="list-group-item nav-link" href="#getting-started">البداية</a></li>
     <li><a class="list-group-item nav-link" href="#faq">الأسئلة الشائعة</a></li>
     <li><a class="list-group-item nav-link" href="#glossary">مسرد المصطلحات</a></li>
+    <li><a class="list-group-item nav-link" href="#release-21">دليل ArabDev 2.1</a></li>
     <li><a class="list-group-item nav-link" href="#release-15">دليل ArabDev 1.5</a></li>
     <li><a class="list-group-item nav-link" href="#release-141">ترتيب المحفوظات وتصفيتها (1.4.1)</a></li>
     <li><a class="list-group-item nav-link" href="#release-14">ما الجديد في 1.4</a></li>
@@ -102,10 +103,10 @@
 <article class="panel panel-default wiki-article surface" id="main-page" data-title="الصفحة الرئيسية">
 <header class="panel-heading page-header">
 <h1 class="page-title">ويكي ArabDev</h1>
-<p class="page-lead">دليل القراءة والنشر وإدارة الحساب في ArabDev 1.5.</p>
+<p class="page-lead">دليل القراءة والنشر وإدارة الحساب في ArabDev 2.1.</p>
 </header>
 <div class="panel-body prose">
-<p>راجع <a href="#release-15">دليل 1.5</a> لمعرفة ما تغيّر في المقالات والملفات الشخصية وتسجيل الدخول. للعثور على إجراء، اضغط <kbd>/</kbd> وابحث عن اسم الزر. اختر عنوانًا من الفهرس لمشاركة رابط التعليمات مباشرة.</p>
+<p>راجع <a href="#release-21">دليل 2.1</a> لمعرفة تفاصيل الدخول عبر Google وGitHub، وعرض GitHub العام، وخلفيات الملفات الشخصية، والروابط العشوائية للمنشورات، ومستويات الثقة، والطعون. للعثور على إجراء، اضغط <kbd>/</kbd> وابحث عن اسم الزر. اختر عنوانًا من الفهرس لمشاركة رابط التعليمات مباشرة.</p>
 
 <h2 id="main-page-start">إن كنت جديدًا</h2>
 <ul class="row-list list-group">
@@ -167,7 +168,7 @@
   <li>اكتب كلمة المرور مرتين، وأكمل <a href="#account-security-bots">التحقق البشري</a> واضغط «إنشاء الحساب».</li>
   <li>إن طُلب منك التأكيد، أدخل الرمز المكوّن من ستة أرقام المرسل إلى بريدك. يُنشأ حسابك عند نجاح التحقق. رسالة الترحيب منفصلة عن رسالة الرمز.</li>
 </ol>
-<p>إذا ظهر خيار «الدخول باستخدام GitHub»، وافق على التفويض وعد إلى المتصفح نفسه. إن كان لديك حساب هنا بالبريد نفسه، سجّل الدخول إليه أولًا ثم اختر «الإعدادات ← الأمان ← ربط حساب GitHub» وأكّد كلمة مرورك. تطابق البريد وحده لا يربط الحسابين.</p>
+<p>يمكنك أيضًا اختيار <strong>تسجيل الدخول باستخدام Google أو GitHub</strong> من <a href="https://arabdev.site/login">صفحة الدخول</a> أو <strong>إنشاء حساب باستخدام Google أو GitHub</strong> من <a href="https://arabdev.site/register">صفحة التسجيل</a>. إن كان لديك حساب بالبريد نفسه، سجّل الدخول أولًا ثم اربط المزوّد من <strong>الإعدادات ← الحسابات المرتبطة</strong>. لا تُدمج الحسابات تلقائيًا بسبب تطابق البريد وحده.</p>
 
 <h3 id="getting-started-username-rules">قواعد اسم المستخدم</h3>
 <ul>
@@ -1552,6 +1553,28 @@
 </dl>
 </div>
 <p class="article-footer">دليل ArabDev 1.5</p>
+</article>
+
+<article class="panel panel-default wiki-article surface" id="release-21" data-title="دليل ArabDev 2.1">
+<header class="panel-heading page-header">
+<ol class="breadcrumb"><li><a href="#main-page">الصفحة الرئيسية</a></li><li>ابدأ من هنا</li></ol>
+<h1 class="page-title">دليل ArabDev 2.1</h1>
+<p class="page-lead">نظرة شاملة على الميزات وضوابط الأمان والإصلاحات في ArabDev 2.0 و2.1.</p>
+</header>
+<div class="panel-body prose">
+  <h2 id="release-21-oauth">الدخول عبر Google وGitHub والحسابات المرتبطة</h2>
+  <p>يدعم عرب ديف الدخول بالبريد وكلمة المرور، و<strong>Google (OpenID Connect مع PKCE وnonce)</strong>، و<strong>GitHub OAuth (مع PKCE وstate)</strong>. يمكنك الدخول من <a href="https://arabdev.site/login">/login</a> أو إنشاء حساب من <a href="https://arabdev.site/register">/register</a>، وإدارة الربط من <strong>الإعدادات ← الحسابات المرتبطة</strong>. يمنع النظام فصل وسيلة الدخول الوحيدة قبل تعيين كلمة مرور أو ربط مزوّد آخر.</p>
+  <h2 id="release-21-github">عرض GitHub العام</h2>
+  <p>يطلب ربط GitHub صلاحيات قراءة فقط (<code>read:user user:email</code>) دون وصول للمستودعات الخاصة أو صلاحيات الكتابة. يُحفظ الرمز مشفّرًا بـ Fernet على الخادم ويُحذف عند الفصل. من تبويب <strong>GitHub</strong> في ملفك يمكنك اختيار حتى 12 مستودعًا عامًا وعرض تقويم المساهمات الرسمي عبر GraphQL مع تخزين مؤقت في Redis.</p>
+  <h2 id="release-21-profiles">الملفات الشخصية والتثبيت والخلفيات والمشاريع</h2>
+  <p>خصّص خلفية ملفك الشخصي بلون ثابت أو خلفية جاهزة أو صورة مرفوعة (تُعاد معالجتها إلى WebP دون بيانات وصفية). أضف مهاراتك وروابطك الاجتماعية وحالة التفرّغ، وثبّت منشوراتك المفضلة، وتحكّم في إظهار الموقع والروابط وقسم GitHub. تدعم المشاريع حالات (<code>in_development</code> و<code>active</code> و<code>completed</code> و<code>archived</code>) وحسابات المساهمين.</p>
+  <h2 id="release-21-urls">الروابط العشوائية العامة للمنشورات</h2>
+  <p>تستخدم المقالات العامة معرّفات عشوائية من 10 محارف (<code>/posts/{public_id}</code>) بدل الأرقام المتسلسلة في الروابط وخريطة الموقع وRSS والإشعارات، مع تحويل دائم (<code>301</code>) من الروابط الرقمية القديمة.</p>
+  <h2 id="release-21-security">مكافحة الإساءة ومستويات الثقة والطعون</h2>
+  <p>يطبّق عرب ديف حدود Redis المنزلقة الدائمة (بوضع الفشل الآمن <code>503</code> في الإنتاج عند تعطل Redis)، ومستويات ثقة متعددة الإشارات (<code>new</code> و<code>regular</code> و<code>trusted</code>)، وتقييم الروابط ومكافحة تشابه المحتوى. تُرسل المنشورات المشبوهة للمراجعة البشرية داخل <strong>مركز الأمان ومكافحة الإساءة</strong> (<code>/admin/reports?tab=security</code>) مع إتاحة الطعون للكتّاب من داخل التطبيق.</p>
+  <h2 id="release-21-search">تحسين البحث</h2>
+  <p>يعتمد الاستكشاف على ترتيب البحث النصي في PostgreSQL للمحتوى العربي والإنجليزي عبر المنشورات والأشخاص والمشاريع والوسوم.</p>
+</div>
 </article>
 
 <article class="panel panel-default wiki-article surface" id="release-15" data-title="دليل ArabDev 1.5">

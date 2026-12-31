@@ -46,6 +46,8 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="Releases">
   <h2 class="nav-heading">Releases</h2>
   <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#v2-1"><span>ArabDev 2.1</span><span class="count">31 December 2026</span></a></li>
+    <li><a class="list-group-item nav-link" href="#v2-0"><span>ArabDev 2.0</span><span class="count">31 December 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-5"><span>ArabDev 1.5</span><span class="count">16 December 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-1"><span>1.4.1</span><span class="count">23 November 2026</span></a></li>
     <li><a class="list-group-item nav-link" href="#v1-4-0"><span>1.4.0</span><span class="count">28 October 2026</span></a></li>
@@ -79,8 +81,94 @@
 <p class="filter-status" data-filter-status role="status" hidden></p>
 <div class="no-results alert alert-info" data-no-results hidden>No changes match your filters. Try another word, or show all changes.</div>
 
+<article class="panel panel-default release surface" id="v2-1" aria-labelledby="v2-1-title">
+  <header class="panel-heading release-header"><h2 id="v2-1-title">ArabDev 2.1.0</h2><span class="label chip primary">Latest</span><time datetime="2026-12-31">31 December 2026</time></header>
+  <div class="panel-body prose">
+    <p class="release-summary" data-hide-when-filtered>
+      ArabDev 2.1 completes the 2.0 upgrade with live Google and GitHub sign-in and account creation, in-app moderation appeals, the full Security &amp; Abuse Center, pinned posts, profile privacy controls, project contributors, PostgreSQL full-text search ranking, and RTL/OAuth bug fixes.
+    </p>
+    <section class="area" id="v21-added" aria-labelledby="v21-added-title">
+      <h3 id="v21-added-title">Added<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Sign in &amp; Create account with Google or GitHub:</strong> both <code>/login</code> and <code>/register</code> now offer full-width provider buttons with clear page-specific labels (<em>Sign in with Google/GitHub</em> vs <em>Create account with Google/GitHub</em>) separated from the email form by an <em>or continue with email</em> divider.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Moderation appeals:</strong> authors can submit an in-app appeal for quarantined posts, and moderators review pending appeals directly inside the Admin Security &amp; Abuse Center.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Admin Security &amp; Abuse Center:</strong> full moderation dashboard under <code>/admin/reports?tab=security</code> with 7-day security event summaries, suspicious accounts, repeated external domains, quarantined posts, appeals queue, and audited actions.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Pinned posts &amp; profile privacy toggles:</strong> pin favorite posts to your profile and control visibility of your location, social links, and public GitHub showcase.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Project contributors &amp; pinned GitHub repos:</strong> list collaborator handles on project posts and choose up to 12 public GitHub repositories to showcase on your profile.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-improved" aria-labelledby="v21-improved-title">
+      <h3 id="v21-improved-title">Improved<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">PostgreSQL full-text search ranking boosts relevance for Arabic and English posts (with seamless SQLite fallback for local testing).</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Consistent <code>44px</code> button heights and even spacing on authentication pages, removing the blank gap left by invisible Turnstile containers.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Documentation updated across the README, Wiki, Privacy Policy (v2.1), and Patch notes in both Arabic and English.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-fixed" aria-labelledby="v21-fixed-title">
+      <h3 id="v21-fixed-title">Fixed<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text"><strong>Passwordless GitHub linking:</strong> <code>authApi.githubStart</code> now passes an explicit <code>link</code> flag so Google-only accounts without a password can link GitHub cleanly from Settings → Connected Accounts.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text"><strong>Google callback session guard:</strong> <code>/auth/google/callback</code> now pauses session restoration alongside <code>/auth/github/callback</code> so OAuth completion never races token refresh.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Fixed pinned-post visibility lookup in <code>backend/app/api/v1/users.py</code>, RTL horizontal overflow from hidden honeypot fields, RTL article table-of-contents alignment, and LTR author/score captions in the Security Center.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Resolved frontend dependency advisories via <code>npm audit fix</code> (0 known vulnerabilities).</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v21-dev" aria-labelledby="v21-dev-title">
+      <h3 id="v21-dev-title">For developers<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="developer"><span class="tag developer">Developer</span><span class="text">Live production OAuth credentials (<code>GITHUB_CLIENT_*</code>, <code>GOOGLE_CLIENT_*</code>, and <code>TOKEN_ENCRYPTION_KEY</code>) are active on Vercel (<code>/api/v1/auth/config</code> reports <code>github_enabled: true</code> and <code>google_enabled: true</code>).</span></li>
+        <li data-type="developer"><span class="tag developer">Developer</span><span class="text">Alembic migrations <code>ad20261231</code> and <code>ad20261232</code> remain backward-compatible and verified across upgrade/downgrade paths.</span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
+<article class="panel panel-default release surface" id="v2-0" aria-labelledby="v2-0-title">
+  <header class="panel-heading release-header"><h2 id="v2-0-title">ArabDev 2.0.0</h2><time datetime="2026-12-31">31 December 2026</time></header>
+  <div class="panel-body prose">
+    <p class="release-summary" data-hide-when-filtered>
+      ArabDev 2.0 introduced layered anti-abuse security, Google OIDC and upgraded GitHub OAuth account linking, a read-only public GitHub developer showcase, customizable profile banners and skills, project statuses, and random public post URLs while keeping every existing account, post, and design asset intact.
+    </p>
+    <section class="area" id="v20-security" aria-labelledby="v20-security-title">
+      <h3 id="v20-security-title">Security &amp; Anti-Abuse<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Atomic sliding-window Redis rate limiting (Lua sorted-set script) with fail-closed production mode (<code>RATE_LIMIT_FAIL_CLOSED=true</code>) returning HTTP <code>503</code> instead of silently degrading to in-process memory.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Multi-signal account trust tiers (<code>new</code>, <code>regular</code>, <code>trusted</code>) with transparent reasons, admin overrides, and per-tier publishing limits.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Link and SEO spam scoring (normalized domains, repeated external links, affiliate/UTM density, executable/IP blocking) and deterministic content similarity checks.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Hashed-IP <code>SecurityEvent</code> timeline, <code>ModerationAuditLog</code>, Unicode badge-spoofing rejection (e.g. <code>U+20DD</code>), and tightened Turnstile hostname/action/replay verification.</span></li>
+        <li data-type="security"><span class="tag security">Security</span><span class="text">Failed-login counters now consume only on invalid password attempts and reset on successful sign-in.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-added" aria-labelledby="v20-added-title">
+      <h3 id="v20-added-title">Added<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Google Sign-In (OIDC + PKCE + nonce):</strong> server-verified RS256 JWKS ID token validation with no silent email-based account merging.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Connected Accounts (<code>/settings/connected-accounts</code>):</strong> manage Google and GitHub links stored in <code>user_identities</code>, with last-authentication-method disconnect protection (HTTP <code>409</code>).</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Public GitHub Showcase:</strong> optional profile tab showing public avatar, bio, stats, selected public repositories, and official GraphQL contribution calendar cached in Redis.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Profile customization &amp; project status:</strong> solid/preset/uploaded profile banners (WebP re-encoded), normalized skills, social links, availability badge, and project statuses (<code>in_development</code>, <code>active</code>, <code>completed</code>, <code>archived</code>).</span></li>
+        <li data-type="new"><span class="tag new">New</span><span class="text"><strong>Random public post URLs:</strong> articles now use 10-character CSPRNG identifiers (<code>/posts/{public_id}</code>) across canonical tags, sitemaps, RSS, IndexNow, and links, with <code>301</code> redirects from legacy numeric URLs.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-fixed" aria-labelledby="v20-fixed-title">
+      <h3 id="v20-fixed-title">Fixed &amp; Improved<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span class="text">Fixed sidebar name truncation, duplicate <code>contentinfo</code> landmark, BiDi ordering in article Table of Contents, and <code>ConfirmDialog</code> prop mismatches in Connected Accounts and Security Center.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span class="text">Added actionable empty state on <code>/projects</code>, subtle Markdown paste hint in the editor, and hardened registration honeypot autocomplete attributes.</span></li>
+      </ul>
+    </section>
+    <section class="area" id="v20-dev" aria-labelledby="v20-dev-title">
+      <h3 id="v20-dev-title">For developers<span class="area-count"></span></h3>
+      <ul class="changes">
+        <li data-type="developer"><span class="tag developer">Developer</span><span class="text">Fernet encryption helper (<code>app/core/crypto.py</code>) supports a dedicated <code>TOKEN_ENCRYPTION_KEY</code> (with domain-separated HMAC-SHA256 fallback from <code>SECRET_KEY</code>).</span></li>
+        <li data-type="developer"><span class="tag developer">Developer</span><span class="text">Added comprehensive engineering docs under <code>docs/</code> covering audit, implementation, security, authentication, GitHub integration, migrations, env vars, deployment, and moderation policy.</span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
 <article class="panel panel-default release surface" id="v1-5" aria-labelledby="unreleased-title">
-  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><span class="label chip primary">Latest</span><time datetime="2026-12-16">16 December 2026</time></header>
+  <header id="unreleased" class="panel-heading release-header"><h2 id="unreleased-title">ArabDev 1.5</h2><time datetime="2026-12-16">16 December 2026</time></header>
   <div class="panel-body prose">
     <section class="area" id="v15-added" aria-labelledby="v15-added-title">
       <h3 id="v15-added-title">Added<span class="area-count"></span></h3>

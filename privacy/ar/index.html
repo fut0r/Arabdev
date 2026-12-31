@@ -44,6 +44,7 @@
 <nav class="nav collapse" id="doc-navigation" aria-label="أقسام السياسة">
   <h2 class="nav-heading">في هذه الصفحة</h2>
   <ul class="nav-list list-group">
+    <li><a class="list-group-item nav-link" href="#release-21-privacy">ArabDev 2.1: الدخول الموحّد وGitHub والثقة</a></li>
     <li><a class="list-group-item nav-link" href="#release-14-privacy">التخصيص والمحفوظات</a></li>
     <li><a class="list-group-item nav-link" href="#introduction">المقدمة ونطاق السياسة</a></li>
     <li><a class="list-group-item nav-link" href="#who-we-are">من نحن</a></li>
@@ -80,7 +81,7 @@
 <article class="panel panel-default surface">
 <header class="panel-heading page-header" id="top">
 <h1 class="page-title">سياسة الخصوصية</h1>
-<p class="page-lead">توضح هذه السياسة كيف نعالج بياناتك عند استخدام ArabDev 1.5، وما يمكنك التحكم فيه من إعدادات حسابك.</p>
+<p class="page-lead">توضح هذه السياسة (الإصدار 2.1) كيف نعالج بياناتك في ArabDev 2.1، بما في ذلك الدخول عبر Google وGitHub، ومزامنة عرض GitHub العام المشفّرة، ومستويات الثقة، والطعون على قرارات الإشراف.</p>
 </header>
 <div class="panel-body prose">
 <section class="summary" aria-labelledby="summary-title">
@@ -94,6 +95,16 @@
 </section>
 
 
+<section class="policy-section" id="release-21-privacy" aria-labelledby="release-21-privacy-title">
+  <h2 id="release-21-privacy-title">ArabDev 2.1: الدخول الموحّد وعرض GitHub ومكافحة الإساءة والخصوصية</h2>
+  <p class="in-short">يمكنك الآن الدخول أو إنشاء الحساب عبر Google أو GitHub، وعرض بيانات GitHub العامة للقراءة فقط، والتحكّم في خصوصية ملفك، وتقديم طعون على قرارات الإشراف.</p>
+  <ul>
+    <li><strong>الدخول عبر Google (OIDC + PKCE):</strong> نتلقى معرّف Google الثابت (<code>sub</code>) والاسم والبريد الإلكتروني. لا يكفي تطابق البريد وحده لدمج الحسابات تلقائيًا.</li>
+    <li><strong>GitHub OAuth وعرض الحساب العام:</strong> نطلب صلاحيات القراءة فقط (<code>read:user user:email</code>) دون الوصول إلى المستودعات الخاصة أو صلاحيات الكتابة. يُحفظ رمز الوصول مشفّرًا على الخادم (Fernet) فقط لتحديث ملفك العام والمستودعات المختارة وتقويم المساهمات عبر GraphQL، ولا يُرسل إلى المتصفح أبدًا، ويُحذف فور فصل الربط.</li>
+    <li><strong>مكافحة الإساءة والطعون:</strong> نحفظ عدّادات مؤقتة في Redis لتحديد المعدل، ومستويات ثقة واضحة الأسباب، وإشارات تقييم الروابط والرسائل المزعجة، وأحداث أمان بعنوان IP مجزّأ، وسجل تدقيق للإشراف. يمكن للكاتب تقديم طعن داخل التطبيق للمنشورات المحجوزة.</li>
+    <li><strong>الخصوصية وروابط المنشورات:</strong> يمكنك التحكم في إظهار الموقع والروابط الاجتماعية وقسم GitHub. تستخدم المنشورات معرّفات عشوائية عامة (<code>/posts/{public_id}</code>) مع تحويل <code>301</code> من الروابط الرقمية السابقة، وتُعاد معالجة خلفيات الملفات الشخصية بصيغة WebP مع إزالة بيانات EXIF.</li>
+  </ul>
+</section>
 <section class="policy-section" id="release-14-privacy" aria-labelledby="release-14-privacy-title"><h2 id="release-14-privacy-title">القراءة والمحفوظات والمظهر</h2>
   <p>نستخدم المجموعة والترتيب وخيار عرض المحفوظات التي لها ملاحظات لجلب قائمتك. تخصّ المجموعات والملاحظات حسابك وتُدرج في نسخة بياناتك.</p><h3 id="site-width">تفضيلات العرض</h3>
   <p>يتذكر المتصفح عرض الموقع والخط والألوان وحجم العرض. عند حفظ تفضيلاتك بعد الدخول نحتفظ بها مع حسابك. راجع <a href="#storage-list">تخزين المتصفح</a>.</p>
@@ -181,7 +192,8 @@
 
   <h3 id="provide-account">بيانات الحساب</h3>
   <p>للتسجيل بالبريد نطلب اسم مستخدم فريدًا يظهر للعامة، وعنوان بريد وكلمة مرور ولغة الواجهة. نستخدم البريد للدخول والتحقق وإشعارات الحساب. لا يظهر عنوانك للأعضاء الآخرين، ونحفظ بصمة لكلمة المرور باستخدام Argon2id.</p>
-  <p>عند اختيار الدخول أو الربط عبر GitHub نتلقى معرّف الحساب والاسم وبريدًا موثّقًا لإنشاء الحساب أو التعرّف عليه. نحتفظ بالربط مع حسابك. لا يكفي تطابق البريد وحده لربط حسابين، ولا نحتفظ برمز الوصول إلى GitHub.</p>
+  <p>عند اختيار الدخول أو الربط عبر <strong>GitHub</strong> نتلقى معرّف الحساب الرقمي واسم المستخدم والبيانات العامة والبريد (بصلاحيات قراءة فقط <code>read:user user:email</code>؛ دون وصول إلى المستودعات الخاصة أو صلاحيات الكتابة). نحفظ الربط في <code>user_identities</code> ونحتفظ برمز الوصول مشفّرًا بـ Fernet على الخادم فقط لمزامنة عرض GitHub العام وتقويم المساهمات عبر GraphQL. لا يُكشف الرمز للمتصفح ويُحذف فور فصل حساب GitHub. ولا يكفي تطابق البريد وحده لربط حسابين.</p>
+  <p>عند اختيار الدخول أو الربط عبر <strong>Google</strong> (ببروتوكول OpenID Connect مع <code>S256</code> PKCE و<code>nonce</code>)، نتلقى المعرّف الثابت <code>sub</code> والاسم والبريد الإلكتروني (<code>openid email profile</code>)، ونحفظ الربط في <code>user_identities</code> دون دمج تلقائي بناءً على البريد.</p>
 
   <h3 id="provide-profile">بيانات الملف الشخصي (اختيارية)</h3>
   <p>
@@ -519,7 +531,8 @@
           <td>30 يومًا مع <em>إبقائي مسجلًا للدخول</em>، وإلا فحتى إغلاق المتصفح (و12 ساعة على الأكثر)</td>
           <td>ضروري تمامًا</td>
         </tr>
-        <tr><td><code>arabdev_github</code></td><td>ملف HttpOnly يربط ردّ تفويض GitHub بالمتصفح الذي بدأه.</td><td>حتى عشر دقائق. يُزال عند اكتمال العملية بنجاح.</td><td>ضروري للدخول أو الربط عبر GitHub</td></tr>
+        <tr><td><code>arabdev_github</code></td><td>ملف HttpOnly يربط ردّ تفويض GitHub بالمتصفح الذي بدأه.</td><td>حتى عشر دقائق. يُزال عند اكتمال العملية.</td><td>ضروري للدخول أو الربط عبر GitHub</td></tr>
+        <tr><td><code>arabdev_google</code></td><td>ملف HttpOnly يحمل حالة CSRF ومعرّف PKCE وnonce لتفويض Google OpenID Connect.</td><td>حتى عشر دقائق. يُزال عند اكتمال العملية.</td><td>ضروري للدخول أو الربط عبر Google</td></tr>
       </tbody>
     </table>
   </div>
@@ -771,7 +784,8 @@
         <tr><td>GitHub</td><td>يستضيف الويكي وهذه السياسة وملاحظات الإصدار، وليس فيها أي معلومات شخصية.</td><td>شبكة GitHub</td></tr>
         <tr><td>Have I Been Pwned</td><td>فحص كلمات المرور الجديدة بخمس خانات فقط من البصمة.</td><td>واجهة برمجية خارجية</td></tr>
         <tr><td>IndexNow</td><td>يتلقى الروابط العامة عند تفعيله.</td><td>محركات البحث المشاركة</td></tr>
-        <tr><td>GitHub OAuth</td><td>تفويض اختياري للتسجيل أو الدخول أو الربط.</td><td>شبكة GitHub</td></tr>
+        <tr><td>GitHub OAuth وAPI</td><td>تفويض اختياري (<code>read:user user:email</code>) لإنشاء الحساب أو الدخول أو الربط وعرض المستودعات والمساهمات العامة.</td><td>شبكة GitHub</td></tr>
+        <tr><td>Google Identity (OIDC)</td><td>تفويض اختياري (<code>openid email profile</code>) لإنشاء الحساب أو الدخول أو الربط.</td><td>شبكة Google</td></tr>
       </tbody>
     </table>
   </div>
@@ -893,6 +907,7 @@
     <table class="table table-striped">
       <thead><tr><th scope="col">الإصدار</th><th scope="col">التاريخ</th><th scope="col">الملخص</th></tr></thead>
       <tbody>
+        <tr><td>2.1</td><td>31 ديسمبر 2026</td><td>توثيق ArabDev 2.0/2.1: تسجيل الدخول عبر Google (OIDC + PKCE وملف <code>arabdev_google</code>)، وتشفير رموز GitHub للقراءة فقط وحذفها عند فصل الحساب، وتخزين مؤقت لعرض GitHub العام، وخلفيات الملف الشخصي وخيارات الخصوصية، والروابط العشوائية العامة للمنشورات، وحدود Redis المنزلقة، ومستويات الثقة، وأحداث الأمان، والطعون على قرارات الإشراف.</td></tr>
         <tr><td>1.8</td><td>16 ديسمبر 2026</td><td>توضيح كيفية عمل التلخيص المحلي واستعادة المسودات والتحقق البشري وفحص كلمات المرور في ArabDev 1.5، وتحديث معلومات التواصل مع الدعم وشرح إعلانات Google AdSense وعدّادات الإعلانات السابقة وفحص النص على الجهاز.</td></tr>
         <tr><td>1.7</td><td>18 أكتوبر 2026</td><td>توضيح أن فحص Turnstile يجري أيضًا في الخلفية ما دمت مسجّل الدخول، ووصف الحمايات الجديدة من حسابات الرسائل المزعجة.</td></tr>
         <tr><td>1.6</td><td>18 أكتوبر 2026</td><td>توضيح أن عناوين المنشورات الجديدة والمعدّلة والمحذوفة تُرسل إلى محرّكات البحث عبر IndexNow.</td></tr>
@@ -984,9 +999,9 @@
   <section class="panel panel-default surface">
     <h2 class="panel-heading surface-heading">التفاصيل</h2>
     <dl class="facts">
-    <div><dt>السياسة المنشورة</dt><dd>1.8</dd></div>
+    <div><dt>السياسة المنشورة</dt><dd>2.1</dd></div>
     <div><dt>سارية منذ</dt><dd>19 سبتمبر 2026</dd></div>
-    <div><dt>آخر تحديث</dt><dd>16 ديسمبر 2026</dd></div>
+    <div><dt>آخر تحديث</dt><dd>31 ديسمبر 2026</dd></div>
     <div><dt>تشمل</dt><dd><span dir="ltr">arabdev.site</span></dd></div>
     </dl>
     <div class="panel-body surface-body"><p><a href="#changes">ما الذي تغيّر في كل إصدار</a></p></div>
